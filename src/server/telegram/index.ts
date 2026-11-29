@@ -13,7 +13,8 @@ export const handleTelegramWebhook = async (req: Request, res: Response) => {
   
   await authPromise;
   const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-  const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET || 'buildflow_secret_123';
+  // No default: a fallback secret in a public repo is no secret (unset = refuse every request).
+  const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
   if (!BOT_TOKEN || !WEBHOOK_SECRET) {
     console.error("Telegram bot is not configured (missing env vars)");
     res.status(500).send("Bot not configured");

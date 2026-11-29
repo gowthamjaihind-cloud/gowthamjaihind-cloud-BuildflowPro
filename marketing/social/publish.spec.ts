@@ -99,7 +99,8 @@ describe("posting", () => {
 
 describe("performance.md", () => {
   it("fills the API's columns and keeps what the founder typed", () => {
-    const md = readFileSync(join(__dirname, "performance.md"), "utf8").replace("| 2026-W49 | | | | | | | | | | | | launch week |", "| 2026-W49 | | | | | | | 300 | 40 | 3 | 0 | | launch week |");
+    // A fixed copy: the real performance.md is rewritten by the workflow every week.
+    const md = "# Numbers\n\n| Week | Followers | Reach | Reel plays | Avg watch (s) | Saves | Shares | Profile visits | Link clicks | Trials | Paid projects | Best post | Notes |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 2026-W49 | | | | | | | 300 | 40 | 3 | 0 | | launch week |\n";
     const out = writePerformance(md, "2026-W49", { followers: 120, total: { reach: 5000, views: 8000, saved: 60, shares: 25 }, best: "w49-3-telegram" });
     expect(out).toContain("| 2026-W49 | 120 | 5000 | 8000 |  | 60 | 25 | 300 | 40 | 3 | 0 | w49-3-telegram | launch week |");
     expect(writePerformance(out, "2026-W50", { followers: 150, total: { reach: 1, views: 2, saved: 3, shares: 4 }, best: "" })).toMatch(/\| 2026-W50 \| 150 \| 1 \| 2 \|/);

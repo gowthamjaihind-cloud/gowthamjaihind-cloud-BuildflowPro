@@ -76,5 +76,10 @@
     "@types/node": "^22.14.0",
     "playwright-core": "^1.62.1",
     "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "^1.14.7"
+    }
   }
 }
