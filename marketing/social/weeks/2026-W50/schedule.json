@@ -1,0 +1,116 @@
+[
+  {
+    "id": "w50-1-bill-check",
+    "at": "2026-12-07T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-bill-check.mp4"
+    ],
+    "coverOffsetMs": 4000,
+    "caption": "The bill says one rate. Your PO said another. Who catches it?\n\nRecord the delivery against its PO. Scan the vendor's GST invoice, a photo or a PDF. Sitetru matches it to the PO and flags a rate that's more than 5% off, more quantity than is still due, or a GSTIN that doesn't match the vendor.\n\nTry it free for 14 days. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractorlife",
+      "procurement",
+      "gstindia",
+      "sitemanagement",
+      "civilengineering",
+      "sitetru"
+    ],
+    "firstComment": "How do you check vendor bills today: by hand, your accountant, or not at all?",
+    "status": "draft"
+  },
+  {
+    "id": "w50-2-gst",
+    "at": "2026-12-08T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-gst-01.png",
+      "carousel-gst-02.png",
+      "carousel-gst-03.png",
+      "carousel-gst-04.png",
+      "carousel-gst-05.png",
+      "carousel-gst-06.png",
+      "carousel-gst-07.png",
+      "carousel-gst-08.png"
+    ],
+    "caption": "CGST + SGST, or IGST? It depends on two digits.\n\nEvery GSTIN starts with a state code. Same state as your vendor: CGST + SGST, half the rate each. Different states: IGST, the whole rate.\n\nSave this for the next time a vendor bill looks wrong.",
+    "hashtags": [
+      "gst",
+      "gstindia",
+      "constructionindia",
+      "contractor",
+      "civilengineer",
+      "smallbusinessindia",
+      "sitetru"
+    ],
+    "firstComment": "Which state are most of your vendors in: yours or the next one?",
+    "status": "draft"
+  },
+  {
+    "id": "w50-3-stock-card",
+    "at": "2026-12-09T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-stock-card.mp4"
+    ],
+    "coverOffsetMs": 12000,
+    "caption": "Where did the cement go?\n\nOpen any material in Sitetru and you get its stock card: every delivery, who it came from, where it was used, and the balance after each.\n\nCount what's really on site, enter it under Reconciliation, and Sitetru shows the difference from what the system expects.\n\n14-day free trial, no card. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "cement",
+      "inventorymanagement",
+      "sitemanagement",
+      "contractorlife",
+      "builders",
+      "sitetru"
+    ],
+    "firstComment": "How often do you count stock on site: weekly, monthly, or when something runs out?",
+    "status": "draft"
+  },
+  {
+    "id": "w50-4-roles",
+    "at": "2026-12-10T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-roles-01.png",
+      "carousel-roles-02.png",
+      "carousel-roles-03.png",
+      "carousel-roles-04.png",
+      "carousel-roles-05.png",
+      "carousel-roles-06.png",
+      "carousel-roles-07.png"
+    ],
+    "caption": "Your site engineer doesn't need to see your margins.\n\nIn Sitetru they log the day's work, labour and materials, and record material as it arrives. Costs, bills, payments, RA bills, estimates and margins stay with you, in the app and on Telegram.\n\nInvite your team without opening your books.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "sitesupervisor",
+      "constructionbusiness",
+      "projectmanagement",
+      "sitetru"
+    ],
+    "firstComment": "Does your site engineer see your rates today?",
+    "status": "draft"
+  },
+  {
+    "id": "w50-5-ra-bills",
+    "at": "2026-12-12T10:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-ra-bills.mp4"
+    ],
+    "coverOffsetMs": 4000,
+    "caption": "Never pay a labour contractor for the same day twice.\n\nEvery certified RA bill in Sitetru lists the daily logs it paid for. Change a billed day later, and the difference is settled on the next bill. A day already paid is never billed again.\n\nEach contractor gets a statement: certified, paid, and every day still waiting, lump sums included.\n\nFree for 14 days, no card. Link in bio.",
+    "hashtags": [
+      "rabill",
+      "labourcontractor",
+      "constructionindia",
+      "civilengineering",
+      "contractorlife",
+      "sitetru"
+    ],
+    "firstComment": "Ever paid for the same day twice? Tell me how it was caught.",
+    "status": "draft"
+  }
+]

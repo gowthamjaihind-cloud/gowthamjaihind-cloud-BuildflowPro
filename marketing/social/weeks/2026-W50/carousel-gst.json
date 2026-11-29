@@ -1,0 +1,10 @@
+[
+  {"kind": "title", "kicker": "Site money", "title": "CGST + SGST, or IGST?", "sub": "The GST split on a purchase order, one slide at a time."},
+  {"kind": "point", "n": "1", "title": "Look at the first two digits", "body": "Every GSTIN starts with a state code. 33 is Tamil Nadu, 29 is Karnataka, 32 is Kerala."},
+  {"kind": "point", "n": "2", "title": "Same state: CGST + SGST", "body": "Half the rate each. ₹1,00,000 of steel at 18%: CGST ₹9,000 + SGST ₹9,000."},
+  {"kind": "point", "n": "3", "title": "Different states: IGST", "body": "The whole rate as one tax. The same ₹1,00,000 at 18%: IGST ₹18,000. Same total, different lines."},
+  {"kind": "point", "n": "4", "title": "Rates go in before tax", "body": "Each line has its HSN code and GST rate. Transport and loading charges carry their own rate."},
+  {"kind": "point", "title": "Sitetru does the split", "body": "It reads both GSTINs and picks CGST + SGST or IGST. If a GSTIN is missing, it treats the supply as local and says so."},
+  {"kind": "point", "title": "The same figures everywhere", "body": "The PO form, the PO screen, the PO PDF your vendor gets and the goods receipt all show the same tax split."},
+  {"kind": "cta", "title": "Raise your next PO in Sitetru.", "sub": "14-day free trial. No card.", "button": "sitetru.com"}
+]
