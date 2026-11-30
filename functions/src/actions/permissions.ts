@@ -25,6 +25,7 @@ export type Action =
   | "vendorpay.create"
   | "vendor.create"
   | "material.create"
+  | "cost.create"
   | "log.create"
   | "ask.site"
   | "ask.money";
@@ -50,6 +51,8 @@ const POLICY: Record<Action, { need: "read" | "write"; roles: string[] | "any"; 
   "vendorpay.create": { need: "write", roles: MANAGER_ROLES, what: "record payments to vendors" },
   "vendor.create": { need: "write", roles: MANAGER_ROLES, what: "add vendors" },
   "material.create": { need: "write", roles: MANAGER_ROLES, what: "add materials" },
+  // Costs are money figures: site engineers do not see them (canSeeMoney in the rules).
+  "cost.create": { need: "write", roles: MANAGER_ROLES, what: "record direct costs" },
   "log.create": { need: "write", roles: [...MANAGER_ROLES, "Site Engineer"], what: "log daily work" },
   "ask.site": { need: "read", roles: "any", what: "see this project" },
   "ask.money": { need: "read", roles: MANAGER_ROLES, what: "see this project's money figures" },

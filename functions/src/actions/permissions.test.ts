@@ -9,7 +9,9 @@ describe("command permissions", () => {
     expect(denial("po.create", base)).toMatch(/Site Engineer\) cannot create purchase orders/);
   });
   it("lets managers with write access do everything", () => {
-    expect(allowedActions({ ...base, role: "Project Manager" })).toHaveLength(9);
+    expect(allowedActions({ ...base, role: "Project Manager" })).toHaveLength(10);
+    expect(denial("cost.create", base)).toMatch(/cannot record direct costs/);
+    expect(denial("cost.create", { ...base, role: "Project Manager" })).toBeNull();
     expect(denial("po.approve", { ...base, role: "Project Manager" })).toMatch(/Owner or Admin/);
     expect(denial("po.approve", { ...base, role: "Admin" })).toBeNull();
   });

@@ -9,6 +9,16 @@ const ctx: PoContext = {
 };
 
 describe("actions: reading a request", () => {
+  it("a direct cost: 'Make direct cost entry for Rs.2135 as miscellaneous on 14/11'", () => {
+    const r = sanitizeAction({ intent: "direct_cost", amount: 2135, date: "2026-11-14", category: "Other", description: "Miscellaneous" }, ctx, "Make direct cost entry for Rs.2135 as miscellaneous on 14/11").prepared;
+    expect(r).toEqual({ kind: "directCost", amount: 2135, date: "2026-11-14", category: "Other", description: "Miscellaneous" });
+    expect(actionFor(r)).toBe("cost.create");
+    // A future date becomes today; an unknown category becomes Other; no amount asks for it.
+    expect(sanitizeAction({ intent: "direct_cost", amount: 600, date: "2026-12-30", category: "Snacks" }, ctx, "x").prepared).toMatchObject({ date: ctx.today, category: "Other", description: "Direct cost" });
+    expect(sanitizeAction({ intent: "direct_cost", amount: 0 }, ctx, "x").prepared.kind).toBe("other");
+    expect(buildActionPrompt(ctx, "x")).toMatch(/"direct_cost"/);
+  });
+
   it("records a payment MADE to a vendor (not a client payment), day-first date", () => {
     // "Payment made to abc traders on 4/11/2026 amount is rs.144970"
     const r = sanitizeAction({ intent: "vendor_payment", vendorId: "v1", amount: 144970, date: "2026-11-04", method: "" }, ctx, "x");

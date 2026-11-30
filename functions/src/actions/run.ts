@@ -286,7 +286,7 @@ export async function confirmAction(id: string, uid: string): Promise<{ message:
   const pending = p.pending as Pending;
   const { who, user, org, project } = await loadWho(uid, p.orgId, p.projectId);
   if (!project) throw new HttpsError("not-found", "That project no longer exists.");
-  const action = pending.kind === "logs" ? "log.create" : pending.kind === "po" ? "po.create" : pending.kind === "payment" ? "payment.create" : pending.kind === "vendorPayment" ? "vendorpay.create" : pending.kind === "vendor" ? "vendor.create" : "material.create";
+  const action = pending.kind === "logs" ? "log.create" : pending.kind === "po" ? "po.create" : pending.kind === "payment" ? "payment.create" : pending.kind === "vendorPayment" ? "vendorpay.create" : pending.kind === "vendor" ? "vendor.create" : pending.kind === "directCost" ? "cost.create" : "material.create";
   const no = denial(action, who);
   if (no) throw new HttpsError("permission-denied", no);
   const stop = blockers(pending);
@@ -331,6 +331,13 @@ export async function confirmAction(id: string, uid: string): Promise<{ message:
       if (!dupe.empty) throw new HttpsError("already-exists", `${pending.name} is already a vendor on this project.`);
       await db.collection(`${b}/suppliers`).add({ name: pending.name, type: pending.type, contactPerson: pending.contactPerson, email: "", phone: pending.phone, address: pending.address, gstin: pending.gstin, projectId: p.projectId, outstandingBalance: 0, ...by });
       result = { message: `Added ${pending.name} to this project's vendors.` };
+    } else if (pending.kind === "directCost") {
+      // As the app's Add Direct Cost (CostManagement.tsx): actual spend with no task.
+      await db.collection(`${b}/costs`).add({
+        projectId: p.projectId, description: pending.description, amount: pending.amount, type: "Actual",
+        category: pending.category, date: pending.date, ...by, createdAt: new Date().toISOString(),
+      });
+      result = { message: `Recorded a direct cost of ₹${pending.amount.toLocaleString("en-IN")} (${pending.description}).` };
     } else if (pending.kind === "material") {
       const dupe = await db.collection(`${b}/inventory`).where("name", "==", pending.name).limit(1).get();
       if (!dupe.empty) throw new HttpsError("already-exists", `${pending.name} is already in this project's inventory.`);
