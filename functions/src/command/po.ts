@@ -65,14 +65,14 @@ ${list(ctx.materials.map((m) => `${m.id} | ${m.name} | ${m.unit} | ${m.rate || "
 Rules:
 - "intent" is "create_po" when the request asks to order, buy, purchase or raise a PO for materials. Otherwise "other".
 - "vendorId": the vendor named in the request, matched by meaning and spelling mistakes ("abc" = "ABC TRADERS"). null if none is named or none matches.
-- "items": one per material: "itemId" from MATERIALS, "qty" in the material's own unit, "rate" only if the request states a price per unit, else null. Common site words: "bags" of cement, "MT"/"ton" of steel, "units"/"loads" of sand, "nos" = pieces.
+- "items": one per material asked for, every one of them (an order for cement and steel has two): "itemId" from MATERIALS, "name" as the user said it, "qty" in the material's own unit, "rate" only if the request states a price per unit, else null. Common site words: "bags" of cement, "MT"/"ton" of steel, "units"/"loads" of sand, "nos" = pieces.
 - Anything asked for that matches no material goes in "unmatched", in the user's words.
 - "expectedDeliveryDate": the delivery date if one is said ("Friday", "tomorrow", "25th"), as YYYY-MM-DD, never before today. Today is ${ctx.today}. null if none.
 - "notes": anything else worth putting on the PO (site, instructions), at most 200 characters, in English. "" if nothing.
 - For "other", put a one-sentence reply in "reply" explaining that, for now, you can prepare purchase orders, with an example.
 
 Answer with JSON only, in exactly this shape:
-{"intent":"create_po","transcript":"","vendorId":null,"items":[{"itemId":"...","qty":1,"rate":null}],"expectedDeliveryDate":null,"notes":"","unmatched":[],"reply":""}`;
+{"intent":"create_po","transcript":"","vendorId":null,"items":[{"itemId":"...","name":"...","qty":1,"rate":null}],"expectedDeliveryDate":null,"notes":"","unmatched":[],"reply":""}`;
 }
 
 export function sanitizeCommand(raw: any, ctx: PoContext, typedText: string | null): CommandResult {
@@ -81,16 +81,20 @@ export function sanitizeCommand(raw: any, ctx: PoContext, typedText: string | nu
     return { kind: "other", transcript, reply: clip(raw?.reply, 300) || 'For now I can prepare purchase orders. Try: "Order 100 bags of cement from ABC Traders, deliver on Friday".' };
   }
   const vendor = ctx.vendors.find((v) => v.id === String(raw.vendorId ?? ""));
-  const unmatched: string[] = (Array.isArray(raw.unmatched) ? raw.unmatched : []).map((u: unknown) => clip(u, 80)).filter(Boolean).slice(0, 8);
+  // Everything asked for that does not become a line is named here, never
+  // dropped silently: a two-material order that came back as one was a PO
+  // missing a line with nothing to say so (and no second, stronger reading).
+  const unmatched: string[] = (Array.isArray(raw.unmatched) ? raw.unmatched : []).map((u: unknown) => clip(u, 80)).filter(Boolean);
+  const leftOut = (s: string) => { if (s && !unmatched.includes(s)) unmatched.push(s); };
   const items: PoDraft["items"] = [];
   for (const it of Array.isArray(raw.items) ? raw.items.slice(0, 30) : []) {
     const m = ctx.materials.find((x) => x.id === String(it?.itemId ?? ""));
-    if (!m) continue;
+    if (!m) { leftOut(clip(it?.name, 80) || "an item that matched no material"); continue; }
     // Steel by count: the model reads the count, the weight is arithmetic.
     const nos = Math.round(pos(it?.nos));
     const bars = nos ? barsToStockUnit(m.name, m.unit, nos) : null;
     const qty = bars ? bars.qty : pos(it?.qty) || nos;
-    if (!qty) continue;
+    if (!qty) { leftOut(`${m.name} (no quantity)`); continue; }
     const stated = pos(it?.rate);
     const prev = items.find((x) => x.itemId === m.id);
     if (prev) {
@@ -113,6 +117,7 @@ export function sanitizeCommand(raw: any, ctx: PoContext, typedText: string | nu
       ...tax,
     });
   }
+  unmatched.splice(8);
   // Steel ordered by count: tell the vendor the count too.
   const counted = items.filter((i) => i.nos).map((i) => `${i.name}: ${i.nos} nos (${i.orderedQty} ${i.unit})`);
   const notes = [clip(raw.notes, 200), counted.length ? `Bars of 12 m: ${counted.join("; ")}` : ""].filter(Boolean).join(". ").slice(0, 500);

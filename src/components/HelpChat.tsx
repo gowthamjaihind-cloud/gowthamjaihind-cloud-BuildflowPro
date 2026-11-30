@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { GuidesPlayer } from "./GuidesPlayer";
 import { GUIDES_READY } from "../content/guides";
-import { ChatCircleDots, X, PaperPlaneRight, Wrench, CheckCircle, WarningCircle, XCircle, Info, Microphone, Stop, Lightning } from "@phosphor-icons/react";
+import { ChatCircleDots, X, Minus, CaretUp, PaperPlaneRight, Wrench, CheckCircle, WarningCircle, XCircle, Info, Microphone, Stop, Lightning } from "@phosphor-icons/react";
 import { useAuthStore, useUIStore, useProjectStore } from "../store";
 import {
   callHelpChat,
@@ -96,6 +96,11 @@ export const HelpChat: React.FC = () => {
   const activeTab = useUIStore((s) => s.activeTab);
   const setActiveProject = useProjectStore((s) => s.setActiveProject);
   const [open, setOpen] = useState(false);
+  // Minimised: the chat folds to a bar so the page underneath can be used,
+  // with the conversation, the typed text and the tab kept; a reply that
+  // arrives meanwhile lights the bar. Close (X) hides it to the bubble.
+  const [minimized, setMinimized] = useState(false);
+  const [seenTurns, setSeenTurns] = useState(0);
   const [turns, setTurns] = useState<Turn[]>(load);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState("");
@@ -121,6 +126,9 @@ export const HelpChat: React.FC = () => {
 
   if (!user) return null;
   const orgId = user.currentOrgId;
+  const minimize = () => { setSeenTurns(turns.length); setMinimized(true); };
+  const restore = () => setMinimized(false);
+  const newReply = minimized && turns.length > seenTurns && turns[turns.length - 1]?.role === "assistant";
   const plain = (ts: Turn[]): HelpTurn[] => ts.map(({ role, text }) => ({ role, text })).slice(-12);
 
   const ask = async (q: string) => {
@@ -353,14 +361,38 @@ export const HelpChat: React.FC = () => {
     <>
       {!open && (
         <button
-          onClick={() => setOpen(true)}
+          onClick={() => { setOpen(true); setMinimized(false); }}
           aria-label="Help"
           className="fixed z-40 left-4 bottom-24 md:left-auto md:right-6 md:bottom-6 w-12 h-12 rounded-full bg-surface-dark text-white shadow-xl flex items-center justify-center cursor-pointer"
         >
           <ChatCircleDots weight="fill" className="w-6 h-6" />
         </button>
       )}
-      {open && (
+      {open && minimized && (
+        <div
+          role="region"
+          aria-label="Sitetru Help, minimised"
+          className="fixed z-[80] left-4 right-4 bottom-24 md:left-auto md:right-6 md:bottom-6 md:w-[320px] bg-surface-dark text-white rounded-2xl shadow-2xl flex items-center gap-2 pl-4 pr-2 py-2"
+        >
+          <button onClick={restore} aria-label="Restore Sitetru Help" className="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer py-1">
+            <ChatCircleDots weight="fill" className="w-5 h-5 shrink-0" />
+            <span className="min-w-0">
+              <span className="block text-sm font-black truncate">Sitetru Help</span>
+              <span className="block text-[11px] text-white/70 truncate">
+                {busy ? "Working on it…" : newReply ? "New reply" : mode === "do" ? "Do it for me" : mode === "guides" ? "Video guides" : "Ask"}
+              </span>
+            </span>
+            {(newReply || busy) && <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${busy ? "bg-white/60 animate-pulse" : "bg-success"}`} aria-hidden="true" />}
+          </button>
+          <button onClick={restore} aria-label="Restore" className="p-2 rounded-lg hover:bg-white/10 cursor-pointer">
+            <CaretUp className="w-5 h-5" />
+          </button>
+          <button onClick={() => { setMinimized(false); setOpen(false); }} aria-label="Close" className="p-2 rounded-lg hover:bg-white/10 cursor-pointer">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+      )}
+      {open && !minimized && (
         <div
           role="dialog"
           aria-label="Help assistant"
@@ -377,7 +409,10 @@ export const HelpChat: React.FC = () => {
                   New chat
                 </button>
               )}
-              <button onClick={() => setOpen(false)} aria-label="Close" className="p-1.5 rounded-lg hover:bg-surface-2 cursor-pointer">
+              <button onClick={minimize} aria-label="Minimise" title="Minimise" className="p-1.5 rounded-lg hover:bg-surface-2 cursor-pointer">
+                <Minus className="w-5 h-5" />
+              </button>
+              <button onClick={() => setOpen(false)} aria-label="Close" title="Close" className="p-1.5 rounded-lg hover:bg-surface-2 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -553,6 +588,7 @@ export const HelpChat: React.FC = () => {
             setPoDraft(null);
             setNote("If you pressed Create, the order is in Procurement → Purchase orders as a Draft.");
             setOpen(true);
+            setMinimized(false);
           }}
         />
       )}

@@ -65,7 +65,8 @@ describe("checks before uploading", () => {
     const problems = w.posts.map((p: any) => checkPost(p, join(__dirname, "weeks", "2026-W49")));
     expect(problems.slice(0, 4)).toEqual([[], [], [], []]);
     expect(problems[4]).toEqual(["missing founder-reel.mp4"]);
-    expect(w.posts.every((p: any) => p.status === "draft")).toBe(true);
+    // Statuses move on as the founder approves and the workflow posts; only known ones.
+    expect(w.posts.every((p: any) => ["draft", "approved", "posted", "blocked"].includes(p.status))).toBe(true);
   });
 });
 

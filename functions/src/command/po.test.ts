@@ -31,7 +31,19 @@ describe("command chat: purchase orders", () => {
     expect(r.draft.items).toHaveLength(1);
     expect(r.draft.items[0].orderedQty).toBe(15);
     expect(r.draft.expectedDeliveryDate).toBe("");
-    expect(r.unmatched).toEqual(["river sand"]);
+    // Nothing asked for disappears without a word: each dropped line is named.
+    expect(r.unmatched).toEqual(["river sand", "an item that matched no material", "OPC 53 Cement (no quantity)"]);
+  });
+
+  it("an order for two materials where one could not be matched names it, instead of a one-line PO", () => {
+    const r = sanitizeCommand({ intent: "create_po", vendorId: "v1", items: [
+      { itemId: "m1", name: "cement", qty: 50 },
+      { itemId: "TMT 12 mm", name: "12mm steel", qty: 2 },   // a name where the id should be
+      { itemId: "m2", name: "TMT 12mm", qty: null },          // matched, but no quantity read
+    ] }, ctx, "order 50 bags cement and 2 ton 12mm steel from abc");
+    if (r.kind !== "po") throw new Error("expected po");
+    expect(r.draft.items.map((i) => i.name)).toEqual(["OPC 53 Cement"]);
+    expect(r.unmatched).toEqual(["12mm steel", "TMT 12mm (no quantity)"]);
   });
 
   it("answers anything else with what it can do", () => {
