@@ -1,0 +1,14 @@
+[
+  { "out": "reel-bill-check", "guide": "procurement", "kicker": "Vendor bills",
+    "headline": "The bill says one rate. Your PO said another.",
+    "segments": [{ "from": 28.62, "to": 49.38, "crop": [420, 0, 1280, 1067] }] },
+  { "out": "reel-stock-card", "guide": "inventory", "kicker": "Stock card",
+    "headline": "Where did the cement go?", "coverAt": 4,
+    "segments": [
+      { "from": 10.53, "to": 12.3, "crop": [360, 0, 1296, 1080] },
+      { "from": 12.3, "to": 20.9, "crop": [1170, 0, 750, 625] },
+      { "from": 20.9, "to": 28.26, "crop": [376, 0, 1296, 1080] } ] },
+  { "out": "reel-ra-bills", "guide": "labour", "kicker": "RA bills",
+    "headline": "Never pay a contractor for the same day twice.",
+    "segments": [{ "from": 58.32, "to": 72.89, "crop": [600, 440, 720, 600] }] }
+]

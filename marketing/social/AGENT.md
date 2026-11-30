@@ -94,6 +94,9 @@ or two where they help. Hashtags: 5–8, mixed size, at the end of the caption.
 4. Make the assets it can: carousels with `render-carousel.mjs`, reel cuts
    from existing films/guides with ffmpeg (9:16, burned-in captions), and new
    demo recordings with the walkthrough recorder when a new feature needs one.
+   Guide reels: `weeks/<ISO week>/reels.json` cut with `cut-reel.mjs`, 12–20 s,
+   the screen zoomed in (crop 1.2:1) and a pain line, not a feature, as the
+   first-frame headline.
    Story frames: `weeks/<ISO week>/stories.json` rendered with
    `render-story.mjs`, plus `stories.md` saying which sticker goes on which
    frame (stories are posted by hand from the phone).

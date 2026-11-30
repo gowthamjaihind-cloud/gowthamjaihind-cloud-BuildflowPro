@@ -58,8 +58,7 @@ Save this for your next site review.
 
 ## 3. Wed 2 Dec, 7:30 pm · Reel · Telegram → daily log · `draft`
 
-**Asset:** `reel-telegram.mp4` (16 s, 9:16, with music). Cover: `reel-telegram-cover.jpg`.
-On-screen text, first 2 s: **"Your foreman doesn't need a new app."**
+**Asset:** `reel-telegram.mp4` (10 s, 9:16, with music): the logo intro cut, the hook **"Your foreman doesn't need a new app."** burned in from the first frame (`reels.json`, from `reel-telegram-src.mp4`). Cover: `reel-telegram-cover.jpg`.
 
 **Caption**
 ```
