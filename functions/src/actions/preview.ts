@@ -51,7 +51,7 @@ export function previewLines(p: Pending, projectName: string, opts: { buyerGstin
         ...(p.draft.expectedDeliveryDate ? [`Delivery: ${day(p.draft.expectedDeliveryDate)}`] : []),
         ...(p.draft.notes ? [`Notes: ${p.draft.notes}`] : []),
         `Value ${inr(t.subtotalTaxable)} + GST ${inr(t.totalTax)}${t.totalTax ? (t.interState ? " (IGST)" : " (CGST+SGST)") : ""} = Total ${inr(t.grandTotal)}`,
-        ...(p.unmatched.length ? [`Not in inventory, left out: ${p.unmatched.join(", ")}`] : []),
+        ...(p.unmatched.length ? [`Left out (not in inventory, or no quantity): ${p.unmatched.join(", ")}. Add them in the form with Edit, or ask again.`] : []),
         ...(p.draft.items.some((i) => i.taxSource) ? ["The HSN/GST shown is saved to these materials when you confirm."] : []),
         "It is saved as a Draft PO.",
       ];

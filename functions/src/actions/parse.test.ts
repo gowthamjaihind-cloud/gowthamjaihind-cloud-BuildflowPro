@@ -60,6 +60,8 @@ describe("actions: reading a request", () => {
     expect(needsBetterRead(sanitizeAction({ intent: "create_po", vendorId: null, items: [{ itemId: "m1", qty: 50 }] }, ctx, "x"), false)).toBe("no vendor matched");
     expect(needsBetterRead(sanitizeAction({ intent: "create_po", vendorId: "v1", items: [] }, ctx, "x"), false)).toBe("no material matched");
     expect(needsBetterRead(sanitizeAction({ intent: "create_po", vendorId: "v1", items: [{ itemId: "m1", qty: 5 }], unmatched: ["river sand"] }, ctx, "x"), false)).toBe("some materials unmatched");
+    // A second material the cheap reading could not place goes to full Flash, not into a one-line PO.
+    expect(needsBetterRead(sanitizeAction({ intent: "create_po", vendorId: "v1", items: [{ itemId: "m1", qty: 5 }, { itemId: "steel", name: "12mm steel", qty: 2 }] }, ctx, "x"), false)).toBe("some materials unmatched");
     expect(needsBetterRead(sanitizeAction({ intent: "nonsense" }, ctx, "x"), false)).toBe("gave up");
     expect(needsBetterRead(sanitizeAction({ intent: "client_payment", amount: 5000, transcript: "" }, ctx, null), true)).toBe("no transcript");
     expect(needsBetterRead(sanitizeAction({ intent: "client_payment", amount: 5000 }, ctx, "client paid 5000"), false)).toBeNull();
