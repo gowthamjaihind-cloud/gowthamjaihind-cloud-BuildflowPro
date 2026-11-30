@@ -545,7 +545,7 @@ export interface CommandPoDraft {
 }
 export type ActionPending =
   | { kind: "po"; draft: CommandPoDraft; unmatched: string[]; missingVendor: boolean }
-  | { kind: "payment" | "vendor" | "material" | "logs"; [k: string]: unknown };
+  | { kind: "payment" | "vendorPayment" | "vendor" | "material" | "directCost" | "logs"; [k: string]: unknown };
 export type ActionPrepared =
   | { type: "denied" | "answer" | "other"; transcript: string; message: string }
   | { type: "log"; transcript: string }

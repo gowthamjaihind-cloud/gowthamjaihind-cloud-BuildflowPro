@@ -491,6 +491,10 @@ export interface VendorLedgerEntry {
   description: string;
   overriddenBy?: string;
   overrideReason?: string;
+  /** Payments: how it was paid ("Cash", "Online"; chat/Telegram also "UPI", "Bank Transfer", "Cheque"). */
+  paymentMethod?: string;
+  /** Payments: UTR / cheque / transaction number. */
+  referenceNumber?: string;
   // Set on LABOR_DEPLOYMENT entries that come from a change-order RA bill, so
   // the vendor ledger can show and total change-order labor separately.
   isChangeOrder?: boolean;
@@ -562,6 +566,17 @@ export interface CostEntry {
   category: string;
   date: string;
   isAccrual?: boolean;
+  /** Direct costs: the head it is grouped under (cost_heads), and its name when saved. */
+  headId?: string;
+  headName?: string;
+}
+
+/** A head that direct costs are grouped under, kept per project like vendors. */
+export interface CostHead {
+  id: string;
+  projectId: string;
+  name: string;
+  createdAt?: string;
 }
 
 export interface ProjectDocument {

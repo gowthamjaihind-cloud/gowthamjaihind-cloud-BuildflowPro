@@ -9,6 +9,26 @@ const ctx: PoContext = {
 };
 
 describe("actions: reading a request", () => {
+  it("a direct cost: 'Make direct cost entry for Rs.2135 as miscellaneous on 14/11'", () => {
+    const r = sanitizeAction({ intent: "direct_cost", amount: 2135, date: "2026-11-14", category: "Other", description: "Miscellaneous", headId: null, headName: "Miscellaneous" }, ctx, "Make direct cost entry for Rs.2135 as miscellaneous on 14/11").prepared;
+    // No such head yet: proposed as a new one, added on Confirm.
+    expect(r).toEqual({ kind: "directCost", amount: 2135, date: "2026-11-14", category: "Other", description: "Miscellaneous", headId: "", headName: "Miscellaneous", newHead: true });
+    expect(actionFor(r)).toBe("cost.create");
+    // A future date becomes today; an unknown category becomes Other; no amount asks for it.
+    expect(sanitizeAction({ intent: "direct_cost", amount: 600, date: "2026-12-30", category: "Snacks" }, ctx, "x").prepared).toMatchObject({ date: ctx.today, category: "Other", description: "Direct cost" });
+    expect(sanitizeAction({ intent: "direct_cost", amount: 0 }, ctx, "x").prepared.kind).toBe("other");
+    expect(buildActionPrompt(ctx, "x")).toMatch(/"direct_cost"/);
+  });
+
+  it("puts a direct cost under the project's own head: by id, or by its name in any case", () => {
+    const withHeads = { ...ctx, heads: [{ id: "h1", name: "Site expenses" }, { id: "h2", name: "Miscellaneous" }] };
+    expect(sanitizeAction({ intent: "direct_cost", amount: 600, headId: "h1" }, withHeads, "x").prepared).toMatchObject({ headId: "h1", headName: "Site expenses", newHead: false });
+    expect(sanitizeAction({ intent: "direct_cost", amount: 600, headId: null, headName: "miscellaneous" }, withHeads, "x").prepared).toMatchObject({ headId: "h2", headName: "Miscellaneous", newHead: false });
+    // An invented id is not trusted; no head said means none.
+    expect(sanitizeAction({ intent: "direct_cost", amount: 600, headId: "zz" }, withHeads, "x").prepared).toMatchObject({ headId: "", headName: "", newHead: false });
+    expect(buildActionPrompt(withHeads, "x")).toMatch(/h1 \| Site expenses/);
+  });
+
   it("records a payment MADE to a vendor (not a client payment), day-first date", () => {
     // "Payment made to abc traders on 4/11/2026 amount is rs.144970"
     const r = sanitizeAction({ intent: "vendor_payment", vendorId: "v1", amount: 144970, date: "2026-11-04", method: "" }, ctx, "x");

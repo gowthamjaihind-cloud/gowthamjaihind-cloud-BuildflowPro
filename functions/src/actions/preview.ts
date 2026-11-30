@@ -67,6 +67,8 @@ export function previewLines(p: Pending, projectName: string, opts: { buyerGstin
       ];
     case "vendor":
       return [`Add a vendor to ${projectName}`, `Name: ${p.name} (${p.type})`, ...(p.phone ? [`Phone: ${p.phone}`] : []), ...(p.gstin ? [`GSTIN: ${p.gstin}`] : ["GSTIN: not given (add it later for GST purchase orders)"]), ...(p.contactPerson ? [`Contact: ${p.contactPerson}`] : []), ...(p.address ? [`Address: ${p.address}`] : [])];
+    case "directCost":
+      return [`Record a direct cost for ${projectName}`, `Amount: ${inr(p.amount)}`, `Date: ${day(p.date)}`, `Head: ${p.headName ? `${p.headName}${p.newHead ? " (new head: added when you confirm)" : ""}` : "none (pick one later in Direct Costs)"}`, `Category: ${p.category === "Labor" ? "Labour" : p.category}`, `For: ${p.description}`, "It shows in Cost Management → Direct Costs, as actual spend."];
     case "material":
       return [`Add a material to ${projectName}'s inventory`, `Name: ${p.name}`, `Unit: ${p.unit}`, `Rate: ${p.rate ? inr(p.rate) : "not given"}`, `HSN: ${p.hsn || "not given"} · GST: ${p.gstRate}%${p.taxNote ? ` (${p.taxNote})` : ""}`, "Stock starts at 0; goods receipts add to it."];
     case "logs":

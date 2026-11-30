@@ -17,7 +17,7 @@ import {
 import { exportToCSV, exportToPDF } from "../utils/exportUtils";
 import { useTranslation } from "../i18n";
 import { orderTasksByWbs } from "../lib/wbsOrder";
-import {
+import { CostHead,
   CostEntry,
   Task,
   InventoryItem,
@@ -68,6 +68,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "../lib/feedback";
 import { Tooltip as HintTooltip } from "./Tooltip";
 import { EmptyState } from "./EmptyState";
+import { DirectCostsLedger, HeadPicker } from "./DirectCostsLedger";
 import { DialogBehaviour } from "../lib/useDialog";
 
 import { chartChrome, chartSeries } from "../lib/chartTheme";
@@ -91,6 +92,7 @@ export const CostManagement: React.FC<CostManagementProps> = ({
     "costs",
   );
   const { data: tasks = [] } = useProjectDataQuery<Task>(projectId, "tasks");
+  const { data: costHeads = [] } = useProjectDataQuery<CostHead>(projectId, "cost_heads");
   const { data: inventory = [] } = useProjectDataQuery<InventoryItem>(
     projectId,
     "inventory",
@@ -1747,110 +1749,31 @@ export const CostManagement: React.FC<CostManagementProps> = ({
       )}
 
       {viewMode === "direct_costs" && (
-        <div className="bg-surface rounded-2xl border shadow-sm overflow-hidden">
-          <div className="p-6 border-b bg-panel/30 flex justify-between items-center">
-            <h3 className="text-lg font-bold text-ink">Direct Cost Entries</h3>
-            <button
-              onClick={() => {
-                setNewEntry({
-                  description: "",
-                  amount: 0,
-                  type: "Actual",
-                  category: "Material",
-                  date: new Date().toISOString().split("T")[0],
-                  taskId: "",
-                });
-                setIsAdding(true);
-              }}
-              className="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-xl text-xs font-bold hover:bg-primary/90 transition-colors"
-            >
-              <Plus className="w-4 h-4" /> Add Direct Cost
-            </button>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-panel border-b text-[10px] font-black uppercase tracking-wider text-ink-muted">
-                <tr>
-                  <th className="p-4 rounded-tl-xl">{t("common.date")}</th>
-                  <th className="p-4">{t("cpay.description")}</th>
-                  <th className="p-4">Category (Head)</th>
-                  <th className="p-4">Type</th>
-                  <th className="p-4 text-right">Amount (₹)</th>
-                  <th className="p-4 w-10"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10">
-                {(() => { const directCosts = entries.filter(e => !e.taskId && !e.isAccrual); return directCosts.length === 0 ? (
-                  <EmptyState
-                    colSpan={6}
-                    icon={Receipt}
-                    title="No direct costs recorded yet"
-                    body="Costs booked against the project rather than a single task appear here."
-                  />
-                ) : (
-                  directCosts
-                    .sort(
-                      (a, b) =>
-                        new Date(b.date).getTime() - new Date(a.date).getTime(),
-                    )
-                    .map((entry) => (
-                      <tr
-                        key={entry.id}
-                        className="border-b last:border-0 hover:bg-panel/50 transition-colors"
-                      >
-                        <td className="p-4 font-medium">
-                          {new Date(entry.date).toLocaleDateString("en-IN")}
-                        </td>
-                        <td className="p-4">{entry.description || "-"}</td>
-                        <td className="p-4">
-                          <span className="bg-surface border px-2 py-1 rounded text-xs font-medium">
-                            {entry.category}
-                          </span>
-                        </td>
-                        <td className="p-4">
-                          <span
-                            className={`px-2 py-1 rounded text-[10px] font-bold ${entry.type === "Actual" ? "bg-success/20 text-success" : "bg-divider text-ink-muted"}`}
-                          >
-                            {entry.type}
-                          </span>
-                        </td>
-                        <td className="p-4 text-right font-bold text-ink">
-                          {entry.amount?.toLocaleString("en-IN", {
-                            maximumFractionDigits: 0,
-                          })}
-                        </td>
-                        <td className="p-4">
-                          <div className="flex gap-2 justify-end">
-                            <HintTooltip label="Edit record">
-                              <button
-                                onClick={() => {
-                                  setNewEntry(entry);
-                                  setIsAdding(true);
-                                }}
-                                className="p-1 text-ink-muted hover:text-primary hover:bg-primary/10 rounded transition-colors"
-                               
-                              >
-                                <Edit3 className="w-4 h-4" />
-                              </button>
-                            </HintTooltip>
-                            <HintTooltip label="Delete record">
-                              <button
-                                onClick={() => setDeletingId(entry.id)}
-                                className="p-1 text-ink-muted hover:text-danger hover:bg-danger/8 rounded transition-colors"
-                               
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </HintTooltip>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                ); })()}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <DirectCostsLedger
+          projectId={projectId}
+          basePath={basePath}
+          projectLabel={projectLabel}
+          entries={entries}
+          heads={costHeads}
+          onAdd={() => {
+            setNewEntry({
+              description: "",
+              amount: 0,
+              type: "Actual",
+              category: "" as CostEntry["category"],
+              date: new Date().toISOString().split("T")[0],
+              taskId: "",
+              headId: "",
+              headName: "",
+            });
+            setIsAdding(true);
+          }}
+          onEdit={(entry) => {
+            setNewEntry(entry);
+            setIsAdding(true);
+          }}
+          onDelete={(id) => setDeletingId(id)}
+        />
       )}
 
       {viewMode === "report" && (
@@ -2201,7 +2124,7 @@ export const CostManagement: React.FC<CostManagementProps> = ({
                       description: "",
                       amount: 0,
                       type: "Actual",
-                      category: "Material",
+                      category: "" as CostEntry["category"],
                       date: new Date().toISOString().split("T")[0],
                       taskId: "",
                     });
@@ -2289,10 +2212,27 @@ export const CostManagement: React.FC<CostManagementProps> = ({
                     </div>
                   </div>
 
+                  {!newEntry.taskId && (
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">
+                        Head
+                      </label>
+                      <HeadPicker
+                        basePath={basePath}
+                        projectId={projectId}
+                        heads={costHeads}
+                        headId={newEntry.headId}
+                        headName={newEntry.headName}
+                        onChange={(h) => setNewEntry({ ...newEntry, ...h })}
+                        className="w-full bg-page p-4 rounded-2xl font-semibold outline-none appearance-none"
+                      />
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">
-                        Category (Head)
+                        Category
                       </label>
                       <select
                         required

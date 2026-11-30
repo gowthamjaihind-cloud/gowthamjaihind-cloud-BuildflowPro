@@ -139,7 +139,8 @@ service cloud.firestore {
         && collection != 'labor_rate_cards' && collection != 'client_payments'
         && collection != 'documents' && collection != 'estimates'
         && collection != 'audit_logs'
-        && collection != 'costs' && collection != 'receipts' && collection != 'vendor_bills';
+        && collection != 'costs' && collection != 'receipts' && collection != 'vendor_bills'
+        && collection != 'cost_heads';
     }
 
     // Who sees the company's money: costs, vendor bills and the vendor ledger,
@@ -299,6 +300,13 @@ service cloud.firestore {
         match /costs/{docId} {
           allow read: if canReadProject(orgId, projectId) && canSeeMoney(orgId);
           allow write: if canWriteProject(orgId, projectId);
+        }
+        // Heads that direct costs are grouped under (Cost Management -> Direct Costs).
+        match /cost_heads/{docId} {
+          allow read: if canReadProject(orgId, projectId) && canSeeMoney(orgId);
+          allow write: if canWriteProject(orgId, projectId)
+            && request.resource.data.name is string
+            && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60;
         }
         match /receipts/{docId} {
           allow read: if canReadProject(orgId, projectId) && canSeeMoney(orgId);

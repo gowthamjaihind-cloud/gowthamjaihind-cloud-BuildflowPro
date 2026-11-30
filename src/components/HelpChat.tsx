@@ -179,7 +179,10 @@ export const HelpChat: React.FC = () => {
       setLastProblem({ text, checks });
       setBusy("Thinking…");
       try {
-        const { answer } = await callHelpChat({ orgId, messages: plain(withChecks), checks });
+        // The conversation up to the user's problem; the check results go
+        // separately in `checks`. Ending on the "I checked 7 things" line
+        // instead made the server refuse it ("Ask a question first", 400).
+        const { answer } = await callHelpChat({ orgId, messages: plain(withQ), checks });
         setTurns([...withChecks, { role: "assistant", text: answer }]);
       } catch (e) {
         setError(errText(e));
@@ -443,7 +446,7 @@ export const HelpChat: React.FC = () => {
             {mode === "do" && turns.length === 0 && (
               <div className="space-y-2 text-ink-muted">
                 <p className="flex items-center gap-2 text-ink font-bold"><Lightning weight="fill" className="w-4 h-4 text-primary" />Type or say what you want done.</p>
-                <p>In the open project{activeProject ? <> (<b className="text-ink">{activeProject.name}</b>)</> : ""} I can prepare <b className="text-ink">purchase orders</b>, record <b className="text-ink">client payments</b>, add <b className="text-ink">vendors</b> and <b className="text-ink">materials</b>, log <b className="text-ink">today's work</b>, and answer questions about stock, orders, payments and progress. You see a preview first; nothing is saved until you press Confirm. What you can do depends on your role.</p>
+                <p>In the open project{activeProject ? <> (<b className="text-ink">{activeProject.name}</b>)</> : ""} I can prepare <b className="text-ink">purchase orders</b>, record <b className="text-ink">client payments</b> and <b className="text-ink">direct costs</b>, add <b className="text-ink">vendors</b> and <b className="text-ink">materials</b>, log <b className="text-ink">today's work</b>, and answer questions about stock, orders, payments and progress. You see a preview first; nothing is saved until you press Confirm. What you can do depends on your role.</p>
                 <p className="italic">"Order 100 bags of cement from ABC Traders, deliver on Friday"</p>
                 <p className="italic">"Client paid 2 lakh by UPI today"</p>
                 <p className="italic">"How much 12mm steel is left?"</p>

@@ -27,6 +27,7 @@ import {
 } from "@phosphor-icons/react";
 import { Tooltip } from "./Tooltip";
 import { orderGroupKeys } from "../lib/groupOrder";
+import { actualSpan, slipLabel, isLate, todayIST } from "../lib/actualDates";
 
 type GroupBy = "hierarchy" | "phase" | "location" | "status" | "tag";
 
@@ -240,8 +241,11 @@ export const GanttChart: React.FC<GanttChartProps> = ({
       };
     }
 
-    const startDates = filteredTasks.map((t) => new Date(t.startDate));
-    const endDates = filteredTasks.map((t) => new Date(t.endDate));
+    // The range covers when tasks really ran as well as the plan.
+    const today = todayIST();
+    const spans = filteredTasks.map((t) => actualSpan(t, tasks, today)).filter(Boolean) as { start: string; end: string }[];
+    const startDates = [...filteredTasks.map((t) => new Date(t.startDate)), ...spans.map((s) => new Date(s.start))];
+    const endDates = [...filteredTasks.map((t) => new Date(t.endDate)), ...spans.map((s) => new Date(s.end))];
 
     const minStart = new Date(Math.min(...startDates.map((d) => d.getTime())));
     const maxEnd = new Date(Math.max(...endDates.map((d) => d.getTime())));
@@ -270,7 +274,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
       days: differenceInDays(end, start) + 1,
       timeline: timelineInterval,
     };
-  }, [filteredTasks, zoomLevel]);
+  }, [filteredTasks, tasks, zoomLevel]);
 
   const baseWidths = { day: 40, week: 100, month: 200 };
   const breakpointMultiplier =
@@ -719,6 +723,25 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                       ))}
                     </div>
 
+                    {/* Actual: a slim bar under the planned one, from the
+                        actual start to the actual finish (or today while
+                        running); red when late, green otherwise. */}
+                    {(() => {
+                      if (task.type === "Milestone") return null;
+                      const act = actualSpan(task, tasks, todayIST());
+                      if (!act) return null;
+                      const aLeft = (differenceInDays(new Date(act.start), startDate) / scale) * dayWidth;
+                      const aWidth = Math.max(((differenceInDays(new Date(act.end), new Date(act.start)) + 1) / scale) * dayWidth, 4);
+                      const late = isLate(act);
+                      return (
+                        <div
+                          aria-label={`Actual ${format(new Date(act.start), "MMM d")} to ${act.inProgress ? "today" : format(new Date(act.end), "MMM d")}, ${slipLabel(act)}`}
+                          className={`absolute h-1.5 rounded-full pointer-events-none ${late ? "bg-danger" : "bg-success"} ${act.inProgress ? "opacity-60" : ""}`}
+                          style={{ left: aLeft, width: aWidth, top: 40 }}
+                        />
+                      );
+                    })()}
+
                     {/* Task Bar */}
                     <div
                       /*
@@ -985,7 +1008,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="bg-white/5 p-2 rounded-lg">
                   <div className="text-[10px] text-white/55 uppercase tracking-widest font-bold mb-1">
-                    Start
+                    Plan start
                   </div>
                   <div className="font-medium text-white/80">
                     {format(
@@ -996,7 +1019,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                 </div>
                 <div className="bg-white/5 p-2 rounded-lg">
                   <div className="text-[10px] text-white/55 uppercase tracking-widest font-bold mb-1">
-                    End
+                    Plan end
                   </div>
                   <div className="font-medium text-white/80">
                     {format(new Date(hoveredTask.task.endDate), "MMM d, yyyy")}
@@ -1004,6 +1027,23 @@ export const GanttChart: React.FC<GanttChartProps> = ({
                 </div>
               </div>
 
+              {(() => {
+                const act = actualSpan(hoveredTask.task, tasks, todayIST());
+                if (!act) return null;
+                return (
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="bg-white/5 p-2 rounded-lg">
+                      <div className="text-[10px] text-white/55 uppercase tracking-widest font-bold mb-1">Actual start</div>
+                      <div className="font-medium text-white/80">{format(new Date(act.start), "MMM d, yyyy")}</div>
+                    </div>
+                    <div className="bg-white/5 p-2 rounded-lg">
+                      <div className="text-[10px] text-white/55 uppercase tracking-widest font-bold mb-1">Actual end</div>
+                      <div className="font-medium text-white/80">{act.inProgress ? "In progress" : format(new Date(act.end), "MMM d, yyyy")}</div>
+                    </div>
+                    <div className={`col-span-2 text-[11px] font-bold ${isLate(act) ? "text-white" : "text-success-on-dark"}`}>{slipLabel(act)}</div>
+                  </div>
+                );
+              })()}
               {hoveredTask.task.activityCodes &&
                 hoveredTask.task.activityCodes.length > 0 && (
                   <div className="pt-1">

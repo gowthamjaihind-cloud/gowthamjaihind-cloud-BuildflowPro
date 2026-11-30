@@ -18,7 +18,7 @@ export const MONEY_HIDDEN_ROLES = ["Site Engineer"];
 export const MONEY_TABS = ["insights", "labor", "costs", "estimates"];
 
 /** Project collections the rules keep from roles that do not see money. */
-export const MONEY_COLLECTIONS = ["costs", "receipts", "vendor_bills", "ledger", "client_payments", "ra_bills", "estimates"];
+export const MONEY_COLLECTIONS = ["costs", "cost_heads", "receipts", "vendor_bills", "ledger", "client_payments", "ra_bills", "estimates"];
 
 export const canSeeMoney = (role?: string | null) => !MONEY_HIDDEN_ROLES.includes(String(role || ""));
 

@@ -15,6 +15,8 @@ export type Prepared =
   | { kind: "vendorPayment"; vendorId: string; vendorName: string; amount: number; date: string; method: string; reference: string; description: string; balanceBefore?: number; receiptUrl?: string; duplicate?: string }
   | { kind: "vendor"; name: string; type: "Material" | "Labor" | "Both"; phone: string; gstin: string; contactPerson: string; address: string }
   | { kind: "material"; name: string; unit: string; rate: number; hsn: string; gstRate: number; taxNote?: string }
+  // A direct cost: spend not tied to a task (Cost Management -> Direct Costs).
+  | { kind: "directCost"; amount: number; date: string; category: string; description: string; headId: string; headName: string; newHead: boolean }
   | { kind: "approve"; poNumber: string } // approve a Draft PO ("" = list the ones waiting)
   | { kind: "log" } // a daily work report: handed to the daily-log reader (bot/aiLog.ts)
   | { kind: "question"; topic: "stock" | "progress" | "payments" | "orders" | "general"; materialIds: string[]; question: string }
@@ -28,6 +30,8 @@ const money = (v: unknown) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 const METHODS = ["Bank Transfer", "Cheque", "Cash", "UPI"];
+/** The categories the app's Add Direct Cost form offers (CostManagement.tsx). */
+export const COST_CATEGORIES = ["Labor", "Equipment", "Subcontractor", "Transport", "Other"];
 const GST = [0, 0.25, 3, 5, 12, 18, 28];
 
 export function buildActionPrompt(ctx: PoContext, text: string | null): string {
@@ -36,6 +40,9 @@ export function buildActionPrompt(ctx: PoContext, text: string | null): string {
 The request may be in English, Tamil, Hindi, or a mix (written in any script, or spoken).
 ${text === null ? "The request is the attached audio. Write what was said, in its original language, as \"transcript\"." : `REQUEST: ${clip(text, 1500)}`}
 Today is ${ctx.today}. Dates are day first in India ("5/12" is 5 December). Amounts are rupees; "1.5 lakh" = 150000, "2 crore" = 20000000, "50k" = 50000.
+
+HEADS for direct costs (id | name):
+${list((ctx.heads || []).map((h) => `${h.id} | ${h.name}`))}
 
 VENDORS (id | name):
 ${list(ctx.vendors.map((v) => `${v.id} | ${v.name}`))}
@@ -50,16 +57,17 @@ Choose "intent":
   "hsn" and "gstRate": only for a chosen material whose HSN above is "-": the Indian HSN code (4, 6 or 8 digits) and the current GST rate (%) you believe apply. Otherwise null.
 - "vendor_payment": money PAID BY US to a vendor/supplier/subcontractor ("paid ABC Traders 1.2 lakh", "payment made to ..."). Fill "vendorId" (from VENDORS, by meaning and spelling; null if none matches), "amount", "date" (YYYY-MM-DD, today if not said, never in the future), "method" (one of ${METHODS.join(", ")}), "reference", "description".
 - "client_payment": money RECEIVED from the client/owner for this project (never a payment made to a vendor). Fill "amount", "date" (YYYY-MM-DD, today if not said, never in the future), "method" (one of ${METHODS.join(", ")}), "reference" (cheque/UTR/transaction number or ""), "description".
+- "direct_cost": an expense to record in the project's costs that is not a vendor payment or a purchase order ("make a direct cost entry", "add expense", "miscellaneous 2135", "diesel 4000 for the JCB", "tea and snacks for workers 600"). Fill "amount", "date" (YYYY-MM-DD, today if not said, never in the future), "category" (one of ${COST_CATEGORIES.join(", ")}: "Other" for miscellaneous, petty and general expenses), "description" (what it was for, in English, e.g. "Miscellaneous"), "headId" (the head from HEADS it belongs under, by meaning and spelling, or null), and "headName" (only when no head in HEADS fits and the user names one, e.g. "under Site expenses" or "as miscellaneous" -> "Miscellaneous"; else "").
 - "add_vendor": add a new vendor/supplier/subcontractor. Fill "vendor": {"name","type" ("Material", "Labor" or "Both"),"phone","gstin","contactPerson","address"} ("" for anything not said).
 - "add_material": add a new material to the project's inventory. Fill "material": {"name","unit" (bag, kg, MT, cft, cum, sqft, rmt, nos, litre, load),"rate" (or 0),"hsn" (the Indian HSN code for it, 4-8 digits, said or your best knowledge),"gstRate" (its current GST rate: ${GST.join(", ")})}.
 - "approve_po": approve a purchase order, or see which are waiting for approval ("approve PO 12", "pending approvals"). Fill "poNumber" with the number said (e.g. "PO-2026-0012" or just "12"), or "" for all waiting.
 - "daily_log": a report of work done today on site (progress %, labour, materials used, equipment). Fill nothing else.
 - "question": the user asks about this project's data. Fill "topic": "stock" (material quantities left), "progress" (schedule, % done, delays), "payments" (client payments, balance), "orders" (purchase orders and deliveries), or "general"; "materialIds" for any materials named; "question" restated briefly in English.
-- "other": anything else. Put a one-sentence "reply" saying what you can do: purchase orders and approving them, payments to vendors and from the client, new vendors and materials, daily logs, and questions about stock, progress, payments and orders.
+- "other": anything else. Put a one-sentence "reply" saying what you can do: purchase orders and approving them, payments to vendors and from the client, direct cost entries, new vendors and materials, daily logs, and questions about stock, progress, payments and orders.
 Never invent an id.
 
 Answer with JSON only:
-{"intent":"...","transcript":"","poNumber":"","vendorId":null,"items":[],"expectedDeliveryDate":null,"notes":"","unmatched":[],"amount":0,"date":null,"method":"","reference":"","description":"","vendor":{},"material":{},"topic":"","materialIds":[],"question":"","reply":""}`;
+{"intent":"...","transcript":"","poNumber":"","vendorId":null,"items":[],"expectedDeliveryDate":null,"notes":"","unmatched":[],"amount":0,"date":null,"method":"","reference":"","description":"","category":"","headId":null,"headName":"","vendor":{},"material":{},"topic":"","materialIds":[],"question":"","reply":""}`;
 }
 
 export function sanitizeAction(raw: any, ctx: PoContext, typedText: string | null): ParseResult {
@@ -98,6 +106,26 @@ export function sanitizeAction(raw: any, ctx: PoContext, typedText: string | nul
       date: /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= ctx.today ? d : ctx.today,
       method: METHODS.includes(raw.method) ? raw.method : "Bank Transfer",
       reference: clip(raw.reference, 60), description: clip(raw.description, 200),
+    });
+  }
+  if (intent === "direct_cost") {
+    const amount = money(raw.amount);
+    if (!amount) return out({ kind: "other", reply: "How much was spent, and on what? For example: \"Direct cost 2,135 for miscellaneous on 14/11\"." });
+    const d = String(raw.date || "");
+    // The head: one of the project's by id, else by the name said (any
+    // spelling of an existing one), else a new head to add on Confirm.
+    const heads = ctx.heads || [];
+    const said = clip(raw.headName, 60);
+    const head = heads.find((h) => h.id === String(raw.headId ?? "")) || (said ? heads.find((h) => h.name.trim().toLowerCase() === said.toLowerCase()) : undefined);
+    return out({
+      kind: "directCost",
+      amount,
+      date: /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= ctx.today ? d : ctx.today,
+      category: COST_CATEGORIES.includes(raw.category) ? raw.category : "Other",
+      description: clip(raw.description, 200) || "Direct cost",
+      headId: head?.id || "",
+      headName: head?.name || said,
+      newHead: !head && !!said,
     });
   }
   if (intent === "add_vendor") {
@@ -150,7 +178,7 @@ export function sanitizeAction(raw: any, ctx: PoContext, typedText: string | nul
   }
   return out({
     kind: "other",
-    reply: clip(raw?.reply, 300) || "I can prepare purchase orders, record client payments, add vendors and materials, log daily work, and answer questions about stock, progress, payments and orders. For example: \"Order 100 bags of cement from ABC Traders\".",
+    reply: clip(raw?.reply, 300) || "I can prepare purchase orders, record client payments and direct costs, add vendors and materials, log daily work, and answer questions about stock, progress, payments and orders. For example: \"Order 100 bags of cement from ABC Traders\".",
   });
 }
 
@@ -182,6 +210,7 @@ export function actionFor(p: Prepared): import("./permissions").Action | null {
     case "vendorPayment": return "vendorpay.create";
     case "vendor": return "vendor.create";
     case "material": return "material.create";
+    case "directCost": return "cost.create";
     case "log": return "log.create";
     case "question": return p.topic === "payments" || p.topic === "orders" ? "ask.money" : "ask.site";
     default: return null;
