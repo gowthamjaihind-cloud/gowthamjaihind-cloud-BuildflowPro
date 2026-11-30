@@ -1,4 +1,5 @@
 import { marginPctOf } from "../lib/labourCost";
+import { actualSpan, slipLabel, isLate, todayIST } from "../lib/actualDates";
 import { useQueryClient } from "@tanstack/react-query";
 import React, { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "../i18n";
@@ -920,14 +921,39 @@ export const WBSView: React.FC<WBSViewProps> = ({ projectId }) => {
           </div>
 
           <div className="flex items-center gap-2 md:gap-4 lg:gap-6 px-1 md:px-4 shrink-0 justify-end">
-            <div className="w-24 hidden xl:flex flex-col shrink-0 text-left">
-              <span className="text-[10px] font-bold text-ink">
-                {formatDate(task.startDate)}
-              </span>
-              <span className="text-[10px] font-bold text-ink-muted">
-                {formatDate(task.endDate)} ({task.duration}d)
-              </span>
-            </div>
+            {(() => {
+              // Actual dates once work has started (the plan stays below for
+              // comparison); the plan alone before that.
+              const act = actualSpan(task, tasks, todayIST());
+              if (!act) {
+                return (
+                  <div className="w-28 hidden xl:flex flex-col shrink-0 text-left">
+                    <span className="text-[10px] font-bold text-ink">{formatDate(task.startDate)}</span>
+                    <span className="text-[10px] font-bold text-ink-muted">
+                      {formatDate(task.endDate)} ({task.duration}d)
+                    </span>
+                  </div>
+                );
+              }
+              const late = isLate(act);
+              return (
+                <div
+                  className="w-28 hidden xl:flex flex-col shrink-0 text-left"
+                  title={`Actual ${formatDate(act.start)} to ${act.inProgress ? "today (in progress)" : formatDate(act.end)} (${act.days}d), ${slipLabel(act)}; planned ${formatDate(task.startDate)} to ${formatDate(task.endDate)} (${task.duration}d)`}
+                >
+                  <span className="text-[10px] font-bold text-ink">
+                    <span className="text-[8px] font-black uppercase tracking-widest text-primary mr-1">Actual</span>
+                    {formatDate(act.start)}
+                  </span>
+                  <span className={`text-[10px] font-bold truncate ${late ? "text-danger" : "text-ink-muted"}`}>
+                    {act.inProgress ? "In progress" : `${formatDate(act.end)} · ${slipLabel(act)}`}
+                  </span>
+                  <span className="text-[9px] font-semibold text-ink-muted/80 truncate">
+                    Plan {formatDate(task.startDate)}–{formatDate(task.endDate)}
+                  </span>
+                </div>
+              );
+            })()}
             <div className="w-16 hidden xl:block text-center shrink-0">
               <span
                 className={`text-[10px] font-black ${task.freeFloat === 0 ? "text-danger" : "text-success"}`}
@@ -1254,7 +1280,7 @@ export const WBSView: React.FC<WBSViewProps> = ({ projectId }) => {
                 WBS
               </div>
               <div className="flex items-center gap-1.5 md:gap-4 lg:gap-6 px-1.5 md:px-4 shrink-0">
-                <div className="w-24 hidden xl:block">{t("dashboard.timeline")}</div>
+                <div className="w-28 hidden xl:block">{t("dashboard.timeline")}</div>
                 <div className="w-16 hidden xl:block text-center">Spare days</div>
                 {seeMoney && <div className="w-14 sm:w-24 md:w-28 text-right">{t("dashboard.budget")}</div>}
                 {seeMoney && <div className="w-14 sm:w-24 md:w-28 text-right">{t("an.actual")}</div>}

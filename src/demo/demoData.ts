@@ -121,6 +121,12 @@ export const demoTasks = [
   leaf("t22", "p7", "Handover", "Snagging & rectification", 121, 130, 0, 85000, 0),
   leaf("t23", "p7", "Handover", "EB connection & handover", 131, 135, 0, 120000, 0),
 ];
+// When the first-floor work really ran (from the site's daily logs): a day
+// late on each, and the blockwork still going. The WBS and the Gantt show
+// these beside the plan.
+for (const [id, start, end] of [["t9", -34, -21], ["t10", -20, -15], ["t11", -14, null]] as const) {
+  Object.assign(demoTasks.find((t) => t.id === id)!, { actualStartDate: d(start), ...(end === null ? {} : { actualEndDate: d(end) }) });
+}
 
 // --- Parties ---------------------------------------------------------------
 export const demoVendors = [
