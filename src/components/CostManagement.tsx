@@ -2104,10 +2104,10 @@ export const CostManagement: React.FC<CostManagementProps> = ({
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-surface rounded-2xl w-full max-w-md overflow-hidden shadow-2xl"
+              className="bg-surface rounded-2xl w-full max-w-md overflow-hidden shadow-2xl flex flex-col max-h-[calc(100dvh-2rem)]"
             >
               <DialogBehaviour />
-              <div className="bg-primary p-5 md:p-6 text-on-primary flex justify-between items-center">
+              <div className="bg-primary p-5 md:p-6 text-on-primary flex justify-between items-center shrink-0">
                 <div>
                   <h3 className="text-xl font-bold">
                     {newEntry.id ? "Edit Transaction" : "Add Transaction"}
@@ -2134,7 +2134,7 @@ export const CostManagement: React.FC<CostManagementProps> = ({
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <form onSubmit={handleAddEntry} className="p-5 md:p-6 space-y-6">
+              <form onSubmit={handleAddEntry} className="p-5 md:p-6 space-y-6 overflow-y-auto overscroll-contain min-h-0">
                 <div className="space-y-4">
                   <input type="hidden" value="" />
 
