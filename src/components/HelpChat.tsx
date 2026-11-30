@@ -179,7 +179,10 @@ export const HelpChat: React.FC = () => {
       setLastProblem({ text, checks });
       setBusy("Thinking…");
       try {
-        const { answer } = await callHelpChat({ orgId, messages: plain(withChecks), checks });
+        // The conversation up to the user's problem; the check results go
+        // separately in `checks`. Ending on the "I checked 7 things" line
+        // instead made the server refuse it ("Ask a question first", 400).
+        const { answer } = await callHelpChat({ orgId, messages: plain(withQ), checks });
         setTurns([...withChecks, { role: "assistant", text: answer }]);
       } catch (e) {
         setError(errText(e));
