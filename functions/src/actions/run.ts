@@ -66,15 +66,17 @@ export async function loadWho(uid: string, orgId: string, projectId: string) {
 }
 
 async function poContext(orgId: string, projectId: string): Promise<PoContext & { inventory: any[] }> {
-  const [suppliers, inventory] = await Promise.all([
+  const [suppliers, inventory, heads] = await Promise.all([
     db.collection(`${base(orgId, projectId)}/suppliers`).limit(300).get(),
     db.collection(`${base(orgId, projectId)}/inventory`).limit(300).get(),
+    db.collection(`${base(orgId, projectId)}/cost_heads`).limit(200).get(),
   ]);
   const inv = inventory.docs.map((d) => ({ id: d.id, ...(d.data() as any) }));
   return {
     today: istToday(),
     vendors: suppliers.docs.map((d) => ({ id: d.id, name: String((d.data() as any).name || "").slice(0, 80) })).filter((v) => v.name),
     materials: inv.map((x) => ({ id: x.id, materialId: String(x.materialId || ""), name: String(x.name || "").slice(0, 80), unit: String(x.unit || ""), rate: Number(x.avgUnitCost || x.unitCost) || 0, hsn: String(x.hsn || ""), gstRate: Number(x.gstRate) || 0 })).filter((m) => m.name),
+    heads: heads.docs.map((d) => ({ id: d.id, name: String((d.data() as any).name || "").slice(0, 60) })).filter((h) => h.name),
     inventory: inv,
   };
 }
@@ -332,12 +334,22 @@ export async function confirmAction(id: string, uid: string): Promise<{ message:
       await db.collection(`${b}/suppliers`).add({ name: pending.name, type: pending.type, contactPerson: pending.contactPerson, email: "", phone: pending.phone, address: pending.address, gstin: pending.gstin, projectId: p.projectId, outstandingBalance: 0, ...by });
       result = { message: `Added ${pending.name} to this project's vendors.` };
     } else if (pending.kind === "directCost") {
-      // As the app's Add Direct Cost (CostManagement.tsx): actual spend with no task.
+      // As the app's Add Direct Cost (CostManagement.tsx): actual spend with no task,
+      // under its head. A new head is added first -- or the same name, if it
+      // was added since the preview.
+      let headId = pending.headId, headName = pending.headName;
+      if (!headId && headName) {
+        const heads = db.collection(`${b}/cost_heads`);
+        const all = await heads.limit(200).get();
+        const same = all.docs.find((d) => String(d.data().name || "").trim().toLowerCase() === headName.trim().toLowerCase());
+        if (same) { headId = same.id; headName = String(same.data().name); }
+        else headId = (await heads.add({ projectId: p.projectId, name: headName, createdAt: new Date().toISOString(), ...by })).id;
+      }
       await db.collection(`${b}/costs`).add({
         projectId: p.projectId, description: pending.description, amount: pending.amount, type: "Actual",
-        category: pending.category, date: pending.date, ...by, createdAt: new Date().toISOString(),
+        category: pending.category, date: pending.date, ...(headName ? { headId, headName } : {}), ...by, createdAt: new Date().toISOString(),
       });
-      result = { message: `Recorded a direct cost of ₹${pending.amount.toLocaleString("en-IN")} (${pending.description}).` };
+      result = { message: `Recorded a direct cost of ₹${pending.amount.toLocaleString("en-IN")}${headName ? ` under ${headName}` : ""} (${pending.description}).` };
     } else if (pending.kind === "material") {
       const dupe = await db.collection(`${b}/inventory`).where("name", "==", pending.name).limit(1).get();
       if (!dupe.empty) throw new HttpsError("already-exists", `${pending.name} is already in this project's inventory.`);

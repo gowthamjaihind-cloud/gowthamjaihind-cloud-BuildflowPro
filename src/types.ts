@@ -562,6 +562,17 @@ export interface CostEntry {
   category: string;
   date: string;
   isAccrual?: boolean;
+  /** Direct costs: the head it is grouped under (cost_heads), and its name when saved. */
+  headId?: string;
+  headName?: string;
+}
+
+/** A head that direct costs are grouped under, kept per project like vendors. */
+export interface CostHead {
+  id: string;
+  projectId: string;
+  name: string;
+  createdAt?: string;
 }
 
 export interface ProjectDocument {

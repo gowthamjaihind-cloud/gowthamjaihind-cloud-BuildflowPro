@@ -259,6 +259,20 @@ export const demoCosts = [
   { id: "c11", projectId: DEMO_PROJECT_ID, taskId: "t10", description: "FF column concreting", amount: 292000, type: "Actual", category: "Material", date: d(-18) },
   { id: "c12", projectId: DEMO_PROJECT_ID, taskId: "t11", description: "Scaffolding hire — first floor", amount: 34000, type: "Actual", category: "Other", date: d(-7) },
   { id: "c13", projectId: DEMO_PROJECT_ID, taskId: "t16", description: "Electrician advance", amount: 45000, type: "Actual", category: "Labor", date: d(-9) },
+  // Direct costs: spend booked to the project, under its heads (Cost Management -> Direct Costs).
+  { id: "dc1", projectId: DEMO_PROJECT_ID, description: "Diesel for generator", amount: 4200, type: "Actual", category: "Equipment", date: d(-24), headId: "ch2", headName: "Diesel" },
+  { id: "dc2", projectId: DEMO_PROJECT_ID, description: "Site office stationery", amount: 850, type: "Actual", category: "Other", date: d(-20), headId: "ch3", headName: "Site office" },
+  { id: "dc3", projectId: DEMO_PROJECT_ID, description: "Water tanker", amount: 1800, type: "Actual", category: "Transport", date: d(-15), headId: "ch1", headName: "Site expenses" },
+  { id: "dc4", projectId: DEMO_PROJECT_ID, description: "Diesel for mixer", amount: 3100, type: "Actual", category: "Equipment", date: d(-10), headId: "ch2", headName: "Diesel" },
+  { id: "dc5", projectId: DEMO_PROJECT_ID, description: "Miscellaneous", amount: 2135, type: "Actual", category: "Other", date: d(-6), headId: "ch1", headName: "Site expenses" },
+  { id: "dc6", projectId: DEMO_PROJECT_ID, description: "Night watchman, November", amount: 9000, type: "Actual", category: "Labor", date: d(-2), headId: "ch4", headName: "Security" },
+];
+
+export const demoCostHeads = [
+  { id: "ch1", projectId: DEMO_PROJECT_ID, name: "Site expenses" },
+  { id: "ch2", projectId: DEMO_PROJECT_ID, name: "Diesel" },
+  { id: "ch3", projectId: DEMO_PROJECT_ID, name: "Site office" },
+  { id: "ch4", projectId: DEMO_PROJECT_ID, name: "Security" },
 ];
 
 export const demoLedger = [
@@ -350,6 +364,7 @@ export const demoCollections: Record<string, any[]> = {
   purchase_orders: demoPurchaseOrders,
   goodsReceiptNotes: demoGRNs,
   costs: demoCosts,
+  cost_heads: demoCostHeads,
   labor_rate_cards: demoLaborRates,
   ledger: demoLedger,
   dailyLogs: demoDailyLogs,

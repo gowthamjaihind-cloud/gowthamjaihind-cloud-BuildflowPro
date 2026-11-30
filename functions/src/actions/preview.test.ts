@@ -25,8 +25,8 @@ describe("action previews", () => {
     expect(previewLines({ kind: "payment", amount: 150000, date: "2026-11-17", method: "UPI", reference: "4471", description: "2nd instalment" }, "P")).toContain("Amount: ₹1,50,000");
     expect(previewLines({ kind: "vendor", name: "Sri Murugan Steels", type: "Material", phone: "", gstin: "", contactPerson: "", address: "" }, "P").join(" ")).toMatch(/GSTIN: not given/);
     expect(blockers({ kind: "material", name: "Sand", unit: "load", rate: 0, hsn: "", gstRate: 0 })).toEqual([]);
-    const cost = previewLines({ kind: "directCost", amount: 2135, date: "2026-11-14", category: "Other", description: "Miscellaneous" }, "P");
+    const cost = previewLines({ kind: "directCost", amount: 2135, date: "2026-11-14", category: "Other", description: "Miscellaneous", headId: "", headName: "Miscellaneous", newHead: true }, "P");
     expect(cost).toContain("Amount: ₹2,135");
-    expect(cost.join(" ")).toMatch(/Category: Other.*For: Miscellaneous/);
+    expect(cost.join(" ")).toMatch(/Head: Miscellaneous \(new head: added when you confirm\).*Category: Other.*For: Miscellaneous/);
   });
 });

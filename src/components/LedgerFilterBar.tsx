@@ -12,8 +12,10 @@ interface Props {
   parties?: { id: string; name: string }[];
   partyLabel?: string;
   kinds: { id: string; label: string }[];
-  /** What "in" and "out" mean on this ledger. */
-  directionLabels: { in: string; out: string };
+  /** What "in" and "out" mean on this ledger; omit where all entries go one way. */
+  directionLabels?: { in: string; out: string };
+  /** The "Entry type" filter's heading. */
+  kindLabel?: string;
   /** "Showing 12 of 48 entries" line, rendered under the bar. */
   summary?: React.ReactNode;
 }
@@ -32,7 +34,7 @@ const labelCls = "text-[10px] font-black text-ink-muted uppercase tracking-wides
  * Search, a date range with presets, and (under "Filters") party, money in or
  * out, entry type and amount. Shared by the vendor ledger and the cash book.
  */
-export const LedgerFilterBar: React.FC<Props> = ({ value: f, onChange, parties, partyLabel = "Vendor", kinds, directionLabels, summary }) => {
+export const LedgerFilterBar: React.FC<Props> = ({ value: f, onChange, parties, partyLabel = "Vendor", kinds, directionLabels, kindLabel = "Entry type", summary }) => {
   const [open, setOpen] = useState(false);
   const [partySearch, setPartySearch] = useState("");
   const now = today();
@@ -58,7 +60,7 @@ export const LedgerFilterBar: React.FC<Props> = ({ value: f, onChange, parties, 
             type="search"
             value={f.search}
             onChange={(e) => set({ search: e.target.value })}
-            placeholder="Search description, reference, vendor…"
+            placeholder={`Search description, reference, ${partyLabel.toLowerCase()}…`}
             className={`${fieldCls} pl-9`}
           />
         </label>
@@ -116,6 +118,7 @@ export const LedgerFilterBar: React.FC<Props> = ({ value: f, onChange, parties, 
             </div>
           </div>
 
+          {directionLabels && (
           <div className="space-y-1.5">
             <span className={labelCls}>Money</span>
             <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Money in or out">
@@ -126,9 +129,10 @@ export const LedgerFilterBar: React.FC<Props> = ({ value: f, onChange, parties, 
               ))}
             </div>
           </div>
+          )}
 
           <div className="space-y-1.5">
-            <span className={labelCls}>Entry type</span>
+            <span className={labelCls}>{kindLabel}</span>
             <div className="flex flex-wrap gap-1.5">
               {kinds.map((k) => (
                 <button key={k.id} type="button" aria-pressed={f.kinds.includes(k.id)} onClick={() => set({ kinds: toggle(f.kinds, k.id) })} className={chip(f.kinds.includes(k.id))}>

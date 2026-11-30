@@ -19,6 +19,8 @@ export interface PoContext {
   today: string; // YYYY-MM-DD, India
   vendors: { id: string; name: string }[];
   materials: { id: string; materialId?: string; name: string; unit: string; rate: number; hsn: string; gstRate: number }[];
+  /** The project's heads for direct costs (cost_heads); only the action chat reads them. */
+  heads?: { id: string; name: string }[];
 }
 
 export interface PoDraft {

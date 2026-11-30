@@ -8,6 +8,7 @@ export function useProjectData<T>(
     | "purchase_orders"
     | "goodsReceiptNotes"
     | "costs"
+    | "cost_heads"
     | "labor_rate_cards"
     | "ledger"
     | "receipts"
