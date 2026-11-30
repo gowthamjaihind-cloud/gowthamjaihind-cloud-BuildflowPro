@@ -1,4 +1,6 @@
 import { isValidGstin, stateCodeOf, GST_STATES } from "../lib/poTax";
+import { paymentModeOf, paymentBadge, type PaymentMode } from "../lib/paymentMode";
+import { payableInvoices } from "../lib/payableInvoices";
 import { LedgerFilterBar } from "./LedgerFilterBar";
 import { EMPTY_FILTER, periodBalances, type LedgerFilter, type LedgerRow } from "../lib/ledgerFilter";
 import React, { useState, useEffect, useMemo } from "react";
@@ -274,13 +276,22 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
     items: [],
   });
 
-  const [newPayment, setNewPayment] = useState({
+  const [newPayment, setNewPayment] = useState<{
+    supplierId: string; amount: number; date: string; description: string;
+    receiptId?: string; overrideReason?: string;
+    /** Cash or online; asked on every payment. */
+    paymentMethod?: PaymentMode | "";
+    /** UTR / transaction reference, for online payments. */
+    referenceNumber?: string;
+  }>({
     supplierId: "",
     amount: 0,
     date: new Date().toISOString().split("T")[0],
     description: "",
     receiptId: "",
     overrideReason: "",
+    paymentMethod: "",
+    referenceNumber: "",
   });
 
   useEffect(() => {
@@ -289,6 +300,7 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
     if (__DEMO__ && demoRequested()) {
       setVendors((demoCollections.suppliers || []) as any);
       setReceipts((demoCollections.receipts || []) as any);
+      setBills((demoCollections.vendor_bills || []) as any);
       setLedger((demoCollections.ledger || []) as any);
       setInventory((demoCollections.inventory || []) as any);
       setPurchaseOrders((demoCollections.purchase_orders || []) as any);
@@ -586,6 +598,14 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
     e.preventDefault();
     if (!isAdminOrOwner) return;
     if (!newPayment.supplierId || newPayment.amount <= 0) return;
+    if (!newPayment.paymentMethod) {
+      toast.error("Choose how it was paid: Cash or Online.");
+      return;
+    }
+    const methodFields = {
+      paymentMethod: newPayment.paymentMethod,
+      referenceNumber: newPayment.paymentMethod === "Online" ? (newPayment.referenceNumber || "").trim() : "",
+    };
     // An advance is legitimate, a slipped zero is not: ₹50,00,000 against
     // ₹60,925 due posted without a word.
     if (!editingPaymentId) {
@@ -632,6 +652,8 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
             date: new Date(newPayment.date).toISOString(),
             amount: newPayment.amount,
             description: newPayment.description || "Payment to Vendor",
+            referenceId: newPayment.receiptId || "",
+            ...methodFields,
           });
         });
       } else {
@@ -647,8 +669,8 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
 
           let overrideFields = {};
           if (newPayment.receiptId) {
-            const rcpt = receipts.find((r) => r.id === newPayment.receiptId);
-            if (rcpt && rcpt.matchStatus === "Has Discrepancies") {
+            const inv = payableInvoices({ vendorId: newPayment.supplierId, bills, receipts, payments: ledger }).find((i) => i.id === newPayment.receiptId);
+            if (inv?.discrepancy) {
               overrideFields = {
                 overriddenBy:
                   user?.displayName || user?.email || user?.uid || "Admin",
@@ -667,6 +689,7 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
             referenceType: "PAYMENT",
             referenceId: newPayment.receiptId || undefined,
             description: newPayment.description || "Payment to Vendor",
+            ...methodFields,
             ...overrideFields,
           });
 
@@ -683,6 +706,8 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
         amount: 0,
         date: new Date().toISOString().split("T")[0],
         description: "",
+        paymentMethod: "",
+        referenceNumber: "",
       });
     } catch (error) {
       console.error("Payment Failed:", error);
@@ -889,7 +914,7 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
       direction: e.type === "CREDIT" ? "in" : "out",
       kind: ledgerKindOf(e),
       amount: Number(e.amount) || 0,
-      text: [vendorName(e.vendorId), LEDGER_KINDS.find((k) => k.id === ledgerKindOf(e))?.label, e.description, e.referenceId, e.overrideReason].filter(Boolean).join(" "),
+      text: [vendorName(e.vendorId), LEDGER_KINDS.find((k) => k.id === ledgerKindOf(e))?.label, e.description, e.referenceId, e.overrideReason, paymentModeOf(e.paymentMethod), e.referenceNumber].filter(Boolean).join(" "),
     }));
     // Today's outstanding of the vendors in view, and what their entries net
     // to: the difference is the balance before the first entry (as before).
@@ -1361,6 +1386,8 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
                           supplierId: vendor.id,
                           receiptId: "",
                           overrideReason: "",
+                          paymentMethod: "",
+                          referenceNumber: "",
                         });
                         setIsAddingPayment(true);
                       }}
@@ -1789,6 +1816,11 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
                         <div className="text-[10px] md:text-xs font-medium text-ink-muted tracking-tight leading-relaxed max-w-[200px] md:max-w-[300px] line-clamp-2">
                           {entry.description}
                         </div>
+                        {entry.referenceType === "PAYMENT" && paymentBadge(entry.paymentMethod, entry.referenceNumber) && (
+                          <span className="inline-block mt-1 text-[9px] md:text-[10px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full bg-success/12 text-success">
+                            {paymentBadge(entry.paymentMethod, entry.referenceNumber)}
+                          </span>
+                        )}
                         {entry.overrideReason && (
                           <div className="text-[8px] md:text-[10px] font-bold text-primary mt-1 uppercase tracking-widest border border-amber-200/50 bg-primary/10 px-1.5 py-0.5 rounded-full inline-block">
                             ⚠️ Override: {entry.overrideReason}
@@ -1819,6 +1851,9 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
                                         .toISOString()
                                         .split("T")[0],
                                       description: entry.description,
+                                      paymentMethod: ((m) => (m === "Cash" || m === "Online" ? m : m ? "Online" : ""))(paymentModeOf(entry.paymentMethod)),
+                                      referenceNumber: entry.referenceNumber || "",
+                                      receiptId: entry.referenceId || "",
                                     });
                                     setEditingPaymentId(entry.id);
                                     setIsAddingPayment(true);
@@ -1967,6 +2002,11 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
                     <div className="text-xs font-medium text-ink-muted tracking-tight leading-relaxed">
                       {entry.description}
                     </div>
+                    {entry.referenceType === "PAYMENT" && paymentBadge(entry.paymentMethod, entry.referenceNumber) && (
+                      <span className="inline-block mt-1.5 text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-success/12 text-success">
+                        {paymentBadge(entry.paymentMethod, entry.referenceNumber)}
+                      </span>
+                    )}
                     {entry.overrideReason && (
                       <div className="text-[10px] font-bold text-primary mt-2 uppercase tracking-widest border border-amber-200/50 bg-primary/10 px-2 py-1 rounded-full inline-block">
                         ⚠️ Override: {entry.overrideReason}
@@ -2010,6 +2050,9 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
                                   .toISOString()
                                   .split("T")[0],
                                 description: entry.description,
+                                paymentMethod: ((m) => (m === "Cash" || m === "Online" ? m : m ? "Online" : ""))(paymentModeOf(entry.paymentMethod)),
+                                referenceNumber: entry.referenceNumber || "",
+                                receiptId: entry.referenceId || "",
                               });
                               setEditingPaymentId(entry.id);
                               setIsAddingPayment(true);
@@ -2596,43 +2639,75 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
                 </div>
 
                 <div className="space-y-1">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">
+                    Paid by
+                  </span>
+                  <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Paid by">
+                    {(["Cash", "Online"] as const).map((m) => {
+                      const on = newPayment.paymentMethod === m;
+                      return (
+                        <button
+                          key={m}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          onClick={() => setNewPayment({ ...newPayment, paymentMethod: m })}
+                          className={`py-3.5 rounded-xl font-black text-sm border cursor-pointer ${on ? "bg-surface-dark text-white border-surface-dark" : "bg-panel text-ink-muted border-divider hover:text-ink"}`}
+                        >
+                          {m === "Cash" ? "Cash" : "Online (UPI / bank)"}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                {newPayment.paymentMethod === "Online" && (
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">
+                      UTR / transaction reference (optional)
+                    </label>
+                    <input
+                      placeholder="e.g. UTR 4471 0029 1145"
+                      maxLength={60}
+                      className="w-full bg-panel p-4 rounded-xl font-bold"
+                      value={newPayment.referenceNumber || ""}
+                      onChange={(e) => setNewPayment({ ...newPayment, referenceNumber: e.target.value })}
+                    />
+                  </div>
+                )}
+
+                <div className="space-y-1">
                   <label className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">
                     Invoice (Optional)
                   </label>
                   <select
-                    className="w-full bg-panel p-4 rounded-xl font-bold appearance-none"
-                    value={newPayment.receiptId}
+                    className="w-full bg-panel p-4 rounded-xl font-bold appearance-none disabled:opacity-60"
+                    value={newPayment.receiptId || ""}
+                    disabled={!newPayment.supplierId}
                     onChange={(e) => {
-                      const rcptId = e.target.value;
-                      const rcpt = receipts.find((r) => r.id === rcptId);
+                      const id = e.target.value;
+                      const inv = payableInvoices({ vendorId: newPayment.supplierId, bills, receipts, payments: ledger, exceptPaymentId: editingPaymentId }).find((i) => i.id === id);
                       setNewPayment({
                         ...newPayment,
-                        receiptId: rcptId,
-                        amount: rcpt ? rcpt.totalAmount : newPayment.amount,
+                        receiptId: id,
+                        // What is still due on it; the amount stays editable for a part payment.
+                        amount: inv ? inv.due || inv.total : newPayment.amount,
                       });
                     }}
                   >
-                    <option value="">No Invoice (Advance/General)</option>
-                    {receipts
-                      .filter((r) => r.supplierId === newPayment.supplierId)
-                      .map((r) => (
-                        <option key={r.id} value={r.id}>
-                          {r.invoiceNumber} - ₹
-                          {r.totalAmount.toLocaleString("en-IN")} (
-                          {r.matchStatus || "Unlinked"})
-                        </option>
-                      ))}
+                    <option value="">{newPayment.supplierId ? "No invoice (advance / general)" : "Choose the vendor first"}</option>
+                    {payableInvoices({ vendorId: newPayment.supplierId, bills, receipts, payments: ledger, exceptPaymentId: editingPaymentId }).map((inv) => (
+                      <option key={inv.id} value={inv.id}>
+                        {inv.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 {(() => {
-                  const selectedRcpt = receipts.find(
-                    (r) => r.id === newPayment.receiptId,
+                  const selectedInv = payableInvoices({ vendorId: newPayment.supplierId, bills, receipts, payments: ledger, exceptPaymentId: editingPaymentId }).find(
+                    (i) => i.id === newPayment.receiptId,
                   );
-                  if (
-                    selectedRcpt &&
-                    selectedRcpt.matchStatus === "Has Discrepancies"
-                  ) {
+                  if (selectedInv?.discrepancy) {
                     return (
                       <div className="space-y-1 bg-primary/10 p-4 rounded-xl border border-primary/30">
                         <label className="text-[10px] font-black uppercase tracking-widest text-primary-deep ml-1">

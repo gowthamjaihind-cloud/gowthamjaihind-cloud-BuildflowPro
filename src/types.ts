@@ -491,6 +491,10 @@ export interface VendorLedgerEntry {
   description: string;
   overriddenBy?: string;
   overrideReason?: string;
+  /** Payments: how it was paid ("Cash", "Online"; chat/Telegram also "UPI", "Bank Transfer", "Cheque"). */
+  paymentMethod?: string;
+  /** Payments: UTR / cheque / transaction number. */
+  referenceNumber?: string;
   // Set on LABOR_DEPLOYMENT entries that come from a change-order RA bill, so
   // the vendor ledger can show and total change-order labor separately.
   isChangeOrder?: boolean;

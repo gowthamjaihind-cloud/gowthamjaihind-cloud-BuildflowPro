@@ -277,12 +277,24 @@ export const demoCostHeads = [
 
 export const demoLedger = [
   { id: "l1", projectId: DEMO_PROJECT_ID, vendorId: "v1", date: d(-18), type: "CREDIT", amount: 577140, referenceType: "GRN", referenceId: "g1", description: "GRN-2026-0031 · PO-2026-0018" },
-  { id: "l2", projectId: DEMO_PROJECT_ID, vendorId: "v1", date: d(-9), type: "DEBIT", amount: 292640, referenceType: "PAYMENT", description: "NEFT payment" },
+  { id: "l2", projectId: DEMO_PROJECT_ID, vendorId: "v1", date: d(-9), type: "DEBIT", amount: 292640, referenceType: "PAYMENT", referenceId: "vb1", description: "NEFT payment", paymentMethod: "Online", referenceNumber: "UTR 4471 0029" },
   { id: "l3", projectId: DEMO_PROJECT_ID, vendorId: "v2", date: d(-14), type: "CREDIT", amount: 247200, referenceType: "GRN", referenceId: "g2", description: "GRN-2026-0032 · PO-2026-0019" },
-  { id: "l4", projectId: DEMO_PROJECT_ID, vendorId: "v2", date: d(-6), type: "DEBIT", amount: 151000, referenceType: "PAYMENT", description: "Cheque 004512" },
+  { id: "l4", projectId: DEMO_PROJECT_ID, vendorId: "v2", date: d(-6), type: "DEBIT", amount: 151000, referenceType: "PAYMENT", referenceId: "vb2", description: "Cheque 004512", paymentMethod: "Cheque", referenceNumber: "004512" },
   // The labour contractor: two certified RA bills, the first paid.
   ...demoRaBills.map((b) => ({ id: `l-${b.id}`, projectId: DEMO_PROJECT_ID, vendorId: "v4", date: b.createdAt, type: "CREDIT", amount: b.netAmount, referenceType: "LABOR_DEPLOYMENT", referenceId: b.id, description: `RA Bill - ${b.billNumber}`, isChangeOrder: false })),
   { id: "l5", projectId: DEMO_PROJECT_ID, vendorId: "v4", date: d(-12), type: "DEBIT", amount: demoRaBills[0].netAmount, referenceType: "PAYMENT", description: `NEFT payment · ${demoRaBills[0].billNumber}` },
+];
+
+// The suppliers' invoices behind those goods receipts, part paid.
+const bill = (id: string, vendorId: string, vendorName: string, invoiceNumber: string, day: number, grnId: string, total: number) => ({
+  id, projectId: DEMO_PROJECT_ID, vendorId, vendorName, invoiceNumber, invoiceDate: d(day), grnIds: [grnId], lineItems: [],
+  subtotalTaxable: Math.round(total / 1.18), totalCGST: Math.round((total - total / 1.18) / 2), totalSGST: Math.round((total - total / 1.18) / 2), totalIGST: 0,
+  grandTotal: total, taxMode: "gst-itemized", matchStatus: "Fully Matched", status: "posted", createdVia: "web",
+  createdByUid: "demo", createdByName: "Demo Owner", createdAt: d(day),
+});
+export const demoVendorBills = [
+  bill("vb1", "v1", "Sample Steel Supplier", "SSS/2026/1184", -18, "g1", 577140),
+  bill("vb2", "v2", "Sample Cement Supplier", "SCS-7731", -14, "g2", 247200),
 ];
 
 // --- Client estimates & documents ------------------------------------------
@@ -374,6 +386,7 @@ export const demoCollections: Record<string, any[]> = {
   equipment: [],
   client_payments: [],
   receipts: [],
+  vendor_bills: demoVendorBills,
   estimates: demoEstimates,
   documents: demoDocuments,
 };
