@@ -1,0 +1,18 @@
+{
+  "fps": 30,
+  "bpm": 120,
+  "shots": [
+    { "kind": "type", "beats": 2, "text": "9 PM.", "hit": true },
+    { "kind": "type", "beats": 2, "text": "Third call to site." },
+    { "kind": "type", "beats": 4, "text": "Still no idea what happened today." },
+    { "kind": "card", "beats": 3, "n": 1, "text": "You find out at night.", "hit": true },
+    { "kind": "phone", "beats": 14, "clip": "daily", "caption": "The site engineer logs it from site. You see it live." },
+    { "kind": "card", "beats": 3, "n": 2, "text": "Cement goes missing.", "hit": true },
+    { "kind": "phone", "beats": 20, "clip": "stock", "caption": "Every bag in, every bag used. Count it, and the gap shows." },
+    { "kind": "card", "beats": 3, "n": 3, "text": "Paying for the same day twice.", "hit": true },
+    { "kind": "phone", "beats": 14, "clip": "ra", "caption": "Every day billed comes from a daily log. A paid day is never billed again." },
+    { "kind": "logo", "beats": 4, "hit": true },
+    { "kind": "offer", "beats": 4 },
+    { "kind": "end", "beats": 5 }
+  ]
+}
