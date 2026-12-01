@@ -18,7 +18,7 @@ never creates accounts or handles passwords.
    - Bio:
      ```
      Daily logs, labour, materials & RA bills for Indian contractors
-     Your foreman updates the site from Telegram
+     Your site engineer updates the site from Telegram
      14-day free trial · no card
      ```
    - Link: `https://sitetru.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
@@ -54,7 +54,7 @@ Two things make or break it:
 ### Week 1: launch (what it is, who it's for)
 - Day 1 reel: launch film (vertical Pulse cut, 40 s): "Built for Indian sites."
 - Carousel: "5 signs your site has outgrown WhatsApp groups".
-- Reel: Telegram → dashboard: the foreman sends a message, the log appears.
+- Reel: Telegram → dashboard: the site engineer sends a message, the log appears.
 - Carousel: pricing: about ₹3 a day per project, 14-day trial, no card.
 - Reel: founder, 30 s, to camera: why you built it. [founder records]
 

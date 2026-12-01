@@ -1,0 +1,31 @@
+[
+  { "id": "mon-1-reel", "kicker": "New reel", "title": "Every vendor bill, checked against its PO.", "space": "post",
+    "note": "Share reel 1 to your story on top of this frame." },
+  { "id": "mon-2-poll", "tone": "light", "kicker": "Quick poll", "title": "Who checks vendor bills against the PO today?", "space": "sticker",
+    "note": "Poll sticker, 3 options: Me / My accountant / Nobody really" },
+
+  { "id": "tue-1-quiz", "tone": "light", "kicker": "Quick quiz", "title": "You're in Tamil Nadu. Your steel vendor is in Karnataka. Which tax?", "space": "sticker",
+    "note": "Quiz sticker: CGST + SGST / IGST (correct: IGST)" },
+  { "id": "tue-2-post", "kicker": "New post", "title": "CGST + SGST, or IGST?", "sub": "The answer, one slide at a time.", "space": "post",
+    "note": "Share post 2 (GST carousel) on top of this frame. Save to the Bills & POs highlight." },
+
+  { "id": "wed-1-reel", "kicker": "New reel", "title": "Where did the cement go?", "space": "post",
+    "note": "Share reel 3 on top of this frame." },
+  { "id": "wed-2-question", "tone": "light", "kicker": "Ask me", "title": "How do you count cement on site today?", "sub": "I'll share a few answers on Sunday.", "space": "sticker",
+    "note": "Question sticker." },
+
+  { "id": "thu-1-post", "kicker": "New post", "title": "Your site engineer doesn't need to see your margins.", "space": "post",
+    "note": "Share post 4 (roles carousel) on top of this frame." },
+  { "id": "thu-2-poll", "tone": "light", "kicker": "Quick poll", "title": "Can your site engineer see your rates today?", "space": "sticker",
+    "note": "Poll sticker: Yes / No" },
+
+  { "id": "fri-1-screen", "tone": "light", "kicker": "Inventory", "title": "Every bag in, every bag used.", "image": "marketing/video/screens-light/x-stock-card.png", "focus": "100% 0" },
+  { "id": "fri-2-link", "tone": "light", "kicker": "Try it", "title": "14 days free. No card.", "sub": "About ₹3 a day per site after that.", "space": "sticker",
+    "note": "Link sticker: https://sitetru.com/?utm_source=instagram&utm_medium=social&utm_campaign=2026-w50  Sticker text: Start free trial." },
+
+  { "id": "sat-1-reel", "kicker": "New reel", "title": "Never pay for the same day twice.", "space": "post",
+    "note": "Share reel 5 on top of this frame. Save to the Labour highlight." },
+
+  { "id": "sun-answer", "tone": "light", "kicker": "You asked", "title": "Your answers, shared.", "space": "sticker",
+    "note": "Open a question-box reply, tap Share, choose this frame as background and add your reply. 2-3 of them." }
+]

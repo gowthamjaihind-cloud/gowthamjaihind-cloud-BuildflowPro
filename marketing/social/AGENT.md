@@ -29,7 +29,7 @@ south, reading English or Tanglish. They respect people who know site work.
 
 - Daily logs: progress, labour by trade, materials, equipment, photos. A whole
   week in one go, each day with its own crew.
-- Telegram field logging: the foreman sends a message, a photo or a voice note;
+- Telegram field logging: the site engineer sends a message, a photo or a voice note;
   it lands in the dashboard. No app to train the crew on.
 - Scan a vendor bill: matched to the PO, rate and quantity differences flagged,
   goods receipt and stock updated.
@@ -78,7 +78,7 @@ or two where they help. Hashtags: 5–8, mixed size, at the end of the caption.
 
 | Pillar | Share | Example |
 |---|---|---|
-| Pain → fix (feature in 15 s) | 35% | "Your foreman sends a voice note. Sitetru writes the daily log." |
+| Pain → fix (feature in 15 s) | 35% | "Your site engineer sends a voice note. Sitetru writes the daily log." |
 | Site-money know-how | 25% | "How RA bills go wrong: billing the same day twice" |
 | How-to (from the video guides) | 20% | 30-s cut of a guide with captions |
 | Founder / build in public | 15% | why Sitetru, what shipped this week |
@@ -94,6 +94,9 @@ or two where they help. Hashtags: 5–8, mixed size, at the end of the caption.
 4. Make the assets it can: carousels with `render-carousel.mjs`, reel cuts
    from existing films/guides with ffmpeg (9:16, burned-in captions), and new
    demo recordings with the walkthrough recorder when a new feature needs one.
+   Guide reels: `weeks/<ISO week>/reels.json` cut with `cut-reel.mjs`, 12–20 s,
+   the screen zoomed in (crop 1.2:1) and a pain line, not a feature, as the
+   first-frame headline.
    Story frames: `weeks/<ISO week>/stories.json` rendered with
    `render-story.mjs`, plus `stories.md` saying which sticker goes on which
    frame (stories are posted by hand from the phone).
