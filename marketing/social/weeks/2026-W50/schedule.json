@@ -18,7 +18,7 @@
       "sitetru"
     ],
     "firstComment": "How do you check vendor bills today: by hand, your accountant, or not at all?",
-    "status": "draft"
+    "status": "approved"
   },
   {
     "id": "w50-2-gst",
@@ -45,7 +45,7 @@
       "sitetru"
     ],
     "firstComment": "Which state are most of your vendors in: yours or the next one?",
-    "status": "draft"
+    "status": "approved"
   },
   {
     "id": "w50-3-stock-card",
@@ -66,7 +66,7 @@
       "sitetru"
     ],
     "firstComment": "How often do you count stock on site: weekly, monthly, or when something runs out?",
-    "status": "draft"
+    "status": "approved"
   },
   {
     "id": "w50-4-roles",
@@ -91,7 +91,7 @@
       "sitetru"
     ],
     "firstComment": "Does your site engineer see your rates today?",
-    "status": "draft"
+    "status": "approved"
   },
   {
     "id": "w50-5-ra-bills",
@@ -111,6 +111,6 @@
       "sitetru"
     ],
     "firstComment": "Ever paid for the same day twice? Tell me how it was caught.",
-    "status": "draft"
+    "status": "approved"
   }
 ]
