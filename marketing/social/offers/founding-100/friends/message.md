@@ -19,6 +19,8 @@ If you run sites, or know a contractor, builder or site engineer who does, pleas
 https://sitetru.com/?utm_source=whatsapp&utm_medium=friends&utm_campaign=founding-100
 
 And honest feedback, good or bad, would mean a lot. Thank you!
+
+We're on Instagram too: https://instagram.com/sitetru
 ```
 [founder: a Tamil line here, e.g. thanking them or asking them to forward]
 
@@ -28,6 +30,7 @@ Built something for anyone running construction sites: Sitetru 🏗️
 Daily site reports, labour bills, material stock, all in one place.
 First 100 workspaces get 3 months free, no card: https://sitetru.com/?utm_source=whatsapp&utm_medium=friends&utm_campaign=founding-100
 Please forward to any contractor or builder you know 🙏
+Instagram: https://instagram.com/sitetru
 ```
 
 ## Notes
