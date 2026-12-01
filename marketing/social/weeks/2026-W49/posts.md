@@ -130,6 +130,14 @@ Free for 14 days, no card. Link in bio.
 
 ---
 
+## 6. Fri 4 Dec, 7:30 pm · Reel · Offer: Founding 100 · `draft`
+
+**Asset:** `reel-founding-100.mp4` (15 s, 9:16, launch score, cut on the beat). Cover: `reel-founding-100-cover.jpg`.
+Caption, first comment and push plan: `../../offers/founding-100/posts.md`.
+Approve on its own: week `2026-W49`, posts `6`. Pin it to the profile once it's live.
+
+---
+
 ## Stories (daily, 2–4 frames)
 
 Ready-made frames: `stories/`, with what to add to each in `stories.md`.
