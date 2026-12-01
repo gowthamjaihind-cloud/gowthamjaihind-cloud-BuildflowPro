@@ -32,10 +32,8 @@ const shots = {
     <div style="font-size:30px;font-weight:500;color:#C9D3E6;margin-top:22px">Daily logs · labour · materials · RA bills · from Telegram</div></div></div>`],
 };
 // 16:9 logo, e.g. the Telegram bot's description picture.
-shots["logo-960x540.png"] = [960, 540, `<div class="c" style="background:${BRAND.surfaceDark};color:#fff;flex-direction:row;gap:40px">
-    <div style="background:${BRAND.primary};border-radius:36px;padding:28px">${bars(130)}</div>
-    <div><div style="font-size:84px;font-weight:800;letter-spacing:-.02em">Sitetru</div>
-    <div style="font-size:30px;font-weight:600;color:${BRAND.primaryOnDark};margin-top:6px">Truth, reported from site.</div></div></div>`];
+shots["logo-960x540.png"] = [960, 540, `<div class="c" style="background:${BRAND.surfaceDark}">
+    <div style="background:${BRAND.primary};border-radius:64px;padding:52px">${bars(220)}</div></div>`];
 const highlights = { "start-here": "Start here", telegram: "Telegram", bills: "Bills & POs", labour: "Labour", pricing: "Pricing", faq: "FAQ" };
 for (const [k, label] of Object.entries(highlights)) {
   shots[`highlight-${k}.png`] = [1080, 1920, `<div class="c" style="background:${BRAND.surfaceDark};color:#fff;gap:40px">
