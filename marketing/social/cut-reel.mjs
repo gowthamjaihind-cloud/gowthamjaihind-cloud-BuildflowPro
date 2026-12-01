@@ -11,8 +11,9 @@
  * should be 1.2:1 (w:h) so it fills the 1080x900 box. The headline sits on the
  * first frame, so it is the hook: name the pain, not the feature.
  *
- * Also: { out, src, hook, trim } puts a hook line over the top of an existing
- * reel from second `trim` (used for reels that open on a logo).
+ * Also: { out, src, hook, trim, bg? } shrinks an existing full-bleed reel to 80%
+ * into Instagram's safe area and puts a hook line above it, from second `trim`
+ * (used for reels that open on a logo). `bg` fills the margin.
  *
  * Writes <out>.mp4 and <out>-cover.jpg next to the spec.
  */
@@ -30,7 +31,11 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
 const FONT = `data:font/woff2;base64,${readFileSync(resolve(HERE, "../walkthrough/fonts/Manrope-var.woff2")).toString("base64")}`;
 const esc = (s = "") => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-const W = 1080, H = 1920, BOX_Y = 520, BOX_H = 900, CAP_Y = 1450;
+// Instagram covers the top ~250 px, the bottom ~420 px (caption, username) and
+// the right ~120 px from mid-height down (like, comment, share), and the feed
+// shows only the middle 4:5 (y 285-1635). Everything that matters stays in
+// x 90-960, y 300-1490.
+const W = 1080, H = 1920, BOX_X = 90, BOX_Y = 560, BOX_W = 870, BOX_H = 726, CAP_Y = 1305, SAFE_X = 90, SAFE_W = 870;
 
 const spec = process.argv[2];
 if (!spec) throw new Error("usage: cut-reel.mjs <reels.json>");
@@ -61,23 +66,23 @@ for (const [n, r] of reels.entries()) {
   const out = join(dir, `${r.out}.mp4`);
   if (r.src) {
     // Hook over an existing reel, from `trim` seconds.
-    const hook = await png(`<div style="position:absolute;left:72px;right:72px;top:210px;font-size:74px;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:${BRAND.ink}">${esc(r.hook)}</div>`, join(tmp, `h${n}.png`));
+    const hook = await png(`<div style="position:absolute;left:${SAFE_X}px;width:${SAFE_W}px;top:300px;font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:${BRAND.ink}">${esc(r.hook)}</div>`, join(tmp, `h${n}.png`));
     ff(["-ss", String(r.trim), "-i", resolve(ROOT, r.src), "-i", hook, "-filter_complex",
-      "[0:v][1:v]overlay=0:0[v];[0:a]afade=t=in:d=0.3[a]", "-map", "[v]", "-map", "[a]",
+      `[0:v]scale=864:1536,pad=${W}:${H}:108:150:color=${r.bg || "#F5F7FA"}[sv];[sv][1:v]overlay=0:0[v];[0:a]afade=t=in:d=0.3[a]`, "-map", "[v]", "-map", "[a]",
       "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out]);
   } else {
     const src = resolve(ROOT, `public/media/guides/${r.guide}-1080.mp4`);
     const t0 = r.segments[0].from, t1 = r.segments.at(-1).to;
     const base = await png(`<div style="position:absolute;inset:0;background:${BRAND.surfaceDark}"></div>
-      <div style="position:absolute;left:72px;right:72px;top:250px">
+      <div style="position:absolute;left:${SAFE_X}px;width:${SAFE_W}px;top:310px">
         ${r.kicker ? `<div style="font-size:30px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${BRAND.primaryOnDark}">${esc(r.kicker)}</div>` : ""}
-        <div style="margin-top:18px;font-size:72px;line-height:1.06;font-weight:800;letter-spacing:-.02em;color:#fff">${esc(r.headline)}</div></div>
+        <div style="margin-top:18px;font-size:62px;line-height:1.06;font-weight:800;letter-spacing:-.02em;color:#fff">${esc(r.headline)}</div></div>
 `, join(tmp, `b${n}.png`), true);
     const cues = vtt(src.replace(/-1080\.mp4$/, ".vtt")).filter((c) => c.b > t0 + 0.2 && c.a < t1 - 0.2);
     const caps = [];
-    for (const [i, c] of cues.entries()) caps.push({ ...c, file: await png(`<div style="position:absolute;left:64px;right:64px;top:${CAP_Y}px;text-align:center;font-size:40px;line-height:1.3;font-weight:600;color:#fff">${esc(c.text)}</div>`, join(tmp, `c${n}-${i}.png`)) });
-    const parts = r.segments.map((s, i) => `[1:v]trim=${s.from}:${s.to},setpts=PTS-STARTPTS,crop=${s.crop[2]}:${s.crop[3]}:${s.crop[0]}:${s.crop[1]},scale=${W}:${BOX_H}:force_original_aspect_ratio=decrease,pad=${W}:${BOX_H}:(ow-iw)/2:(oh-ih)/2:color=${BRAND.page},setsar=1[s${i}];`).join("");
-    let g = `${parts}${r.segments.map((_, i) => `[s${i}]`).join("")}concat=n=${r.segments.length}:v=1:a=0[vid];[0:v][vid]overlay=0:${BOX_Y}:shortest=1[v0];`;
+    for (const [i, c] of cues.entries()) caps.push({ ...c, file: await png(`<div style="position:absolute;left:${SAFE_X}px;width:${SAFE_W}px;top:${CAP_Y}px;text-align:center;font-size:34px;line-height:1.3;font-weight:600;color:#fff">${esc(c.text)}</div>`, join(tmp, `c${n}-${i}.png`)) });
+    const parts = r.segments.map((s, i) => `[1:v]trim=${s.from}:${s.to},setpts=PTS-STARTPTS,crop=${s.crop[2]}:${s.crop[3]}:${s.crop[0]}:${s.crop[1]},scale=${BOX_W}:${BOX_H}:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=${BOX_W}:${BOX_H}:(ow-iw)/2:(oh-ih)/2:color=${BRAND.page},setsar=1[s${i}];`).join("");
+    let g = `${parts}${r.segments.map((_, i) => `[s${i}]`).join("")}concat=n=${r.segments.length}:v=1:a=0[vid];[0:v][vid]overlay=${BOX_X}:${BOX_Y}:shortest=1[v0];`;
     caps.forEach((c, i) => { g += `[v${i}][${i + 2}:v]overlay=0:0:enable='between(t,${Math.max(0, c.a - t0).toFixed(2)},${(c.b - t0).toFixed(2)})'[v${i + 1}];`; });
     g += `[1:a]atrim=${t0}:${t1},asetpts=PTS-STARTPTS,afade=t=in:d=0.15,afade=t=out:st=${(t1 - t0 - 0.4).toFixed(2)}:d=0.4[a]`;
     ff(["-loop", "1", "-framerate", "30", "-i", base, "-i", src, ...caps.flatMap((c) => ["-loop", "1", "-framerate", "30", "-i", c.file]),
