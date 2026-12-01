@@ -99,21 +99,24 @@
     "status": "approved"
   },
   {
-    "id": "w49-5-founder",
+    "id": "w49-5-story",
     "at": "2026-12-05T10:30:00+05:30",
     "type": "reel",
     "media": [
-      "founder-reel.mp4"
+      "reel-story.mp4"
     ],
-    "caption": "Why I built Sitetru, in 30 seconds.\n\nIf you run construction sites, I'd love your honest feedback.\nFree for 14 days, no card. Link in bio.",
+    "coverOffsetMs": 3000,
+    "caption": "9 PM. Third call to site. Still no idea what happened today.\n\nSitetru puts every site in one place:\n• Your site engineer logs the day from Telegram. You see it live.\n• Every bag of cement in and out. Count it, and the gap shows.\n• RA bills built from daily logs. A paid day is never billed again.\n\nFounding 100: the first 100 workspaces get 3 months free. No card to start. Link in bio.",
     "hashtags": [
-      "founder",
-      "buildinpublic",
       "constructionindia",
-      "startupindia",
+      "contractor",
+      "sitemanagement",
+      "civilengineering",
+      "builders",
+      "constructionbusiness",
       "sitetru"
     ],
-    "note": "Optional. Record it (script in posts.md), save it here as founder-reel.mp4, then approve.",
+    "firstComment": "Which one costs you most: the calls, the cement, or the labour bills?",
     "status": "draft"
   },
   {
