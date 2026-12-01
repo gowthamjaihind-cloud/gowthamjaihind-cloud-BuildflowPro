@@ -115,5 +115,26 @@
     ],
     "note": "Optional. Record it (script in posts.md), save it here as founder-reel.mp4, then approve.",
     "status": "draft"
+  },
+  {
+    "id": "w49-6-founding",
+    "at": "2026-12-04T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-founding-100.mp4"
+    ],
+    "coverOffsetMs": 500,
+    "caption": "Founding 100: the first 100 workspaces get Sitetru free for 3 months.\n\nStart the normal 14-day trial, no card. Log 5 daily reports in your first 14 days, from the app or Telegram, and your free period becomes 3 months from signup. After that it's the normal price, ₹99 per project a month or ₹990 a year.\n\nSpots left are live on sitetru.com. Apply for Founding 100 from the link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "civilengineering",
+      "sitemanagement",
+      "builders",
+      "constructionbusiness",
+      "sitetru"
+    ],
+    "firstComment": "Questions about Founding 100? Ask here, I answer every one.",
+    "status": "draft"
   }
 ]

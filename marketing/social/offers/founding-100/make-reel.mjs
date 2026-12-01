@@ -5,9 +5,9 @@
  *
  *   node marketing/social/offers/founding-100/make-reel.mjs
  *
- * NOT TO BE POSTED until the app offers Founding 100 (see
- * marketing/founding-100-brief.md). Text stays in Instagram's safe area
- * (x 90-960, y 300-1490).
+ * Wording and screens follow the app's own Founding 100 section
+ * (src/components/founding/FoundingSection.tsx) and the landing page's guide
+ * posters. Text stays in Instagram's safe area (x 90-960, y 300-1490).
  */
 import { readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
@@ -30,20 +30,24 @@ const big = (t, c = "#fff") => `<div style="font-size:150px;line-height:.98;font
 const mid = (t, c = "#fff") => `<div style="font-size:84px;line-height:1.04;font-weight:800;letter-spacing:-.025em;color:${c}">${t}</div>`;
 const small = (t, c = "#C9D3E6") => `<div style="margin-top:34px;font-size:44px;line-height:1.3;font-weight:600;color:${c}">${t}</div>`;
 const kick = (t, c = BRAND.primaryOnDark) => `<div style="margin-bottom:30px;font-size:34px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:${c}">${t}</div>`;
-// A 3200x2000 demo screen shown at `size` px wide, offset to the part that matters.
-const screen = (label, file, size, x, y) => `${kick(label, BRAND.primary)}<div style="height:900px;border-radius:30px;border:2px solid ${BRAND.divider};box-shadow:0 30px 60px -20px rgba(15,23,42,.35);background:#fff url(${img(file)}) no-repeat ${-x}px ${-y}px / ${size}px auto"></div>`;
+// The landing page's own guide posters (public/media/guides/<id>.jpg, 1280x720):
+// region (x, y, w, h) of the poster, scaled to the 870 px column.
+const screen = (label, id, x, y, w, h) => {
+  const k = 870 / w;
+  return `${kick(label, BRAND.primary)}<div style="height:${Math.round(h * k)}px;border-radius:30px;border:2px solid ${BRAND.divider};box-shadow:0 30px 60px -20px rgba(15,23,42,.35);background:#fff url(${img(`public/media/guides/${id}.jpg`)}) no-repeat ${-x * k}px ${-y * k}px / ${1280 * k}px auto"></div>`;
+};
 
 // [beats, tone, html]
 const SHOTS = [
   [3, "dark", `${kick("Founding 100")}${big("3 months.<br>Free.")}`],
-  [3, "dark", `${mid("For the first<br>100 contractors<br>on Sitetru.")}`],
-  [4, "light", `${kick("The deal", BRAND.primary)}${mid("Log 5 days of site work in your first 14 days.", BRAND.ink)}`],
+  [3, "dark", `${mid("For the first<br>100 workspaces<br>on Sitetru.")}`],
+  [4, "light", `${kick("The deal", BRAND.primary)}${mid("Log 5 daily reports in your first 14 days.", BRAND.ink)}${small("From the app or Telegram.", BRAND.inkMuted)}`],
   [2, "blue", `${big("3 months<br>free.")}`],
-  [2, "light", screen("Daily logs", "marketing/video/screens-light/m-04-daily-logs.png", 2240, 470, 120)],
-  [2, "light", screen("Stock card", "marketing/video/screens-light/x-stock-card.png", 2240, 1170, 0)],
-  [2, "light", screen("Labour rates", "marketing/video/screens-light/m-05-labour.png", 2240, 560, 200)],
+  [2, "light", screen("Daily logs", "daily-logs", 387, 27, 506, 600)],
+  [2, "light", screen("Stock inventory", "inventory", 240, 90, 660, 470)],
+  [2, "light", screen("Labour & RA bills", "labour", 240, 170, 760, 400)],
   [3, "dark", `${mid("Then ₹99 per<br>project a month.")}${small("No card to start.")}`],
-  [4, "dark", `${kick("Spots are limited")}${mid("Apply at<br>sitetru.com")}${small("Link in bio.")}`],
+  [4, "dark", `${kick("Spots are limited")}${mid("Apply for<br>Founding 100<br>at sitetru.com")}${small("Link in bio.")}`],
 ];
 const BG = { dark: BRAND.surfaceDark, light: BRAND.page, blue: BRAND.primary };
 
