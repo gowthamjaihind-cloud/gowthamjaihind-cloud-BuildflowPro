@@ -5,6 +5,7 @@ import { useTranslation } from "../i18n";
 import { BrandLogo } from "../components/BrandLogo";
 import { HeroVideo } from "../components/HeroVideo";
 import { GuidesPlayer } from "../components/GuidesPlayer";
+import { FoundingSection } from "../components/founding/FoundingSection";
 import { GUIDES, GUIDES_READY } from "../content/guides";
 import { TERMS_URL, PRIVACY_URL, REFUND_URL, SHIPPING_URL, CONTACT_URL, stashPendingConsent } from "../lib/legal";
 import { useAuthStore } from "../store";
@@ -281,7 +282,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
     <div className="min-h-[100dvh] bg-page text-ink font-sans overflow-x-hidden">
       {/* NAV */}
       <header className="sticky top-0 z-50 bg-page/80 backdrop-blur-md border-b border-divider/60">
-        <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <nav className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <BrandLogo className="w-9 h-9 rounded-xl" />
             <span className="font-brand font-extrabold text-xl tracking-tight">Sitetru</span>
@@ -339,7 +340,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </header>
 
       {/* HERO */}
-      <section className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 md:pt-24 pb-16 md:pb-24 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <section className="relative max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 pt-14 md:pt-24 pb-16 md:pb-24 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
         {/* Animated aurora backdrop (motion-safe via global MotionConfig) */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
           <motion.div
@@ -435,7 +436,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </section>
 
       {/* WHO WE SERVE */}
-      <section id="audience" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <section id="audience" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="eyebrow text-primary mb-3">{t("land.serveEyebrow")}</p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{t("land.serveHeading")}</h2>
@@ -459,7 +460,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </section>
 
       {/* FEATURES */}
-      <section id="features" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <section id="features" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{t("land.featuresHeading")}</h2>
           <p className="text-ink-muted font-medium">{t("land.featuresSub")}</p>
@@ -478,7 +479,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </section>
 
       {/* WHY SITETRU */}
-      <section id="why" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <section id="why" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="eyebrow text-primary mb-3">{t("land.whyEyebrow")}</p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{t("land.whyHeading")}</h2>
@@ -500,7 +501,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </section>
 
       {/* SOLUTIONS */}
-      <section id="solutions" className="max-w-6xl mx-auto px-5 sm:px-8 py-8 md:py-16">
+      <section id="solutions" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-8 md:py-16">
         <div className="bg-surface-dark rounded-[32px] p-8 md:p-14">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="eyebrow text-primary-deep mb-3">{t("land.solveEyebrow")}</p>
@@ -522,7 +523,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </section>
 
       {/* TELEGRAM HIGHLIGHT */}
-      <section id="telegram" className="max-w-6xl mx-auto px-5 sm:px-8 py-8 md:py-16">
+      <section id="telegram" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-8 md:py-16">
         <div className="bg-surface-dark rounded-[32px] p-8 md:p-14 grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
           <div>
             <div className="inline-flex items-center gap-2 bg-white/10 text-white px-3 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-6">
@@ -558,7 +559,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <section className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
         <div className="text-center mb-14">
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{t("land.stepsHeading")}</h2>
         </div>
@@ -577,7 +578,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
           Open to everyone: a contractor can see exactly how each part works
           before paying, and the same guides are in the app's Help after. */}
       {GUIDES_READY && (
-      <section id="guides" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24 scroll-mt-20">
+      <section id="guides" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24 scroll-mt-20">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="eyebrow text-primary mb-3">{"Video guides"}</p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{"Learn Sitetru, one module at a time"}</h2>
@@ -589,7 +590,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
 
       {/* YOUR DATA — every line here is enforced by firestore.rules or the
           Privacy & Data panel, and matches public/privacy.html. Change them together. */}
-      <section id="your-data" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <section id="your-data" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="eyebrow text-primary mb-3">{"Your data"}</p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{"Your rates and margins stay yours"}</h2>
@@ -619,8 +620,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
         </p>
       </section>
 
+      {/* FOUNDING 100: only while spots are left (the section hides itself) */}
+      <div className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 pt-8">
+        <FoundingSection onApply={requestLogin} />
+      </div>
+
       {/* PRICING */}
-      <section id="pricing" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <section id="pricing" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
         <div className="text-center max-w-2xl mx-auto mb-8">
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{t("land.pricingHeading")}</h2>
           <p className="text-ink-muted font-medium">{"Pick a plan by how many projects you run. Start with a 14-day free trial of Starter — no credit card."}</p>
@@ -709,7 +715,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
       </section>
 
       {/* FINAL CTA */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
+      <section className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 pb-20">
         <div className="soft-card rounded-[32px] p-10 md:p-16 text-center">
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-4">{t("land.finalHeading")}</h2>
           <p className="text-ink-muted font-medium max-w-lg mx-auto mb-8">{"Try Starter free for 14 days — no card required."}</p>
@@ -721,7 +727,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
 
       {/* FOOTER */}
       <footer className="border-t border-divider/60">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <BrandLogo className="w-8 h-8 rounded-lg" />
             <span className="font-brand font-extrabold tracking-tight">Sitetru</span>

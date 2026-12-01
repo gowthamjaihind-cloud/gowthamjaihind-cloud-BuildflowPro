@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FoundingChecklist } from "../components/founding/FoundingChecklist";
 import { motion } from "motion/react";
 import { CountUp, useCardTilt } from "../components/motion";
 import {
@@ -291,6 +292,8 @@ export const PortfolioPage: React.FC = () => {
             </div>
           </div>
         </motion.header>
+
+        <FoundingChecklist />
 
         <CreateProjectModal
           isOpen={isCreatingProject}

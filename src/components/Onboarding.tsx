@@ -13,6 +13,8 @@ import {
 import { UserProfile } from "../types";
 import { useAuthStore } from "../store";
 import { callAcceptInvite, callCreateOrganization } from "../services/firebaseFunctions";
+import { FoundingApplyCard } from "./founding/FoundingApplyCard";
+import { clearFoundingIntent } from "../lib/founding";
 import { useRazorpayCheckout } from "../hooks/useRazorpayCheckout";
 import { PLANS, PlanId } from "../lib/plans";
 import { useTranslation } from "../i18n";
@@ -100,6 +102,20 @@ export const Onboarding: React.FC<{ user: UserProfile }> = ({ user }) => {
       reload();
     } catch (e: any) {
       setCreateError(e?.message || t("onb.errCreate"));
+      setCreating(null);
+    }
+  };
+
+  // Founding 100: the normal Starter trial, with the four answers attached.
+  const applyFounding = async (founding: { sites: string; city: string; role: string; feedbackOk: boolean }) => {
+    if (!requireName()) return;
+    setCreating("founding"); setCreateError(null);
+    try {
+      await callCreateOrganization({ companyName: companyName.trim(), plan: "starter", startTrial: true, founding });
+      clearFoundingIntent();
+      reload();
+    } catch (e: any) {
+      setCreateError(e?.message || t("onb.errTrial"));
       setCreating(null);
     }
   };
@@ -207,6 +223,8 @@ export const Onboarding: React.FC<{ user: UserProfile }> = ({ user }) => {
         />
 
         {createError && <ErrorBox>{createError}</ErrorBox>}
+
+        <FoundingApplyCard busy={creating === "founding"} onApply={applyFounding} />
 
         {/* Free */}
         <div className="rounded-2xl border border-divider p-5 mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">

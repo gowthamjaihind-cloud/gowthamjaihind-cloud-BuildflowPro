@@ -44,6 +44,13 @@ south, reading English or Tanglish. They respect people who know site work.
 - Pricing: ₹99 per project a month ("about ₹3 a day"), or ₹990 a year
   ("under ₹3 a day" -- only for yearly). 14-day free trial of Starter, no card.
 
+- Founding 100 (from Dec 2026, once live on sitetru.com): the first 100
+  workspaces that log 5 daily reports in their first 14 days get Sitetru free
+  for 3 months from signup, then the normal price. Advertise it only after
+  the founder confirms it is live; say "spots left" only with the number the
+  site shows that day, never an estimate; stop when the site hides the offer.
+  Feedback quotes only with permission recorded in `consents.md`.
+
 If a post needs a feature not in this list, check the app (src/) and the
 merged PRs first. Never promise something the app does not do.
 

@@ -108,6 +108,8 @@ export const PlanSummary: React.FC<{ onOpenBilling?: () => void }> = ({ onOpenBi
     setCancelBusy(true); setCancelErr(null);
     try {
       await callCancelSubscription();
+      // Founding 100: the help chat asks the exit question (once).
+      window.dispatchEvent(new Event("sitetru:feedback-cancel"));
       toast.info("Your plan will end at the close of this billing period. Nothing has been deleted.");
     } catch (e: any) {
       setCancelErr(e?.message || "Couldn't cancel the plan.");

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { FoundingOperator } from "../founding/FoundingOperator";
 import {
   Buildings,
   CreditCard,
@@ -198,6 +199,8 @@ export const OperatorPanel: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <FoundingOperator />
+
       {/* Provision */}
       <section className="soft-card p-8 squircle-24">
         <div className="flex items-center gap-2 mb-1">
