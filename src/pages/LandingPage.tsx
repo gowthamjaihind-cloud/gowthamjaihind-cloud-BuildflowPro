@@ -339,6 +339,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
         )}
       </header>
 
+      {/* FOUNDING 100, first thing on the page while spots are left (the
+          section hides itself when they are gone or still loading). */}
+      <div className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 pt-6 md:pt-10">
+        <FoundingSection onApply={requestLogin} />
+      </div>
+
       {/* HERO */}
       <section className="relative max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 pt-14 md:pt-24 pb-16 md:pb-24 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
         {/* Animated aurora backdrop (motion-safe via global MotionConfig) */}
@@ -619,11 +625,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLoggingIn, onLogin, 
           <a href={PRIVACY_URL} className="text-primary font-semibold hover:underline">{"Read the privacy policy"}</a>
         </p>
       </section>
-
-      {/* FOUNDING 100: only while spots are left (the section hides itself) */}
-      <div className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 pt-8">
-        <FoundingSection onApply={requestLogin} />
-      </div>
 
       {/* PRICING */}
       <section id="pricing" className="max-w-7xl xl:max-w-[88rem] 2xl:max-w-[100rem] mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">

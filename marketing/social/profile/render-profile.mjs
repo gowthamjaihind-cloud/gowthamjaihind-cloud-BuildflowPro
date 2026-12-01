@@ -31,6 +31,12 @@ const shots = {
     <div style="font-size:38px;font-weight:600;color:${BRAND.primaryOnDark};margin-top:10px">Truth, reported from site.</div>
     <div style="font-size:30px;font-weight:500;color:#C9D3E6;margin-top:22px">Daily logs · labour · materials · RA bills · from Telegram</div></div></div>`],
 };
+// 16:9 logo, e.g. the Telegram bot's description picture.
+shots["logo-960x540.png"] = [960, 540, `<div class="c" style="background:${BRAND.surfaceDark}">
+    <div style="background:${BRAND.primary};border-radius:64px;padding:52px">${bars(220)}</div></div>`];
+// The mark alone on a transparent background (PNG with alpha).
+shots["logo-640x360.png"] = [640, 360, `<div class="c">
+    <div style="background:${BRAND.primary};border-radius:44px;padding:36px">${bars(150)}</div></div>`, { transparent: true }];
 const highlights = { "start-here": "Start here", telegram: "Telegram", bills: "Bills & POs", labour: "Labour", pricing: "Pricing", faq: "FAQ" };
 for (const [k, label] of Object.entries(highlights)) {
   shots[`highlight-${k}.png`] = [1080, 1920, `<div class="c" style="background:${BRAND.surfaceDark};color:#fff;gap:40px">
@@ -40,11 +46,11 @@ for (const [k, label] of Object.entries(highlights)) {
 
 const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const p = await b.newPage();
-for (const [name, [w, h, html]] of Object.entries(shots)) {
+for (const [name, [w, h, html, opts = {}]] of Object.entries(shots)) {
   await p.setViewportSize({ width: w, height: h });
   await p.setContent(page(w, h, html));
   await p.evaluate(() => document.fonts.ready);
-  await p.screenshot({ path: join(HERE, name) });
+  await p.screenshot({ path: join(HERE, name), omitBackground: !!opts.transparent });
   console.log(name);
 }
 await b.close();
