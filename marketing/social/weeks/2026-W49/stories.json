@@ -9,7 +9,7 @@
   { "id": "tue-2-question", "tone": "light", "kicker": "Ask me", "title": "Biggest site headache this week?", "sub": "I'll answer a few on Sunday.", "space": "sticker",
     "note": "Question sticker. Save this frame to the Start here highlight." },
 
-  { "id": "wed-1-reel", "kicker": "New reel", "title": "Your foreman doesn't need a new app.", "space": "post",
+  { "id": "wed-1-reel", "kicker": "New reel", "title": "Your site engineer doesn't need a new app.", "space": "post",
     "note": "Share reel 3 to your story on top of this frame." },
   { "id": "wed-2-poll", "tone": "light", "kicker": "Quick poll", "title": "Does your site team use Telegram?", "space": "sticker",
     "note": "Poll sticker: Yes / No" },

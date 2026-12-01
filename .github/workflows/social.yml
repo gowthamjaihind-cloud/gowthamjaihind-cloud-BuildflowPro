@@ -58,9 +58,15 @@ jobs:
           [[ "$POSTS" =~ ^(all|[0-9a-z,-]+)$ ]] || { echo "posts must be all or numbers like 1,2,4"; exit 1; }
           dir="marketing/social/weeks/$WEEK"
           # The weekly drafting session pushes each week to social/<week>: bring it to main.
-          if [ ! -f "$dir/schedule.json" ] && git ls-remote --exit-code origin "refs/heads/social/$WEEK" >/dev/null; then
-            git fetch origin "social/$WEEK"
-            git checkout FETCH_HEAD -- "$dir"
+          # The branch may be social/2026-W50 or social/2026-w50.
+          if [ ! -f "$dir/schedule.json" ]; then
+            for b in "social/$WEEK" "social/${WEEK,,}"; do
+              if git ls-remote --exit-code origin "refs/heads/$b" >/dev/null; then
+                git fetch origin "$b"
+                git checkout FETCH_HEAD -- "$dir"
+                break
+              fi
+            done
           fi
           node marketing/social/publish.mjs approve "$WEEK" "$POSTS"
 

@@ -1,0 +1,9 @@
+[
+  { "kind": "title", "kicker": "Who sees what", "title": "Your site engineer doesn't need to see your margins.", "sub": "How Sitetru splits the work from the money." },
+  { "kind": "point", "title": "What a site engineer does", "body": "Logs the day's work, labour and materials. Records material as it arrives. Sees quantities, not prices." },
+  { "kind": "point", "title": "What a site engineer doesn't see", "body": "Costs, budgets, vendor bills and payments, RA bills, client estimates and margins." },
+  { "kind": "point", "title": "Not just hidden on screen", "body": "The money is locked at the database, so it can't be pulled out another way." },
+  { "kind": "point", "title": "Same on Telegram", "body": "Ask the Sitetru bot about money as a site engineer and it won't answer." },
+  { "kind": "screen", "title": "The daily log is theirs", "body": "Progress, labour by trade, materials, photos.", "image": "marketing/video/screens-light/m-04-daily-logs.png" },
+  { "kind": "cta", "title": "Invite your team. Keep the numbers yours.", "sub": "14-day free trial. No card.", "button": "sitetru.com" }
+]

@@ -21,7 +21,7 @@ On-screen text to add in Instagram (first 2 s): **"Your site, reported from the 
 ```
 Every evening, the same three calls: what got done, who came, what got used.
 
-Sitetru puts it in one place. Your foreman sends it from Telegram,
+Sitetru puts it in one place. Your site engineer sends it from Telegram,
 and you see progress, labour, materials and cost, live, for every site.
 
 Built in India, for Indian sites.
@@ -58,14 +58,13 @@ Save this for your next site review.
 
 ## 3. Wed 2 Dec, 7:30 pm · Reel · Telegram → daily log · `draft`
 
-**Asset:** `reel-telegram.mp4` (16 s, 9:16, with music). Cover: `reel-telegram-cover.jpg`.
-On-screen text, first 2 s: **"Your foreman doesn't need a new app."**
+**Asset:** `reel-telegram.mp4` (10 s, 9:16, with music): the logo intro cut, the hook **"Your site engineer doesn't need a new app."** burned in from the first frame (`reels.json`, from `reel-telegram-src.mp4`). Cover: `reel-telegram-cover.jpg`.
 
 **Caption**
 ```
 Your site team already has Telegram. That's all they need.
 
-The foreman sends progress, a photo of the bill, or a voice note.
+The site engineer sends progress, a photo of the bill, or a voice note.
 Sitetru turns it into the day's log: work done, labour, materials.
 You see it on your dashboard before you leave the office.
 
@@ -112,7 +111,7 @@ spellings).
 2. Problem (3–12 s): "Three calls, three different numbers. Labour bills I
    couldn't check. Cement that disappeared somewhere between the lorry and
    the slab."
-3. What it does (12–25 s): "So now the foreman sends the update on Telegram,
+3. What it does (12–25 s): "So now the site engineer sends the update on Telegram,
    and I see progress, labour, materials and cost for every site in one place."
 4. Ask (25–32 s): "If you run sites in India, try it free for two weeks.
    Link's in my bio. And tell me what's missing; I'm building it for you."
