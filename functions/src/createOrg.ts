@@ -5,6 +5,8 @@ import { isPlanId, PLANS, OVERAGE_RATE, PlanId } from "./plans";
 import { sendWelcomeEmail, APP_URL } from "./email";
 import { syncOrgClaimsQuietly } from "./claims";
 import { CALLABLE_OPTS } from "./callable";
+import { cleanApplication } from "./founding/rules";
+import { foundingOpen, countApplicant } from "./founding";
 
 const TRIAL_MS = 14 * 24 * 60 * 60 * 1000;
 // The entry point. There is no permanent free tier any more -- the catalog is
@@ -31,6 +33,15 @@ export const createOrganization = onCall({ ...CALLABLE_OPTS, timeoutSeconds: 60 
   // other plan is rejected (the higher plans are pay-now; upgrade after trial).
   if (startTrial && plan !== TRIAL_PLAN) {
     throw new HttpsError("invalid-argument", `Free trials are available on the ${TRIAL_PLAN} plan only.`);
+  }
+
+  // Founding 100: the four answers, on a trial only, while spots are left.
+  // A full programme quietly falls back to the normal trial.
+  let founding: any = null;
+  if (request.data?.founding && startTrial) {
+    const application = cleanApplication(request.data.founding);
+    if (!application) throw new HttpsError("invalid-argument", "Answer the four Founding 100 questions, or start a normal trial.");
+    if (await foundingOpen()) founding = { status: "applied", appliedAt: Date.now(), logs: 0, totalLogs: 0, application };
   }
 
   const userSnap = await db.doc(`users/${uid}`).get();
@@ -90,7 +101,8 @@ export const createOrganization = onCall({ ...CALLABLE_OPTS, timeoutSeconds: 60 
     base.pendingPlan = plan;
   }
 
-  await orgRef.set({ ...base, ...state });
+  await orgRef.set({ ...base, ...state, ...(founding ? { founding } : {}) });
+  if (founding) await countApplicant().catch(() => {});
 
   if (!isPayNow) {
     // Grant access now (free / trial): link the user and welcome them.
@@ -119,5 +131,6 @@ export const createOrganization = onCall({ ...CALLABLE_OPTS, timeoutSeconds: 60 
     plan: state.plan || TRIAL_PLAN,
     subscriptionStatus: state.subscriptionStatus || "free",
     needsPayment: isPayNow,
+    founding: !!founding,
   };
 });

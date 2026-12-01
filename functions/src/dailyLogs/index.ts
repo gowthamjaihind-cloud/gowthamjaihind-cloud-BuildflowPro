@@ -1,4 +1,5 @@
 import { REGION } from "../callable";
+import { recordFoundingLog } from "../founding";
 import { onDocumentWritten } from "firebase-functions/v2/firestore";
 import * as admin from "firebase-admin";
 import { db, FIRESTORE_DATABASE_ID } from "../db";
@@ -240,6 +241,11 @@ export const onOrgDailyLogWritten = onDocumentWritten(
 
     const logsPath = `organizations/${orgId}/projects/${projectId}/dailyLogs`;
     const inventoryPath = `organizations/${orgId}/projects/${projectId}/inventory`;
+
+    // A new log counts towards Founding 100 (5 logs in the first 14 days).
+    if (!beforeData && afterData) {
+      await recordFoundingLog(orgId).catch((e) => console.error("Founding log count failed", e));
+    }
 
     if (logData.taskId) {
       const taskRef = db.doc(`organizations/${orgId}/projects/${projectId}/tasks/${logData.taskId}`);

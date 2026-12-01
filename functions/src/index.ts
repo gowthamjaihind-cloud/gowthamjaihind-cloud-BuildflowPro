@@ -24,6 +24,7 @@ export * from "./telegram/teamLinks";
 export * from "./clientShare";
 export * from "./help";
 export * from "./actions";
+export * from "./founding";
 
 /**
  * The WhatsApp lane, registered ONLY when it has been configured.

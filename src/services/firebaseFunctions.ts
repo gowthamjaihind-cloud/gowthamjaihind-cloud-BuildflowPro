@@ -98,8 +98,8 @@ export const callSetupOrganization = async (companyName?: string) => {
 // Self-serve: a signed-in user creates their own organization. Free/trial link
 // them immediately; a pay-now org is created unlinked (needsPayment) until the
 // Razorpay payment activates and links it.
-export const callCreateOrganization = async (args: { companyName: string; plan?: string; startTrial?: boolean }) => {
-  const fn = httpsCallable<typeof args, { orgId: string; plan: string; subscriptionStatus: string; needsPayment: boolean }>(
+export const callCreateOrganization = async (args: { companyName: string; plan?: string; startTrial?: boolean; founding?: { sites: string; city: string; role: string; feedbackOk: boolean } }) => {
+  const fn = httpsCallable<typeof args, { orgId: string; plan: string; subscriptionStatus: string; needsPayment: boolean; founding?: boolean }>(
     getFunctionsInstance(), 'createOrganization');
   const res = await fn(args);
   return res.data;
@@ -567,3 +567,37 @@ export const callSetMemberAccess = async (args: { orgId: string; memberUid: stri
   (await httpsCallable<typeof args, { ok: boolean }>(getFunctionsInstance(), "setMemberAccess")(args)).data;
 export const callActionCancel = async (id: string) =>
   (await httpsCallable<{ id: string }, { ok: boolean }>(getFunctionsInstance(), "actionCancel")({ id })).data;
+
+// ── Founding 100 (functions/src/founding) ───────────────────────────────────
+export interface FoundingProgress {
+  applicant: boolean;
+  status?: "applied" | "member" | "missed" | null;
+  logs?: number;
+  needed?: number;
+  daysLeft?: number;
+  freeUntil?: number | null;
+  hasSite?: boolean;
+  hasTeam?: boolean;
+  nudge?: boolean;
+  engineer?: { uid: string; name: string; telegram: boolean } | null;
+}
+export const callFoundingSpots = async () =>
+  (await httpsCallable<Record<string, never>, { open: boolean; spotsLeft: number; cap: number }>(getFunctionsInstance(), "foundingSpots", { timeout: 10_000 })({})).data;
+export const callFoundingProgress = async (orgId: string) =>
+  (await httpsCallable<{ orgId: string }, FoundingProgress>(getFunctionsInstance(), "foundingProgress")({ orgId })).data;
+export interface FeedbackQuestion { q: string; choices?: string[]; unlessPrev?: string }
+export const callFeedbackDue = async (orgId: string, moment?: "cancel") =>
+  (await httpsCallable<{ orgId: string; moment?: string }, { moment: string | null; questions?: FeedbackQuestion[] }>(getFunctionsInstance(), "feedbackDue")({ orgId, ...(moment ? { moment } : {}) })).data;
+export const callFeedbackAnswer = async (args: { orgId: string; moment: string; index: number; answer: string; followUp?: { question: string; answer: string }; last?: boolean }) =>
+  (await httpsCallable<typeof args, { followUp?: string; saved?: boolean }>(getFunctionsInstance(), "feedbackAnswer", { timeout: 70_000 })(args)).data;
+export const callFeedbackSkip = async (orgId: string, moment: string) =>
+  (await httpsCallable<{ orgId: string; moment: string }, { ok: boolean }>(getFunctionsInstance(), "feedbackSkip")({ orgId, moment })).data;
+export interface FoundingRow { orgId: string; companyName: string; appliedAt: number; logs: number; totalLogs: number; daysLeft: number; status: string | null; member: boolean; lastActive: number; sites: string; city: string; role: string; feedbackOk: boolean }
+export const callOperatorFounding = async () =>
+  (await httpsCallable<Record<string, never>, { rows: FoundingRow[]; members: number; applicants: number; spotsLeft: number }>(getFunctionsInstance(), "operatorFounding")({})).data;
+export interface FeedbackItem { id: string; orgId: string; companyName: string; moment: string; day: number; question: string; answer: string; followUp?: { question: string; answer: string }; usage: { logs: number; sites: number; users: number }; summary: string; tag: string; createdAt: number }
+export interface FeedbackRollup { since: number; builtAt: number; answers: number; requests: { text: string; count: number }[]; stopReasons: { text: string; count: number }[] }
+export const callOperatorFeedback = async () =>
+  (await httpsCallable<Record<string, never>, { items: FeedbackItem[]; rollup: FeedbackRollup | null }>(getFunctionsInstance(), "operatorFeedback")({})).data;
+export const callFeedbackRollup = async () =>
+  (await httpsCallable<Record<string, never>, FeedbackRollup>(getFunctionsInstance(), "feedbackRollup", { timeout: 100_000 })({})).data;

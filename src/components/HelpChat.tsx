@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import { FeedbackConversation } from "./founding/FeedbackConversation";
+import { callFeedbackDue, type FeedbackQuestion } from "../services/firebaseFunctions";
 import { GuidesPlayer } from "./GuidesPlayer";
 import { GUIDES_READY } from "../content/guides";
 import { ChatCircleDots, X, Minus, CaretUp, PaperPlaneRight, Wrench, CheckCircle, WarningCircle, XCircle, Info, Microphone, Stop, Lightning } from "@phosphor-icons/react";
@@ -123,6 +125,29 @@ export const HelpChat: React.FC = () => {
     }
     endRef.current?.scrollIntoView({ block: "end" });
   }, [turns, open, busy, note, reportId]);
+
+  // Founding 100 feedback: at most once a day the server may have a short
+  // conversation due (day 3, 10, 30, 80, or after a quiet week); asked once
+  // per browser session, Owners and Admins only. Cancelling a plan asks the
+  // exit question (PlanSummary dispatches the event).
+  const [feedback, setFeedback] = useState<{ moment: string; questions: FeedbackQuestion[] } | null>(null);
+  const fbOrg = user?.currentOrgId;
+  const fbAsker = user?.role === "Owner" || user?.role === "Admin";
+  useEffect(() => {
+    if (!fbOrg || !fbAsker) return;
+    const open = (r: { moment: string | null; questions?: FeedbackQuestion[] }) => {
+      if (!r.moment || !r.questions?.length) return;
+      setFeedback({ moment: r.moment, questions: r.questions });
+      setOpen(true);
+      setMinimized(false);
+    };
+    let asked = false;
+    try { asked = sessionStorage.getItem("sitetru.feedback.checked") === fbOrg; sessionStorage.setItem("sitetru.feedback.checked", fbOrg); } catch { /* ask anyway */ }
+    if (!asked) callFeedbackDue(fbOrg).then(open).catch(() => {});
+    const onCancel = () => { callFeedbackDue(fbOrg, "cancel").then(open).catch(() => {}); };
+    window.addEventListener("sitetru:feedback-cancel", onCancel);
+    return () => window.removeEventListener("sitetru:feedback-cancel", onCancel);
+  }, [fbOrg, fbAsker]);
 
   if (!user) return null;
   const orgId = user.currentOrgId;
@@ -403,8 +428,8 @@ export const HelpChat: React.FC = () => {
         >
           <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-divider">
             <div>
-              <p className="text-sm font-black">Sitetru Help</p>
-              <p className="text-[11px] text-ink-muted">Questions, billing, and fixing problems</p>
+              <p className="text-sm font-black">{feedback ? "Quick feedback" : "Sitetru Help"}</p>
+              <p className="text-[11px] text-ink-muted">{feedback ? "Founding 100 · a minute, or skip" : "Questions, billing, and fixing problems"}</p>
             </div>
             <div className="flex items-center gap-1">
               {turns.length > 0 && (
@@ -421,6 +446,9 @@ export const HelpChat: React.FC = () => {
             </div>
           </div>
 
+          {feedback && orgId ? (
+            <FeedbackConversation orgId={orgId} moment={feedback.moment} questions={feedback.questions} onDone={() => setFeedback(null)} />
+          ) : (<>
           <div className="flex gap-1 px-4 pt-2" role="tablist">
             {(GUIDES_READY ? (["ask", "do", "guides"] as const) : (["ask", "do"] as const)).map((k) => (
               <button
@@ -581,6 +609,7 @@ export const HelpChat: React.FC = () => {
           </form>
           </>)}
           <p className="text-[10px] text-ink-muted text-center pb-2 -mt-1">AI answers can be wrong. Fixes never delete anything on the server.</p>
+          </>)}
         </div>
       )}
       {poDraft && activeProject && (
