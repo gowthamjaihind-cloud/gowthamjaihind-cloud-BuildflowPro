@@ -52,6 +52,9 @@ export const FoundingSection: React.FC<{ onApply: () => void; className?: string
             Apply for Founding 100 <ArrowRight weight="bold" className="w-4 h-4" />
           </button>
           <p className="text-xs text-white/60 mt-3">Four quick questions after you sign in.</p>
+          <a href="#pricing" className="inline-block mt-4 text-sm font-bold text-primary-on-dark hover:underline">
+            Prefer to pay now? See plans and pricing ↓
+          </a>
         </div>
       </div>
     </section>
