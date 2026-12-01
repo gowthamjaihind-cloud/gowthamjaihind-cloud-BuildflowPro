@@ -2560,10 +2560,13 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-surface rounded-2xl w-full max-w-md overflow-hidden"
+              // Taller than a phone screen since Paid by and the reference
+              // were added: the dialog fits the screen and its form scrolls,
+              // so Close and Post Payment are always reachable.
+              className="bg-surface rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)]"
             >
               <DialogBehaviour />
-              <div className="bg-success p-5 md:p-6 text-on-success flex justify-between items-center">
+              <div className="bg-success p-5 md:p-6 text-on-success flex justify-between items-center shrink-0">
                 <h3 className="text-xl font-black">
                   {editingPaymentId ? "Edit Payment" : "Record Payment"}
                 </h3>
@@ -2580,7 +2583,7 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
               </div>
               <form
                 onSubmit={handleAddPayment}
-                className="p-5 md:p-6 space-y-4"
+                className="p-5 md:p-6 space-y-4 overflow-y-auto overscroll-contain min-h-0"
               >
                 <div className="space-y-1">
                   <label className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">
