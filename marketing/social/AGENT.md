@@ -29,7 +29,7 @@ south, reading English or Tanglish. They respect people who know site work.
 
 - Daily logs: progress, labour by trade, materials, equipment, photos. A whole
   week in one go, each day with its own crew.
-- Telegram field logging: the foreman sends a message, a photo or a voice note;
+- Telegram field logging: the site engineer sends a message, a photo or a voice note;
   it lands in the dashboard. No app to train the crew on.
 - Scan a vendor bill: matched to the PO, rate and quantity differences flagged,
   goods receipt and stock updated.
@@ -78,7 +78,7 @@ or two where they help. Hashtags: 5–8, mixed size, at the end of the caption.
 
 | Pillar | Share | Example |
 |---|---|---|
-| Pain → fix (feature in 15 s) | 35% | "Your foreman sends a voice note. Sitetru writes the daily log." |
+| Pain → fix (feature in 15 s) | 35% | "Your site engineer sends a voice note. Sitetru writes the daily log." |
 | Site-money know-how | 25% | "How RA bills go wrong: billing the same day twice" |
 | How-to (from the video guides) | 20% | 30-s cut of a guide with captions |
 | Founder / build in public | 15% | why Sitetru, what shipped this week |
