@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build "Swell" (13.5 s UI-animation spot): score -> picture -> mux, 9:16.
+ * Build "Swell" (15 s UI-animation spot): score -> picture -> mux, 9:16.
  *   node marketing/films/swell.mjs   # -> remotion/out/sitetru-swell.mp4
  * Music: the repo's own `launch` cue (synthesised, no licence), -14 LUFS.
  */
@@ -14,7 +14,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const REMOTION = join(ROOT, "marketing/remotion");
 const OUT = join(REMOTION, "out");
 mkdirSync(OUT, { recursive: true });
-const SECONDS = 13.5;
+const SECONDS = 15;
 const wav = join(OUT, "swell-score.wav");
 execFileSync("python3", [join(ROOT, "marketing/music/score.py"), "launch", wav, String(SECONDS), "100"], { stdio: "inherit", cwd: join(ROOT, "marketing/music") });
 const silent = join(OUT, "sitetru-swell-silent.mp4");
