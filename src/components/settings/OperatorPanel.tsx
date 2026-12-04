@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FoundingOperator } from "../founding/FoundingOperator";
+import { AllWorkspaces } from "./AllWorkspaces";
 import {
   Buildings,
   CreditCard,
@@ -199,6 +200,7 @@ export const OperatorPanel: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <AllWorkspaces />
       <FoundingOperator />
 
       {/* Provision */}
