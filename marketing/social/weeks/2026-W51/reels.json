@@ -1,0 +1,17 @@
+[
+  { "out": "reel-week-log", "guide": "daily-logs", "kicker": "Daily logs",
+    "headline": "Missed a week of daily logs? Catch up in one go.",
+    "segments": [
+      { "from": 37.05, "to": 50.32, "crop": [552, 400, 816, 680] },
+      { "from": 50.32, "to": 61.17, "crop": [552, 140, 816, 680] } ] },
+  { "out": "reel-lump-sum", "guide": "labour", "kicker": "Labour",
+    "headline": "Scaffolding costs something different every day.", "coverAt": 13,
+    "segments": [
+      { "from": 10.77, "to": 21.87, "crop": [380, 250, 840, 700] },
+      { "from": 21.87, "to": 33.4, "crop": [660, 200, 780, 650] } ] },
+  { "out": "reel-first-project", "guide": "getting-started", "kicker": "Getting started",
+    "headline": "Three sites. Three WhatsApp groups. Or one screen.",
+    "segments": [
+      { "from": 2.58, "to": 17.72, "crop": [180, 0, 1640, 1080] },
+      { "from": 17.72, "to": 23.37, "crop": [0, 0, 1296, 1080] } ] }
+]

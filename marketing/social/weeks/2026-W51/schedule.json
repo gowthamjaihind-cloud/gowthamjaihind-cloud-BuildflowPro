@@ -1,0 +1,118 @@
+[
+  {
+    "id": "w51-1-week-log",
+    "at": "2026-12-14T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-week-log.mp4"
+    ],
+    "coverOffsetMs": 1000,
+    "caption": "Saturday night. Six days of site work, not one of them logged.\n\nIn Sitetru, choose A whole week. Enter Monday's labour, materials and equipment, copy it to the rest of the week, then change only the days that were different. A lump sum takes its own amount each day.\n\nSave, and every day becomes its own daily log, counted in stock, cost and the contractor's RA bill.\n\nFounding 100: log 5 daily reports in your first 14 days and get 3 months free. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "sitemanagement",
+      "siteengineer",
+      "civilengineering",
+      "contractorlife",
+      "dailyreport",
+      "sitetru"
+    ],
+    "firstComment": "How many days behind is your site diary right now? Be honest.",
+    "status": "draft"
+  },
+  {
+    "id": "w51-2-day-on-site",
+    "at": "2026-12-15T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-day-on-site-01.png",
+      "carousel-day-on-site-02.png",
+      "carousel-day-on-site-03.png",
+      "carousel-day-on-site-04.png",
+      "carousel-day-on-site-05.png",
+      "carousel-day-on-site-06.png",
+      "carousel-day-on-site-07.png",
+      "carousel-day-on-site-08.png",
+      "carousel-day-on-site-09.png"
+    ],
+    "caption": "9 am, a cement lorry. 1 pm, the slab. 6 pm, the day's report. 8 pm, you read it instead of calling three people.\n\nOne site's day in Sitetru: deliveries recorded against the PO, material used logged against the task, and the site engineer's report sent from Telegram in Tamil or English.\n\nSave this and send it to the person who runs your site.",
+    "hashtags": [
+      "constructionindia",
+      "sitesupervisor",
+      "siteengineer",
+      "constructionbusiness",
+      "builders",
+      "civilengineer",
+      "sitetru"
+    ],
+    "firstComment": "What time does your day on site really start: 7, 8 or 9?",
+    "status": "draft"
+  },
+  {
+    "id": "w51-3-lump-sum",
+    "at": "2026-12-16T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-lump-sum.mp4"
+    ],
+    "coverOffsetMs": 13000,
+    "caption": "Masons and helpers have a rate. Scaffolding doesn't. It costs something different every time.\n\nIn Sitetru each labour contractor has a rate card: a rate for each role, and the headcounts in the daily logs are priced with it. Work paid as a whole can be a lump sum, and you enter its amount in each daily log.\n\nBoth end up on the contractor's RA bill.\n\nFree for 14 days, no card. Link in bio.",
+    "hashtags": [
+      "labourcontractor",
+      "rabill",
+      "constructionindia",
+      "civilengineering",
+      "contractorlife",
+      "scaffolding",
+      "sitetru"
+    ],
+    "firstComment": "What do you pay as a lump sum on your sites: scaffolding, shuttering, something else?",
+    "status": "draft"
+  },
+  {
+    "id": "w51-4-new",
+    "at": "2026-12-17T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-new-01.png",
+      "carousel-new-02.png",
+      "carousel-new-03.png",
+      "carousel-new-04.png",
+      "carousel-new-05.png",
+      "carousel-new-06.png",
+      "carousel-new-07.png"
+    ],
+    "caption": "New in Sitetru, for the money side of the site.\n\n1. The WBS and the Gantt show when a task really started and finished, beside the plan.\n2. Direct costs by your own heads: diesel, security, site expenses.\n3. A direct cost statement with a running total, export to CSV or PDF.\n4. Every vendor payment marked cash or online, paid against the bill it settles.\n\nWhat should we build next? Tell me in the comments.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "projectmanagement",
+      "constructionbusiness",
+      "buildinpublic",
+      "sitetru"
+    ],
+    "firstComment": "Which one would you use first: actual dates, cost heads, or cash/online payments?",
+    "status": "draft"
+  },
+  {
+    "id": "w51-5-first-project",
+    "at": "2026-12-19T10:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-first-project.mp4"
+    ],
+    "coverOffsetMs": 1000,
+    "caption": "Three sites. Three WhatsApp groups. Or one screen.\n\nSign in to Sitetru and every project your company runs is there, with how far along each one is. Press Add Project, give it a name, and it's ready. Open it, and everything for that job lives in one place.\n\nFounding 100: the first 100 workspaces that log 5 daily reports in their first 14 days get 3 months free. Spots left are live on sitetru.com. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "sitemanagement",
+      "builders",
+      "civilengineering",
+      "constructionbusiness",
+      "sitetru"
+    ],
+    "firstComment": "How many sites are you running right now?",
+    "status": "draft"
+  }
+]
