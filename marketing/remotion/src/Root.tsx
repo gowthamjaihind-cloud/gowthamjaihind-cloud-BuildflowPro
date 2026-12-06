@@ -6,6 +6,8 @@ import { LAUNCH_FPS, LAUNCH_FRAMES, Launch } from "./film/Launch";
 import { Kinetic, KineticVertical } from "./kinetic/Kinetic";
 import { FPS as KINETIC_FPS, KINETIC_FRAMES } from "./kinetic/grid";
 import { Pulse, PULSE_FPS, PULSE_FRAMES } from "./pulse/Pulse";
+import { Problems, PROBLEMS_FPS, PROBLEMS_FRAMES } from "./problems/Problems";
+import { Swell, SWELL_FPS, SWELL_FRAMES } from "./swell/Swell";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -99,5 +101,12 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
     />
+      {/*
+      "Three problems": real site problems, answered by real use of the app on a
+      phone (films/problems/record.mjs films it; films/problems.mjs scores it).
+    */}
+    <Composition id="Problems" component={Problems} durationInFrames={PROBLEMS_FRAMES} fps={PROBLEMS_FPS} width={1080} height={1920} />
+      {/* "Swell": 13.5 s UI-animation spot in the minimal SaaS-demo style (films/swell.mjs scores it). */}
+    <Composition id="Swell" component={Swell} durationInFrames={SWELL_FRAMES} fps={SWELL_FPS} width={1080} height={1920} />
   </>
 );

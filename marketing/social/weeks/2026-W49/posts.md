@@ -99,9 +99,33 @@ Here's what that replaces 👉
 
 ---
 
-## 5. Sat 5 Dec, 10:30 am · Reel · Founder · `draft` [you record]
+## 5. Sat 5 Dec, 10:30 am · Reel · Story · `draft`
 
-**Asset:** you, to camera, 25–35 s, vertical, natural light, on a site if you
+**Asset:** `reel-story.mp4` (40 s, 9:16, launch score). Cover: `reel-story-cover.jpg` (9:04 PM and the missed calls).
+Built in `marketing/remotion/src/swell/` (`node marketing/films/swell.mjs`): the 9 pm calls, then three
+problems each answered by the app's own screens, the Executive digest, and Founding 100.
+
+**Caption**
+```
+9 PM. Third call to site. Still no idea what happened today.
+
+Sitetru puts every site in one place:
+• Your site engineer logs the day from Telegram. You see it live.
+• Every bag of cement in and out. Count it, and the gap shows.
+• RA bills built from daily logs. A paid day is never billed again.
+
+Founding 100: the first 100 workspaces get 3 months free. No card to start. Link in bio.
+
+#constructionindia #contractor #sitemanagement #civilengineering
+#builders #constructionbusiness #sitetru
+```
+**First comment:** `Which one costs you most: the calls, the cement, or the labour bills?`
+**Alt text:** A clock at 9:04 PM with three missed calls, then Sitetru screens: a Telegram update logged to the daily progress card, a cement stock card and a physical count showing 20 bags short, and a labour contractor's RA statement built from daily logs, ending on the Founding 100 offer.
+
+The founder reel (you to camera) moves to a later week; its script is below.
+
+**Founder reel script (for later)**
+You, to camera, 25–35 s, vertical, natural light, on a site if you
 can. One take is fine; captions on (Instagram's auto captions, then fix
 spellings).
 
@@ -127,6 +151,14 @@ Free for 14 days, no card. Link in bio.
 
 #founder #buildinpublic #constructionindia #startupindia #sitetru
 ```
+
+---
+
+## 6. Fri 4 Dec, 7:30 pm · Reel · Offer: Founding 100 · `draft`
+
+**Asset:** `reel-founding-100.mp4` (15 s, 9:16, launch score, cut on the beat). Cover: `reel-founding-100-cover.jpg`.
+Caption, first comment and push plan: `../../offers/founding-100/posts.md`.
+Approve on its own: week `2026-W49`, posts `6`. Pin it to the profile once it's live.
 
 ---
 

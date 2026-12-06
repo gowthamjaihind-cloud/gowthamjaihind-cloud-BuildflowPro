@@ -48,7 +48,10 @@
       "sitetru"
     ],
     "firstComment": "Which number hits hardest?",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "17961695367279407",
+    "permalink": "https://www.instagram.com/p/DgaJtBtjZOt/",
+    "postedAt": "2026-12-01T14:04:32.311Z"
   },
   {
     "id": "w49-3-telegram",
@@ -68,7 +71,10 @@
       "sitetru"
     ],
     "firstComment": "Does your site team use Telegram or only WhatsApp? Curious.",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "17955307173050613",
+    "permalink": "https://www.instagram.com/reel/DgcuZU6N0mo/",
+    "postedAt": "2026-12-02T14:04:12.787Z"
   },
   {
     "id": "w49-4-pricing",
@@ -93,24 +99,57 @@
       "sitetru"
     ],
     "firstComment": "Questions about pricing? Ask here or DM, I answer every one.",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "18067046990795971",
+    "permalink": "https://www.instagram.com/p/DgfTTzhmF2V/",
+    "postedAt": "2026-12-03T14:04:55.305Z"
   },
   {
-    "id": "w49-5-founder",
+    "id": "w49-5-story",
     "at": "2026-12-05T10:30:00+05:30",
     "type": "reel",
     "media": [
-      "founder-reel.mp4"
+      "reel-story.mp4"
     ],
-    "caption": "Why I built Sitetru, in 30 seconds.\n\nIf you run construction sites, I'd love your honest feedback.\nFree for 14 days, no card. Link in bio.",
+    "coverOffsetMs": 3000,
+    "caption": "9 PM. Third call to site. Still no idea what happened today.\n\nSitetru puts every site in one place:\n• Your site engineer logs the day from Telegram. You see it live.\n• Every bag of cement in and out. Count it, and the gap shows.\n• RA bills built from daily logs. A paid day is never billed again.\n\nFounding 100: the first 100 workspaces get 3 months free. No card to start. Link in bio.",
     "hashtags": [
-      "founder",
-      "buildinpublic",
       "constructionindia",
-      "startupindia",
+      "contractor",
+      "sitemanagement",
+      "civilengineering",
+      "builders",
+      "constructionbusiness",
       "sitetru"
     ],
-    "note": "Optional. Record it (script in posts.md), save it here as founder-reel.mp4, then approve.",
-    "status": "draft"
+    "firstComment": "Which one costs you most: the calls, the cement, or the labour bills?",
+    "status": "posted",
+    "mediaId": "18092811455315246",
+    "permalink": "https://www.instagram.com/reel/Dgje336BIet/",
+    "postedAt": "2026-12-05T05:03:04.434Z"
+  },
+  {
+    "id": "w49-6-founding",
+    "at": "2026-12-04T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-founding-100.mp4"
+    ],
+    "coverOffsetMs": 500,
+    "caption": "Founding 100: the first 100 workspaces get Sitetru free for 3 months.\n\nStart the normal 14-day trial, no card. Log 5 daily reports in your first 14 days, from the app or Telegram, and your free period becomes 3 months from signup. After that it's the normal price, ₹99 per project a month or ₹990 a year.\n\nSpots left are live on sitetru.com. Apply for Founding 100 from the link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "civilengineering",
+      "sitemanagement",
+      "builders",
+      "constructionbusiness",
+      "sitetru"
+    ],
+    "firstComment": "Questions about Founding 100? Ask here, I answer every one.",
+    "status": "posted",
+    "mediaId": "18092709926702722",
+    "permalink": "https://www.instagram.com/reel/Dgh35oex8YQ/",
+    "postedAt": "2026-12-04T14:03:18.778Z"
   }
 ]
