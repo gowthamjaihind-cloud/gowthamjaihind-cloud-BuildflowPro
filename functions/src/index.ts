@@ -25,6 +25,7 @@ export * from "./clientShare";
 export * from "./help";
 export * from "./actions";
 export * from "./founding";
+export * from "./operator/workspaces";
 
 /**
  * The WhatsApp lane, registered ONLY when it has been configured.

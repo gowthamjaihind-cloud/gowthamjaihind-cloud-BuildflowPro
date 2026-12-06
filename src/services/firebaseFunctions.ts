@@ -601,3 +601,18 @@ export const callOperatorFeedback = async () =>
   (await httpsCallable<Record<string, never>, { items: FeedbackItem[]; rollup: FeedbackRollup | null }>(getFunctionsInstance(), "operatorFeedback")({})).data;
 export const callFeedbackRollup = async () =>
   (await httpsCallable<Record<string, never>, FeedbackRollup>(getFunctionsInstance(), "feedbackRollup", { timeout: 100_000 })({})).data;
+
+// ── Operator: all workspaces (functions/src/operator/workspaces.ts) ─────────
+export interface OpWorkspace {
+  orgId: string; companyName: string; createdAt: number; plan: string; status: string; trialEndsAt: number;
+  pendingPayment: boolean; founding: string; projects: number; logs: number; lastLogDate: string; lastActive: number;
+  members: { uid: string; role: string; email: string; name: string; lastSignIn: number }[];
+}
+export interface OpWorkspaces {
+  accounts: number;
+  workspaces: OpWorkspace[];
+  noWorkspace: { uid: string; email: string; name: string; created: number; lastSignIn: number }[];
+  me: string;
+}
+export const callOperatorWorkspaces = async () =>
+  (await httpsCallable<Record<string, never>, OpWorkspaces>(getFunctionsInstance(), "operatorWorkspaces", { timeout: 130_000 })({})).data;
