@@ -64,7 +64,8 @@ describe("checks before uploading", () => {
     const [w] = loadSchedules().filter((s: any) => s.week === "2026-W49");
     const problems = w.posts.map((p: any) => checkPost(p, join(__dirname, "weeks", "2026-W49")));
     expect(problems.slice(0, 4)).toEqual([[], [], [], []]);
-    expect(problems[4]).toEqual(["missing founder-reel.mp4"]);
+    // The founder reel is recorded by hand: valid once its file is there, else only that file is missing.
+    expect([[], ["missing founder-reel.mp4"]]).toContainEqual(problems[4]);
     // Statuses move on as the founder approves and the workflow posts; only known ones.
     expect(w.posts.every((p: any) => ["draft", "approved", "posted", "blocked"].includes(p.status))).toBe(true);
   });
