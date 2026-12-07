@@ -10,7 +10,7 @@ import {
   Buildings as Building2,
   ArrowDownRight,
   ArrowUpRight,
-  DownloadSimple as Download, Receipt} from "@phosphor-icons/react";
+  DownloadSimple as Download, Receipt, Wallet} from "@phosphor-icons/react";
 import { format } from "date-fns";
 import { CountUp } from "./motion";
 import { ClientPayment, VendorLedgerEntry, Vendor, CostEntry } from "../types";
@@ -67,10 +67,16 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
     .filter((l) => l.type === "DEBIT")
     .reduce((sum, l) => sum + (l.amount || 0), 0);
 
-  const totalDirectCosts = costEntries.filter((c) => c.type === "Actual" && !c.isAccrual)
-    .reduce((sum, c) => sum + (c.amount || 0), 0);
+  // Money spent outside vendor payments: actual costs logged against WBS
+  // tasks, and direct costs (no task, grouped under heads). Purchase bills
+  // and goods receipts are accruals, so they are not counted here again:
+  // that money leaves through the vendor payments above.
+  const paidCosts = costEntries.filter((c) => c.type === "Actual" && !c.isAccrual);
+  const totalTaskCosts = paidCosts.filter((c) => !!c.taskId).reduce((sum, c) => sum + (c.amount || 0), 0);
+  const totalDirectCosts = paidCosts.reduce((sum, c) => sum + (c.amount || 0), 0) - totalTaskCosts;
+  const totalCostsPaid = totalTaskCosts + totalDirectCosts;
 
-  const netCashFlow = totalClientReceived - totalVendorPaid - totalDirectCosts;
+  const netCashFlow = totalClientReceived - totalVendorPaid - totalCostsPaid;
 
   const handleAddPayment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,13 +111,13 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
 
   const handleDelete = async (
     id: string,
-    type: "CLIENT" | "VENDOR" | "DIRECT_COST",
+    type: "CLIENT" | "VENDOR" | "DIRECT_COST" | "TASK_COST",
   ) => {
     if (type === "VENDOR") {
       toast.success("Vendor payments must be deleted from the Procurement / Ledger section.",);
       return;
     }
-    if (type === "DIRECT_COST") {
+    if (type === "DIRECT_COST" || type === "TASK_COST") {
       toast.success("Direct costs must be deleted from the Cost Management / Tasks section.",);
       return;
     }
@@ -138,7 +144,7 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
       reference: string;
       inward: number;
       outward: number;
-      type: "CLIENT" | "VENDOR" | "DIRECT_COST";
+      type: "CLIENT" | "VENDOR" | "DIRECT_COST" | "TASK_COST";
       originalId: string;
       method?: string;
       vendorId?: string;
@@ -182,11 +188,11 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
         list.push({
           id: c.id,
           date: c.date,
-          description: c.description || "Direct Cost",
+          description: c.description || (c.taskId ? "Task Cost" : "Direct Cost"),
           reference: c.category || "-",
           inward: 0,
           outward: c.amount || 0,
-          type: "DIRECT_COST",
+          type: c.taskId ? "TASK_COST" : "DIRECT_COST",
           originalId: c.id,
         });
       });
@@ -210,6 +216,7 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
   const CASH_KINDS = [
     { id: "CLIENT", label: "Client receipts" },
     { id: "VENDOR", label: "Vendor payments" },
+    { id: "TASK_COST", label: "Task costs" },
     { id: "DIRECT_COST", label: "Direct costs" },
   ];
   const cashView = useMemo(() => {
@@ -239,7 +246,7 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
       row.date || "",
       row.description || "",
       row.reference || "",
-      row.type || "",
+      CASH_KINDS.find((k) => k.id === row.type)?.label || row.type || "",
       row.inward || 0,
       row.outward || 0,
       row.balance || 0,
@@ -254,7 +261,7 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
       row.date || "",
       row.description || "",
       row.reference || "",
-      row.type || "",
+      CASH_KINDS.find((k) => k.id === row.type)?.label || row.type || "",
       `₹${(row.inward || 0).toLocaleString("en-IN")}`,
       `₹${(row.outward || 0).toLocaleString("en-IN")}`,
       `₹${(row.balance || 0).toLocaleString("en-IN")}`,
@@ -271,14 +278,14 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <div className="bg-surface border p-6 rounded-2xl shadow-sm">
           <div className="flex justify-between items-start mb-4">
             <div>
               <p className="text-sm font-semibold text-ink-muted">
                 {t("cpay.totalClientReceived")}
               </p>
-              <h3 className="text-3xl font-black text-success mt-1">
+              <h3 className="text-3xl xl:text-2xl 2xl:text-3xl font-black text-success mt-1">
                 ₹
                 <CountUp
                   value={totalClientReceived}
@@ -300,7 +307,7 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
               <p className="text-sm font-semibold text-ink-muted">
                 {t("cpay.totalVendorPaid")}
               </p>
-              <h3 className="text-3xl font-black text-danger mt-1">
+              <h3 className="text-3xl xl:text-2xl 2xl:text-3xl font-black text-danger mt-1">
                 ₹
                 <CountUp
                   value={totalVendorPaid}
@@ -320,10 +327,37 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
           <div className="flex justify-between items-start mb-4">
             <div>
               <p className="text-sm font-semibold text-ink-muted">
+                {t("cpay.totalCostsPaid")}
+              </p>
+              <h3 className="text-3xl xl:text-2xl 2xl:text-3xl font-black text-danger mt-1">
+                ₹
+                <CountUp
+                  value={totalCostsPaid}
+                  format={(n) =>
+                    n.toLocaleString("en-IN", { maximumFractionDigits: 0 })
+                  }
+                />
+              </h3>
+              <p className="text-xs text-ink-muted mt-1">
+                {t("cpay.costsSplit")
+                  .replace("{task}", totalTaskCosts.toLocaleString("en-IN", { maximumFractionDigits: 0 }))
+                  .replace("{direct}", totalDirectCosts.toLocaleString("en-IN", { maximumFractionDigits: 0 }))}
+              </p>
+            </div>
+            <div className="bg-danger/15 p-3 rounded-xl text-danger">
+              <Wallet className="w-6 h-6" />
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-surface border p-6 rounded-2xl shadow-sm">
+          <div className="flex justify-between items-start mb-4">
+            <div>
+              <p className="text-sm font-semibold text-ink-muted">
                 {t("cpay.cashOnHand")}
               </p>
               <h3
-                className={`text-3xl font-black mt-1 ${netCashFlow >= 0 ? "text-primary" : "text-primary"}`}
+                className={`text-3xl xl:text-2xl 2xl:text-3xl font-black mt-1 ${netCashFlow >= 0 ? "text-primary" : "text-primary"}`}
               >
                 ₹
                 <CountUp
@@ -333,6 +367,7 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
                   }
                 />
               </h3>
+              <p className="text-xs text-ink-muted mt-1">{t("cpay.cashOnHandHint")}</p>
             </div>
             <div
               className={`p-3 rounded-xl ${netCashFlow >= 0 ? "bg-warning/12 text-primary" : "bg-primary/15 text-primary"}`}
@@ -503,6 +538,28 @@ export const ClientPaymentsView: React.FC<PaymentsViewProps> = ({
                 ))
               )}
             </tbody>
+            {cashView.shown.length > 0 && (
+              <tfoot>
+                <tr className="bg-panel border-t-2 text-sm">
+                  <td className="p-4 font-black text-ink" colSpan={3}>
+                    {t("cpay.totalShown").replace("{n}", String(cashView.shown.length))}
+                  </td>
+                  <td className="p-4 text-right font-black text-success">
+                    {cashView.totalIn.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+                  </td>
+                  <td className="p-4 text-right font-black text-danger">
+                    {cashView.totalOut.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+                  </td>
+                  <td className="p-4 text-right">
+                    <span className="block text-[10px] font-black uppercase tracking-wider text-ink-muted">{t("cpay.net")}</span>
+                    <span className="font-black text-ink">
+                      {(cashView.totalIn - cashView.totalOut).toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+                    </span>
+                  </td>
+                  <td className="p-4"></td>
+                </tr>
+              </tfoot>
+            )}
           </table>
         </div>
       </div>
