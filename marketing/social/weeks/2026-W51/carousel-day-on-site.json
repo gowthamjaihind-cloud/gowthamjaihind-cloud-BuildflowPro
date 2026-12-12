@@ -1,0 +1,11 @@
+[
+  { "kind": "title", "kicker": "A day on site", "title": "From the first delivery to the 9 pm call you no longer make.", "sub": "One site's day, in Sitetru. Save it for your team." },
+  { "kind": "point", "n": "9 am", "title": "The cement lorry arrives.", "body": "The site engineer records it under Goods Receipt, against its purchase order. Stock goes up by what actually came, not what was ordered." },
+  { "kind": "screen", "title": "Received against the PO", "body": "Every delivery tied to the order it belongs to.", "image": "marketing/video/screens-light/m-07-procurement-grn.png" },
+  { "kind": "point", "n": "1 pm", "title": "The slab takes 40 bags.", "body": "Material used is logged against the task. The stock card shows the balance after every delivery and every use." },
+  { "kind": "point", "n": "6 pm", "title": "The day's report, from Telegram.", "body": "The site engineer sends the day's work to the Sitetru bot, in Tamil or English: a message, a photo or a voice note. It becomes the daily log." },
+  { "kind": "screen", "title": "The daily log", "body": "Progress, labour by trade, materials and photos, for every task.", "image": "marketing/video/screens-light/m-04-daily-logs.png" },
+  { "kind": "point", "n": "8 pm", "title": "You read it. You don't call.", "body": "The dashboard shows every site's progress. Reports turns the logs into a daily, weekly or monthly PDF for your client." },
+  { "kind": "screen", "title": "Reports, from the daily logs", "body": "Export as PDF or CSV.", "image": "marketing/video/screens-light/m-11-reports.png" },
+  { "kind": "cta", "title": "Log 5 daily reports in your first 14 days. Get 3 months free.", "sub": "Founding 100: for the first 100 workspaces. No card to start.", "button": "Link in bio" }
+]
