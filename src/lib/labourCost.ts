@@ -17,6 +17,9 @@
  *        when it counts. Counted once, on its own, and not offered in daily
  *        logs, so a figure already recorded does not change.
  *    The contractor's margin applies to both: the margin is on their bill.
+ *  - A rate card marked `noMargin` (equipment hired from the contractor, e.g.
+ *    scaffolding or a mixer) is billed at cost: the margin is left off it,
+ *    and applies to the rest of the bill as before.
  *
  * Pure, so it is unit-tested.
  */
@@ -25,7 +28,7 @@ export const LUMP_SUM_UNIT = "Lumpsum";
 
 const paise = (n: number) => Math.round(n * 100) / 100;
 
-interface Card { id?: string; vendorId?: string; rate?: number; unit?: string; role?: string; date?: string; variable?: boolean }
+interface Card { id?: string; vendorId?: string; rate?: number; unit?: string; role?: string; date?: string; variable?: boolean; noMargin?: boolean }
 interface Contractor { id: string; contractorMarginPct?: number }
 
 export const isLumpSum = (card: Card | undefined | null) => card?.unit === LUMP_SUM_UNIT;
@@ -39,6 +42,11 @@ export function marginPctOf(vendorId: string | undefined, vendors: Contractor[] 
   const v = (vendors || []).find((x) => x.id === vendorId);
   const m = Number(v?.contractorMarginPct);
   return Number.isFinite(m) && m > 0 ? Math.min(m, 100) : 0;
+}
+
+/** The margin on one rate card's work: the contractor's, or 0 for a card billed at cost. */
+export function cardMarginPct(card: Card | undefined | null, vendors: Contractor[] | undefined): number {
+  return card?.noMargin ? 0 : marginPctOf(card?.vendorId, vendors);
 }
 
 /** Wages per head for one shift/day/hour; 0 for a lump sum (it is not per head). */
@@ -56,20 +64,27 @@ export function labourLineWages(headcount: number, card: Card | undefined | null
 /** Cost of one daily-log labour line, margin included. */
 export function labourLineCost(headcount: number, card: Card | undefined | null, vendors: Contractor[] | undefined, amount?: number): number {
   const wages = labourLineWages(headcount, card, amount);
-  return paise(wages * (1 + marginPctOf(card?.vendorId, vendors) / 100));
+  return paise(wages * (1 + cardMarginPct(card, vendors) / 100));
 }
 
 /** Fixed lump-sum rate cards, each with its cost (margin included). Variable ones cost through daily logs. */
 export function lumpSums(cards: Card[] | undefined, vendors: Contractor[] | undefined) {
   return (cards || []).filter((c) => isLumpSum(c) && !isVariableLumpSum(c)).map((c) => {
     const amount = Number(c.rate) || 0;
-    return { id: String(c.id || ""), vendorId: String(c.vendorId || ""), description: String(c.role || "Lump sum"), date: String(c.date || ""), amount, cost: paise(amount * (1 + marginPctOf(c.vendorId, vendors) / 100)) };
+    return { id: String(c.id || ""), vendorId: String(c.vendorId || ""), description: String(c.role || "Lump sum"), date: String(c.date || ""), amount, cost: paise(amount * (1 + cardMarginPct(c, vendors) / 100)) };
   });
 }
 
-/** A contractor's bill: wages and lump sums, plus their margin. */
-export function contractorBill(wages: number, lumpSum: number, marginPct: number) {
+/**
+ * A contractor's bill: wages and lump sums, plus their margin. `atCost` is the
+ * part of wages + lump sums billed without margin (equipment hire, `noMargin`
+ * rate cards); the margin is on the rest.
+ */
+export function contractorBill(wages: number, lumpSum: number, marginPct: number, atCost = 0) {
   const base = (Number(wages) || 0) + (Number(lumpSum) || 0);
-  const margin = Math.round(base * (Number(marginPct) || 0)) / 100;
-  return { wages: Number(wages) || 0, lumpSum: Number(lumpSum) || 0, marginPct: Number(marginPct) || 0, margin, total: Math.round((base + margin) * 100) / 100 };
+  // Not clamped: a negative at-cost part (equipment taken off by an
+  // adjustment) leaves the margin on the labour alone, as it should.
+  const exempt = Number(atCost) || 0;
+  const margin = Math.round((base - exempt) * (Number(marginPct) || 0)) / 100;
+  return { wages: Number(wages) || 0, lumpSum: Number(lumpSum) || 0, marginPct: Number(marginPct) || 0, atCost: exempt, margin, total: Math.round((base + margin) * 100) / 100 };
 }

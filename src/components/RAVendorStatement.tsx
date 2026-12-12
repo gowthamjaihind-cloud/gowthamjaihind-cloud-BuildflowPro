@@ -14,6 +14,8 @@ interface Props {
   paid: number;
   /** Lump sums for this contractor not yet on a bill. */
   openLumpSum: number;
+  /** The part of openLumpSum that is equipment hire, billed at cost (no margin). */
+  openLumpAtCost?: number;
   marginPct: number;
   onClose: () => void;
 }
@@ -64,11 +66,13 @@ const Lines: React.FC<{ lines: StatementLine[] }> = ({ lines }) => (
  * and the daily logs on it), what is paid, what is owed, and the work still
  * to be certified. Opened by clicking the contractor on RA Billing.
  */
-export const RAVendorStatement: React.FC<Props> = ({ vendor, statement: s, paid, openLumpSum, marginPct, onClose }) => {
+export const RAVendorStatement: React.FC<Props> = ({ vendor, statement: s, paid, openLumpSum, openLumpAtCost = 0, marginPct, onClose }) => {
   // Bills open independently, so two can be compared; the newest starts open.
   const [open, setOpen] = useState<Set<string>>(() => new Set(s.certified[0] ? [s.certified[0].bill.id] : []));
   const toCertify = s.unbilledTotal + s.adjustmentTotal + openLumpSum;
-  const withMargin = toCertify * (1 + (marginPct || 0) / 100);
+  // Equipment hire is billed at cost; the margin is on the rest.
+  const atCost = (s.unbilledAtCost || 0) + openLumpAtCost;
+  const withMargin = toCertify + (toCertify - atCost) * ((marginPct || 0) / 100);
 
   return (
     <div className="fixed inset-0 z-[150] flex items-end md:items-center justify-center md:p-6">
@@ -131,7 +135,7 @@ export const RAVendorStatement: React.FC<Props> = ({ vendor, statement: s, paid,
                   </div>
                 )}
                 <p className="text-xs font-bold text-ink border-t border-divider pt-3 flex flex-wrap justify-between gap-2">
-                  <span>Wages {inr(toCertify)}{marginPct > 0 ? ` + contractor margin ${marginPct}%` : ""}</span>
+                  <span>Wages {inr(toCertify)}{marginPct > 0 ? ` + contractor margin ${marginPct}%` : ""}{marginPct > 0 && Math.abs(atCost) >= 0.5 ? ` (not on equipment hire ${inr(atCost)})` : ""}</span>
                   <span className="font-black">{inr(withMargin)} to certify</span>
                 </p>
               </div>
@@ -193,6 +197,7 @@ export const RAVendorStatement: React.FC<Props> = ({ vendor, statement: s, paid,
                             </p>
                           )}
                           {!!bill.marginAmount && <p className="text-xs font-bold text-ink-muted">Contractor margin {bill.marginPct}%: {inr(bill.marginAmount)}.</p>}
+                          {!!(bill as any).atCostAmount && <p className="text-xs font-bold text-ink-muted">Equipment hire at cost (no margin): {inr((bill as any).atCostAmount)}.</p>}
                         </div>
                       )}
                     </div>

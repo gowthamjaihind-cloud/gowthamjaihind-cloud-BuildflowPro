@@ -184,6 +184,8 @@ export interface LaborRateCard {
   date?: string;
   /** A lump sum whose amount is entered in each daily log (lib/labourCost.ts). */
   variable?: boolean;
+  /** Billed at cost, without the contractor's margin: equipment hired from the contractor (lib/labourCost.ts). */
+  noMargin?: boolean;
 }
 
 export type POStatus = "Draft" | "Approved" | "Partially Received" | "Closed";
@@ -456,6 +458,8 @@ export interface LaborLogLineItem {
   shifts: number;
   rate: number;
   cost: number;
+  /** From a rate card billed at cost (equipment hire): no contractor margin. */
+  noMargin?: boolean;
 }
 
 export interface DailyLaborLog {
