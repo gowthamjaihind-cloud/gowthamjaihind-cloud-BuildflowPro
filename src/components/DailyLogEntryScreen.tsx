@@ -41,6 +41,7 @@ import { newestLogFirst } from "../lib/timeKey";
 import { sameDayLogs, whoSaved } from "../lib/duplicateLog";
 import { useCanSeeMoney } from "../lib/moneyAccess";
 import { isVariableLumpSum, usableInDailyLog } from "../lib/labourCost";
+import { equipmentCost, equipmentLineUsed, isEquipmentLumpSum, EQUIPMENT_LUMP_SUM } from "../lib/equipmentLine";
 import { WeekLogGrid, dayLabel } from "./WeekLogGrid";
 import { buildWeekLogs, copyDayTo, copyLines, dayProgress, emptyLines, isSunday, mondayOf, shiftWeek, weekDates, weekMaterialTotals, type WeekDay } from "../lib/weekLog";
 
@@ -279,6 +280,12 @@ export const DailyLogEntryScreen: React.FC<DailyLogEntryScreenProps> = ({
     projectId,
     "equipment",
   );
+  // Where an equipment line's cost goes: a labour contractor's RA bill, or a
+  // direct cost head (lib/equipmentLine.ts). Heads are money: hidden from
+  // roles that do not see it (the query returns nothing for them).
+  const { data: allSuppliers = [] } = useProjectData<any>(projectId, "suppliers");
+  const contractors = allSuppliers.filter((v: any) => ["Labor", "Both"].includes(v.type));
+  const { data: costHeads = [] } = useProjectData<any>(projectId, "cost_heads");
 
   const queryClient = useQueryClient();
   const billedGuard = useBilledLogGuard(projectId);
@@ -366,12 +373,17 @@ export const DailyLogEntryScreen: React.FC<DailyLogEntryScreenProps> = ({
     }
     // Snapshot the applicable rate (by unit) and cost for display. The cost
     // rollup recomputes independently from the master, so this is indicative.
+    // A lump sum's rate IS the amount typed for that day (quantity 1).
     const line = newItems[index];
     const master = equipmentMaster.find((e) => e.id === line.equipmentId);
-    const rate =
-      line.unit === "days" ? master?.dailyRate ?? 0 : master?.hourlyRate ?? 0;
-    line.rate = rate;
-    line.cost = rate * (line.quantity || 0);
+    if (field === "unit") {
+      if (value === EQUIPMENT_LUMP_SUM) { line.quantity = 1; line.rate = 0; }
+      else if (isEquipmentLumpSum({ unit: equipment[index]?.unit })) { line.quantity = 0; }
+    }
+    if (!isEquipmentLumpSum(line)) {
+      line.rate = line.unit === "days" ? master?.dailyRate ?? 0 : master?.hourlyRate ?? 0;
+    }
+    line.cost = equipmentCost(line, isEquipmentLumpSum(line) ? null : { hourlyRate: master?.hourlyRate ?? 0, dailyRate: master?.dailyRate ?? 0 });
     setEquipment(newItems);
   };
 
@@ -549,7 +561,7 @@ export const DailyLogEntryScreen: React.FC<DailyLogEntryScreenProps> = ({
         markComplete,
         materials: materials.filter((m) => m.materialId && m.quantity > 0),
         labour: labour.filter((l) => l.roleId && (l.headcount > 0 || (l.amount || 0) > 0)).map((l) => (l.amount ? l : { roleId: l.roleId, roleName: l.roleName, headcount: l.headcount })),
-        equipment: equipment.filter((e) => e.equipmentId && e.quantity > 0),
+        equipment: equipment.filter(equipmentLineUsed),
         note,
       };
 
@@ -1043,7 +1055,8 @@ export const DailyLogEntryScreen: React.FC<DailyLogEntryScreenProps> = ({
                 </button>
               </div>
               {equipment.map((eq, i) => (
-                <div key={i} className="flex gap-2">
+                <div key={i} className="space-y-1.5">
+                <div className="flex gap-2">
                   <select
                     value={eq.equipmentId}
                     onChange={(e) =>
@@ -1058,6 +1071,18 @@ export const DailyLogEntryScreen: React.FC<DailyLogEntryScreenProps> = ({
                       </option>
                     ))}
                   </select>
+                  {isEquipmentLumpSum(eq) ? (
+                    <input
+                      type="number"
+                      placeholder="₹ amount"
+                      aria-label={`Lump sum amount for ${eq.name || "this equipment"} (₹)`}
+                      min="1"
+                      step="1"
+                      value={eq.rate || ""}
+                      onChange={(e) => updateEquipment(i, "rate", Math.max(0, parseFloat(e.target.value) || 0))}
+                      className="flex-1 w-20 bg-panel p-3 rounded-lg border border-divider text-xs font-bold text-ink outline-none font-mono"
+                    />
+                  ) : (
                   <input
                     type="number"
                     placeholder={t("dlog.qty")}
@@ -1069,13 +1094,15 @@ export const DailyLogEntryScreen: React.FC<DailyLogEntryScreenProps> = ({
                     }
                     className="flex-1 w-16 bg-panel p-3 rounded-lg border border-divider text-xs font-bold text-ink outline-none font-mono"
                   />
+                  )}
                   <select
                     value={eq.unit}
                     onChange={(e) => updateEquipment(i, "unit", e.target.value)}
-                    className="w-20 shrink-0 bg-panel p-3 rounded-lg border border-divider text-xs font-bold text-ink outline-none"
+                    className="w-28 shrink-0 bg-panel p-3 rounded-lg border border-divider text-xs font-bold text-ink outline-none"
                   >
                     <option value="hours">{t("dlog.hrs")}</option>
                     <option value="days">{t("dlog.days")}</option>
+                    <option value={EQUIPMENT_LUMP_SUM}>Lump sum</option>
                   </select>
                   <Tooltip label={"Remove equipment row"}>
                     <button aria-label="Remove equipment row"
@@ -1088,6 +1115,58 @@ export const DailyLogEntryScreen: React.FC<DailyLogEntryScreenProps> = ({
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </Tooltip>
+                </div>
+                {/* Whose cost it is (lib/equipmentLine.ts). */}
+                <div className="flex flex-wrap items-center gap-2 pl-1">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-ink-muted">Charge to</span>
+                  <select
+                    aria-label={`Charge ${eq.name || "this equipment"} to`}
+                    value={eq.chargeTo?.kind === "contractor" ? `c:${eq.chargeTo.vendorId}` : eq.chargeTo?.kind === "head" ? `h:${eq.chargeTo.headId}` : ""}
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      const items = [...equipment];
+                      if (v.startsWith("c:")) {
+                        const c = contractors.find((x: any) => x.id === v.slice(2));
+                        items[i] = { ...items[i], chargeTo: { kind: "contractor", vendorId: v.slice(2), vendorName: c?.name || "" } };
+                      } else if (v.startsWith("h:")) {
+                        const h = costHeads.find((x: any) => x.id === v.slice(2));
+                        items[i] = { ...items[i], chargeTo: { kind: "head", headId: v.slice(2), headName: h?.name || "" } };
+                      } else {
+                        items[i] = { ...items[i], chargeTo: null };
+                      }
+                      setEquipment(items);
+                    }}
+                    className="flex-1 min-w-[10rem] bg-panel px-3 py-2 rounded-lg border border-divider text-xs font-bold text-ink outline-none"
+                  >
+                    <option value="">Project (equipment cost)</option>
+                    {contractors.length > 0 && (
+                      <optgroup label="Contractor's RA bill">
+                        {contractors.map((c: any) => <option key={c.id} value={`c:${c.id}`}>{c.name}</option>)}
+                      </optgroup>
+                    )}
+                    {costHeads.length > 0 && (
+                      <optgroup label="Direct cost head">
+                        {costHeads.map((h: any) => <option key={h.id} value={`h:${h.id}`}>{h.name}</option>)}
+                      </optgroup>
+                    )}
+                  </select>
+                  {eq.chargeTo?.kind === "contractor" && (
+                    <label className="flex items-center gap-1.5 text-[11px] font-bold text-ink-muted cursor-pointer">
+                      <input
+                        type="checkbox"
+                        className="w-3.5 h-3.5 accent-primary"
+                        checked={!!eq.chargeTo.withMargin}
+                        onChange={(e) => {
+                          const items = [...equipment];
+                          const ct = items[i].chargeTo;
+                          if (ct?.kind === "contractor") items[i] = { ...items[i], chargeTo: { ...ct, withMargin: e.target.checked } };
+                          setEquipment(items);
+                        }}
+                      />
+                      Add contractor margin
+                    </label>
+                  )}
+                </div>
                 </div>
               ))}
 

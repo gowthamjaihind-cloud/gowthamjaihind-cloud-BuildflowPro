@@ -1,3 +1,4 @@
+import { equipmentForContractors } from "../lib/equipmentLine";
 import { wageRate, isLumpSum, isVariableLumpSum, labourLineWages, marginPctOf, contractorBill, LUMP_SUM_UNIT } from "../lib/labourCost";
 import { atCostAmount, billRecord, kindAmount, reconcile, vendorStatement, type Adjustment, type Reentry } from "../lib/raReconcile";
 import { RAVendorStatement } from "./RAVendorStatement";
@@ -143,6 +144,24 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
           });
         }
       });
+
+      // Equipment in the log charged to a contractor goes on their RA bill,
+      // at cost unless the line asked for their margin (lib/equipmentLine.ts).
+      for (const [vendorId, eqs] of equipmentForContractors(dailyLog as any)) {
+        if (!vendorItems[vendorId]) vendorItems[vendorId] = [];
+        for (const e of eqs) {
+          vendorItems[vendorId].push({
+            taskId: dailyLog.taskId,
+            taskName: tasks.find(t => t.id === dailyLog.taskId)?.name || "Unknown Task",
+            role: `${e.name} (equipment)`,
+            headcount: 0,
+            shifts: 1,
+            rate: e.cost,
+            cost: e.cost,
+            ...(e.noMargin ? { noMargin: true } : {}),
+          });
+        }
+      }
 
       Object.entries(vendorItems).forEach(([vendorId, items]) => {
         const vendor = vendors.find(v => v.id === vendorId);

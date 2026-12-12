@@ -10,6 +10,8 @@ import { EMPTY_FILTER, type LedgerFilter } from "../lib/ledgerFilter";
 import { costStatement, headTotals, cleanHeadName, headExists, isDirectCost, NO_HEAD } from "../lib/costHeads";
 import { exportToCSV, exportToPDF } from "../utils/exportUtils";
 import { toast } from "../lib/feedback";
+import { useProjectDailyLogsQuery } from "../hooks/useDailyLogs";
+import { equipmentHeadCosts } from "../lib/equipmentLine";
 
 export const CATEGORY_LABEL: Record<string, string> = { Labor: "Labour", Equipment: "Equipment", Subcontractor: "Subcontractor", Transport: "Transport", Other: "Other", Material: "Material" };
 const inr = (n: number) => `₹${(Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
@@ -111,8 +113,16 @@ export const DirectCostsLedger: React.FC<{
   onAdd: () => void;
   onEdit: (e: CostEntry) => void;
   onDelete: (id: string) => void;
-}> = ({ projectId, basePath, projectLabel, entries, heads, onAdd, onEdit, onDelete }) => {
+}> = ({ projectId, basePath, projectLabel, entries: ownEntries, heads, onAdd, onEdit, onDelete }) => {
   const queryClient = useQueryClient();
+  // Equipment in daily logs charged to a head shows in its statement too
+  // (lib/equipmentLine.ts); read-only here, edited in the daily log. It stays
+  // the task's equipment cost in project totals, so nothing is counted twice.
+  const { data: dailyLogs } = useProjectDailyLogsQuery(projectId);
+  const entries = useMemo(
+    () => [...ownEntries, ...(equipmentHeadCosts(dailyLogs as any) as unknown as CostEntry[])],
+    [ownEntries, dailyLogs],
+  );
   const [view, setView] = useState<"statement" | "heads">("statement");
   const [filter, setFilter] = useState<LedgerFilter>(EMPTY_FILTER);
   const [manage, setManage] = useState(false);
@@ -349,7 +359,10 @@ export const DirectCostsLedger: React.FC<{
                       <td className="p-4 text-right font-bold text-ink">{r.amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</td>
                       <td className="p-4 text-right font-mono text-ink-muted">{r.running.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</td>
                       <td className="p-4">
-                        {entry && (
+                        {entry && (entry as any).fromDailyLog && (
+                          <span className="text-[10px] font-bold text-ink-muted whitespace-nowrap">From daily log</span>
+                        )}
+                        {entry && !(entry as any).fromDailyLog && (
                           <div className="flex gap-2 justify-end">
                             <HintTooltip label="Edit record">
                               <button onClick={() => onEdit(entry)} aria-label="Edit" className="p-1 text-ink-muted hover:text-primary hover:bg-primary/10 rounded cursor-pointer"><Edit3 className="w-4 h-4" /></button>

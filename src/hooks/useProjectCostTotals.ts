@@ -1,3 +1,4 @@
+import { equipmentCost } from "../lib/equipmentLine";
 import { labourLineCost, lumpSums } from "../lib/labourCost";
 import { useMemo } from "react";
 import { Task, CostEntry, InventoryItem, DailyLaborLog } from "../types";
@@ -170,11 +171,8 @@ export const useProjectCostTotals = (projectId: string) => {
               sum +
               (log.equipment || []).reduce((s: number, eq: any) => {
                 const master = equipmentMaster.find((m: any) => m.id === eq.equipmentId);
-                const rate =
-                  eq.unit === "days"
-                    ? master?.dailyRate ?? eq.rate ?? 0
-                    : master?.hourlyRate ?? eq.rate ?? 0;
-                return s + (eq.quantity || 0) * rate;
+                // Hours/days at the master's rate; a lump sum at its amount (lib/equipmentLine.ts).
+                return s + equipmentCost(eq, master);
               }, 0)
             );
           }, 0);

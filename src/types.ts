@@ -671,10 +671,13 @@ export interface DailyLogEntry {
     equipmentId: string;
     name: string;
     ownership?: string; // "Owned" | "Rented" at time of logging
-    unit: "hours" | "days";
+    /** "lumpsum": that day's amount is `rate` (quantity 1) (lib/equipmentLine.ts). */
+    unit: "hours" | "days" | "lumpsum";
     quantity: number;
     rate?: number; // snapshot of the applicable master rate at log time
     cost?: number; // quantity * rate, snapshot for display
+    /** Whose cost it is: a contractor's RA bill (at cost) or a direct cost head; none = the project's. */
+    chargeTo?: { kind: "contractor"; vendorId: string; vendorName?: string; withMargin?: boolean } | { kind: "head"; headId: string; headName?: string } | null;
   }[];
   note?: string;
   photoUrls?: string[];
