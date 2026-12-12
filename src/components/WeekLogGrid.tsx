@@ -1,3 +1,4 @@
+import { equipmentLineUsed, isEquipmentLumpSum } from "../lib/equipmentLine";
 import React from "react";
 import { PencilSimple } from "@phosphor-icons/react";
 import { labourSummary, type DayLines, type WeekDay } from "../lib/weekLog";
@@ -25,9 +26,9 @@ export const dayLabel = (date: string) => {
 const summary = (l: DayLines) => {
   const parts = [labourSummary(l.labour)];
   const mats = l.materials.filter((m) => m.materialId && m.quantity > 0);
-  const eqs = l.equipment.filter((e) => e.equipmentId && e.quantity > 0);
+  const eqs = l.equipment.filter(equipmentLineUsed);
   if (mats.length) parts.push(mats.map((m) => `${m.name} ${m.quantity} ${m.unit}`).join(", "));
-  if (eqs.length) parts.push(eqs.map((e) => `${e.name} ${e.quantity} ${e.unit === "days" ? "d" : "h"}`).join(", "));
+  if (eqs.length) parts.push(eqs.map((e) => (isEquipmentLumpSum(e) ? `${e.name} (lump sum)` : `${e.name} ${e.quantity} ${e.unit === "days" ? "d" : "h"}`)).join(", "));
   return parts.filter(Boolean).join(" · ");
 };
 

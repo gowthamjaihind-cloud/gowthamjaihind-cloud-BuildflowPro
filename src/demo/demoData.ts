@@ -383,7 +383,12 @@ export const demoCollections: Record<string, any[]> = {
   material_issues: demoMaterialIssues,
   labor_logs: [],
   ra_bills: demoRaBills,
-  equipment: [],
+  // A hired excavator and an owned mixer, so the daily log's equipment lines
+  // (hours, days, lump sum, charge to) can be tried in the demo.
+  equipment: [
+    { id: "eq1", name: "Sample Excavator (JCB)", ownership: "Rented", hourlyRate: 1200, dailyRate: 9000 },
+    { id: "eq2", name: "Concrete Mixer", ownership: "Owned", dailyRate: 800 },
+  ],
   client_payments: [],
   receipts: [],
   vendor_bills: demoVendorBills,

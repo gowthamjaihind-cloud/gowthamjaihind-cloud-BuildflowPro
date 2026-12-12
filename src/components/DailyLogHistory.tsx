@@ -166,10 +166,18 @@ export const DailyLogHistory: React.FC<DailyLogHistoryProps> = ({
                       >
                         <span className="truncate pr-2">{eq.name}</span>
                         <span className="font-mono whitespace-nowrap">
-                          {eq.quantity}{" "}
-                          <span className="text-[10px] text-ink-muted">
-                            {eq.unit === "days" ? t("dlog.days") : t("dlog.hrs")}
-                          </span>
+                          {eq.unit === "lumpsum" ? (
+                            <span className="text-[10px] text-ink-muted">lump sum</span>
+                          ) : (
+                            <>
+                              {eq.quantity}{" "}
+                              <span className="text-[10px] text-ink-muted">
+                                {eq.unit === "days" ? t("dlog.days") : t("dlog.hrs")}
+                              </span>
+                            </>
+                          )}
+                          {eq.chargeTo?.kind === "contractor" && <span className="text-ink-muted"> · {eq.chargeTo.vendorName || "contractor"}'s bill</span>}
+                          {eq.chargeTo?.kind === "head" && <span className="text-ink-muted"> · {eq.chargeTo.headName || "direct cost"}</span>}
                           {eq.cost ? (
                             <span className="text-ink-muted">
                               {" "}· ₹{eq.cost.toLocaleString("en-IN")}

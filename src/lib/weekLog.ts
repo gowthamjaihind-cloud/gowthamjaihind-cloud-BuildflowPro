@@ -1,3 +1,4 @@
+import { equipmentCost, equipmentLineUsed, equipmentRate } from "./equipmentLine";
 // A week of daily logs entered at once.
 //
 // A site engineer who missed a few days, or who keeps the register on paper
@@ -133,11 +134,11 @@ export function buildWeekLogs(input: WeekInput): WeekLogPayload[] {
           ? { roleId: l.roleId, roleName: l.roleName, headcount: 0, amount: Number(l.amount) }
           : { roleId: l.roleId, roleName: l.roleName, headcount: Math.round((Number(l.headcount) || 0) * 10) / 10 })),
       equipment: (day.equipment || [])
-        .filter((e) => e.equipmentId && e.quantity > 0)
+        .filter(equipmentLineUsed)
         .map((e) => {
           const r = input.equipmentRates?.[e.equipmentId];
-          const rate = e.unit === "days" ? r?.dailyRate ?? e.rate ?? 0 : r?.hourlyRate ?? e.rate ?? 0;
-          return { ...e, rate, cost: rate * e.quantity };
+          // Hours/days at the master's rate; a lump sum keeps its amount (lib/equipmentLine.ts).
+          return { ...e, rate: equipmentRate(e, r), cost: equipmentCost(e, r) };
         }),
       note: input.note,
     };
