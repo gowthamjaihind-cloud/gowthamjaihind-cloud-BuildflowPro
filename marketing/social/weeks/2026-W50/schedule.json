@@ -18,7 +18,10 @@
       "sitetru"
     ],
     "firstComment": "How do you check vendor bills today: by hand, your accountant, or not at all?",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "18099827258149784",
+    "permalink": "https://www.instagram.com/reel/DgpmWqshmEX/",
+    "postedAt": "2026-12-07T14:03:54.329Z"
   },
   {
     "id": "w50-2-gst",
@@ -45,7 +48,10 @@
       "sitetru"
     ],
     "firstComment": "Which state are most of your vendors in: yours or the next one?",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "18436623271155699",
+    "permalink": "https://www.instagram.com/p/DgsLNs7DlWJ/",
+    "postedAt": "2026-12-08T14:04:04.902Z"
   },
   {
     "id": "w50-3-stock-card",
@@ -66,7 +72,10 @@
       "sitetru"
     ],
     "firstComment": "How often do you count stock on site: weekly, monthly, or when something runs out?",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "18144648946714371",
+    "permalink": "https://www.instagram.com/reel/Dguv3rvB4vh/",
+    "postedAt": "2026-12-09T14:03:16.507Z"
   },
   {
     "id": "w50-4-roles",
@@ -91,7 +100,10 @@
       "sitetru"
     ],
     "firstComment": "Does your site engineer see your rates today?",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "18002889968824757",
+    "permalink": "https://www.instagram.com/p/DgxUyUpGpcG/",
+    "postedAt": "2026-12-10T14:04:09.688Z"
   },
   {
     "id": "w50-5-ra-bills",
@@ -111,6 +123,9 @@
       "sitetru"
     ],
     "firstComment": "Ever paid for the same day twice? Tell me how it was caught.",
-    "status": "approved"
+    "status": "posted",
+    "mediaId": "18104287631650634",
+    "permalink": "https://www.instagram.com/reel/Dg1gfhBIwec/",
+    "postedAt": "2026-12-12T05:03:32.620Z"
   }
 ]
