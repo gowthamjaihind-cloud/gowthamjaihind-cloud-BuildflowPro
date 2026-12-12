@@ -193,8 +193,13 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
     unit: "Shift",
   });
 
-  // Editing an older fixed lump sum (has its own amount and date).
-  const fixedLumpEdit = !!editingRateId && newRate.unit === LUMP_SUM_UNIT && (newRate as any).variable !== true;
+  // Editing an older fixed lump sum (saved with its own amount): only a card
+  // that is one, and only until it is switched to "amount varies".
+  const editingCard = editingRateId ? rateCards.find((r) => r.id === editingRateId) : undefined;
+  const editingFixedLump = !!editingCard && isLumpSum(editingCard) && !isVariableLumpSum(editingCard);
+  const fixedLumpEdit = editingFixedLump && newRate.unit === LUMP_SUM_UNIT && (newRate as any).variable !== true;
+  // A fixed lump sum already on a certified RA bill keeps its amount.
+  const editingLumpBilled = !!editingRateId && raBills.some((b) => (b.lumpSumIds || []).includes(editingRateId));
 
   /**
    * Daily logs (per contractor) already on a certified RA bill that use this
@@ -233,7 +238,7 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
     const path = `${basePath}/labor_rate_cards`;
     // A new lump sum is variable: its amount is entered in each daily log
     // (lib/labourCost.ts). An older fixed one being edited keeps its amount.
-    const variableLump = newRate.unit === LUMP_SUM_UNIT && (!editingRateId || (newRate as any).variable === true);
+    const variableLump = newRate.unit === LUMP_SUM_UNIT && (!editingFixedLump || (newRate as any).variable === true);
     if (!variableLump && !(Number(newRate.rate) > 0)) {
       toast.error("Enter a rate above zero.");
       return;
@@ -634,6 +639,7 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                                           unit: rate.unit,
                                           ...(rate.date ? { date: rate.date } : {}),
                                           ...(rate.noMargin ? { noMargin: true } : {}),
+                                          ...(rate.variable ? { variable: true } : {}),
                                         });
                                         setEditingRateId(rate.id);
                                         setIsAddingRate(true);
@@ -1436,9 +1442,28 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                 {newRate.unit === LUMP_SUM_UNIT && (
                   <p className="text-[11px] text-ink-muted -mt-2">
                     {fixedLumpEdit
-                      ? "An older fixed lump sum: this amount counts once on the date below, and it is not picked in daily logs. New lump sums take their amount from each daily log."
-                      : "Work paid as a lump sum, not per head. Pick it in a daily log and enter that day's amount; the amount can differ every time. It goes into labour cost and onto this contractor's RA bill."}
+                      ? "An older lump sum saved with a fixed amount: it counts once, and it is not picked in daily logs."
+                      : "Work paid as a lump sum, not per head. No amount here: pick it in a daily log and enter that day's amount, which can differ every time. It goes into labour cost and onto this contractor's RA bill."}
                   </p>
+                )}
+                {editingFixedLump && newRate.unit === LUMP_SUM_UNIT && (
+                  <label className={`flex items-start gap-3 bg-panel rounded-xl md:rounded-2xl p-3 md:p-4 ${editingLumpBilled ? "opacity-60" : "cursor-pointer"}`}>
+                    <input
+                      type="checkbox"
+                      className="mt-0.5 w-4 h-4 accent-primary"
+                      disabled={editingLumpBilled}
+                      checked={(newRate as any).variable === true}
+                      onChange={(e) => setNewRate({ ...newRate, variable: e.target.checked } as any)}
+                    />
+                    <span className="text-xs">
+                      <span className="block font-black text-ink">Amount varies: enter it in each daily log</span>
+                      <span className="block text-ink-muted font-medium mt-0.5">
+                        {editingLumpBilled
+                          ? "This amount is already on a certified RA bill, so it stays as it is. Add a new lump sum for further work."
+                          : "Removes the fixed amount and date from this card. Pick it in daily logs and enter each day's amount."}
+                      </span>
+                    </span>
+                  </label>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                   <div className="space-y-1.5 md:space-y-2">
@@ -1477,11 +1502,10 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                   {fixedLumpEdit && (
                     <div className="space-y-1.5 md:space-y-2">
                       <label className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">
-                        Date
+                        Date (optional)
                       </label>
                       <input
                         type="date"
-                        required
                         className="w-full bg-panel border-2 border-transparent focus:border-primary rounded-xl md:rounded-2xl p-3 md:p-4 outline-none text-xs md:text-sm font-bold"
                         value={newRate.date || ""}
                         onChange={(e) => setNewRate({ ...newRate, date: e.target.value })}
