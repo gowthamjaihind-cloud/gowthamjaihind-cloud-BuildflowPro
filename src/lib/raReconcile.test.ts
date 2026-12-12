@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { billRecord, billsForDailyLog, reconcile, vendorStatement, type BillLike, type LogLike } from "./raReconcile";
+import { atCostAmount, billRecord, billsForDailyLog, reconcile, vendorStatement, type BillLike, type LogLike } from "./raReconcile";
 
 const isCO = (t: string) => t.startsWith("co-");
 const log = (id: string, date: string, cost: number, taskId = "brick"): LogLike => ({ id: `${id}_xyz`, vendorId: "xyz", date, items: [{ taskId, cost }] });
@@ -126,5 +126,19 @@ describe("a contractor's RA statement", () => {
     expect(latest.bill.billNumber).toBe("RA-XYZ-0002");
     expect(latest.lines.map((l) => [l.amount, l.adjustment])).toEqual([[900, { billNumber: "RA-XYZ-0001", deleted: false }]]);
     expect(s.adjustments).toEqual([]);
+  });
+});
+
+describe("at-cost part of a log", () => {
+  it("sums the no-margin items of the kind asked", () => {
+    const entry = { id: "d1_c1", vendorId: "c1", date: "2026-12-01", items: [
+      { taskId: "t1", cost: 4000 },
+      { taskId: "t1", cost: 6000, noMargin: true },
+      { taskId: "co", cost: 1000, noMargin: true },
+    ] };
+    const co = (t: string) => t === "co";
+    expect(atCostAmount(entry, false, co)).toBe(6000);
+    expect(atCostAmount(entry, true, co)).toBe(1000);
+    expect(atCostAmount(undefined, false, co)).toBe(0);
   });
 });

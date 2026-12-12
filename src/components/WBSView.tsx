@@ -1,4 +1,4 @@
-import { marginPctOf } from "../lib/labourCost";
+import { cardMarginPct } from "../lib/labourCost";
 import { actualSpan, slipLabel, isLate, todayIST } from "../lib/actualDates";
 import { useQueryClient } from "@tanstack/react-query";
 import React, { useState, useEffect, useMemo } from "react";
@@ -2631,7 +2631,7 @@ export const WBSView: React.FC<WBSViewProps> = ({ projectId }) => {
                                             quantity: 1,
                                             unit: card.unit,
                                             // With the contractor's margin, so the budget compares with actual cost (lib/labourCost.ts).
-                                            costPerUnit: Math.round(card.rate * (1 + marginPctOf(card.vendorId, vendors) / 100) * 100) / 100,
+                                            costPerUnit: Math.round(card.rate * (1 + cardMarginPct(card, vendors) / 100) * 100) / 100,
                                           };
                                           if (editingTask) {
                                             setEditingTask({

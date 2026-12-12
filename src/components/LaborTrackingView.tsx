@@ -1,5 +1,5 @@
 import { wageRate, isLumpSum, isVariableLumpSum, labourLineWages, marginPctOf, contractorBill, LUMP_SUM_UNIT } from "../lib/labourCost";
-import { billRecord, kindAmount, reconcile, vendorStatement, type Adjustment, type Reentry } from "../lib/raReconcile";
+import { atCostAmount, billRecord, kindAmount, reconcile, vendorStatement, type Adjustment, type Reentry } from "../lib/raReconcile";
 import { RAVendorStatement } from "./RAVendorStatement";
 import React, { useState, useEffect, useMemo } from "react";
 import { useProjectLabel } from "../hooks/useProjectLabel";
@@ -55,6 +55,7 @@ import {
   ArrowsDownUp as ArrowUpDown,
   CaretUp as ChevronUp,
   CaretDown as ChevronDown,
+  ArrowsLeftRight,
 } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -137,6 +138,8 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
             // A variable lump sum: the amount entered that day (lib/labourCost.ts).
             rate: isVariableLumpSum(rateCard) ? labourLineWages(0, rateCard, (labourItem as any).amount) : wageRate(rateCard),
             cost: labourLineWages(labourItem.headcount, rateCard, (labourItem as any).amount),
+            // Equipment hired from the contractor: billed without their margin.
+            ...(rateCard.noMargin ? { noMargin: true } : {}),
           });
         }
       });
@@ -175,6 +178,9 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
   // Modals
   const [isAddingRate, setIsAddingRate] = useState(false);
   const [isDeletingRate, setIsDeletingRate] = useState<string | null>(null);
+  // Moving a rate card (e.g. a JCB hired from one contractor) to another
+  // contractor: its daily-log lines then go on that contractor's RA bill.
+  const [transferRate, setTransferRate] = useState<{ card: LaborRateCard; to: string; noMargin: boolean } | null>(null);
   const [editingRateId, setEditingRateId] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [expandedVendorId, setExpandedVendorId] = useState<string | null>(null);
@@ -190,6 +196,38 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
   // Editing an older fixed lump sum (has its own amount and date).
   const fixedLumpEdit = !!editingRateId && newRate.unit === LUMP_SUM_UNIT && (newRate as any).variable !== true;
 
+  /**
+   * Daily logs (per contractor) already on a certified RA bill that use this
+   * rate card. Moving it still works: the reconciliation (lib/raReconcile.ts)
+   * takes the amount off the old contractor's next bill and the new one bills it.
+   */
+  const billedUsesOf = (card: LaborRateCard) => {
+    const billed = new Set(raBills.filter((b) => b.vendorId === card.vendorId).flatMap((b) => [...(b.logIds || []), ...Object.keys((b as any).logAmounts || {})]));
+    return (dailyLogs || []).filter((dl) => dl.labour?.some((l) => l.roleId === card.id) && billed.has(`${dl.id}_${card.vendorId}`)).length;
+  };
+
+  const handleTransferRate = async () => {
+    if (!transferRate || !isAdminOrOwner || !transferRate.to || transferRate.to === transferRate.card.vendorId) return;
+    const path = `${basePath}/labor_rate_cards`;
+    const to = vendors.find((v) => v.id === transferRate.to);
+    setIsProcessing(true);
+    try {
+      await updateDoc(doc(db, path, transferRate.card.id), {
+        vendorId: transferRate.to,
+        noMargin: transferRate.noMargin ? true : null,
+        transferredFrom: transferRate.card.vendorId,
+        transferredAt: new Date().toISOString(),
+      } as any);
+      toast.success(`${transferRate.card.role} moved to ${to?.name || "the contractor"}. It goes on their RA bill${transferRate.noMargin ? " at cost" : ""}.`);
+      setTransferRate(null);
+      queryClient.invalidateQueries({ queryKey: ["projectData", projectId] });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, path);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
   const handleAddRate = async (e: React.FormEvent) => {
     e.preventDefault();
     const path = `${basePath}/labor_rate_cards`;
@@ -203,6 +241,8 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
     const card = variableLump
       ? { ...newRate, variable: true, rate: 0, date: null }
       : newRate.unit === LUMP_SUM_UNIT ? { ...newRate } : { ...newRate, variable: null };
+    // Billed at cost (no contractor margin): equipment hire. null clears it on an edit.
+    (card as any).noMargin = newRate.noMargin ? true : null;
     try {
       if (editingRateId) {
         await updateDoc(doc(db, path, editingRateId), card as any);
@@ -288,7 +328,7 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
     logIds: string[],
     isChangeOrder: boolean = false,
     extra: {
-      lumpSumIds?: string[]; marginPct?: number; marginAmount?: number; periodFrom?: string; periodTo?: string;
+      lumpSumIds?: string[]; marginPct?: number; marginAmount?: number; atCostAmount?: number; periodFrom?: string; periodTo?: string;
       logAmounts?: Record<string, number>; workKeys?: string[]; adjustments?: Adjustment[]; adjustmentAmount?: number;
     } = {},
   ) => {
@@ -325,6 +365,8 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
           lumpSumIds: extra.lumpSumIds || [],
           marginPct: extra.marginPct || 0,
           marginAmount: extra.marginAmount || 0,
+          // Equipment hire on this bill, billed at cost (no margin).
+          atCostAmount: extra.atCostAmount || 0,
           // The period the bill covers: the chosen range, else the dates of the work on it.
           periodFrom: extra.periodFrom || "",
           periodTo: extra.periodTo || "",
@@ -572,6 +614,11 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                                     {rate.role}
                                   </h4>
                                 </Tooltip>
+                                {rate.noMargin && (
+                                  <Tooltip label="Equipment hire: billed at cost, without the contractor's margin">
+                                    <span className="shrink-0 text-[9px] font-black uppercase tracking-wider bg-panel text-ink-muted rounded px-1.5 py-0.5">No margin</span>
+                                  </Tooltip>
+                                )}
                               </div>
 
                               {isAdminOrOwner && (
@@ -586,6 +633,7 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                                           rate: rate.rate,
                                           unit: rate.unit,
                                           ...(rate.date ? { date: rate.date } : {}),
+                                          ...(rate.noMargin ? { noMargin: true } : {}),
                                         });
                                         setEditingRateId(rate.id);
                                         setIsAddingRate(true);
@@ -593,6 +641,17 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                                       className="p-1 bg-panel text-ink-muted rounded hover:bg-surface-dark hover:text-white transition-all"
                                     >
                                       <Edit2 className="w-3 h-3" />
+                                    </button>
+                                  </Tooltip>
+                                  <Tooltip label={"Transfer to another contractor"}>
+                                    <button aria-label="Transfer to another contractor"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setTransferRate({ card: rate, to: "", noMargin: true });
+                                      }}
+                                      className="p-1 bg-panel text-ink-muted rounded hover:bg-surface-dark hover:text-white transition-all"
+                                    >
+                                      <ArrowsLeftRight className="w-3 h-3" />
                                     </button>
                                   </Tooltip>
                                   <Tooltip label={"Delete labour rate"}>
@@ -654,15 +713,16 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
       .filter((e) => e.vendorId === vendor.id && e.referenceType === "PAYMENT" && e.type === "DEBIT")
       .reduce((s, e) => s + (Number(e.amount) || 0), 0);
     const billedLumps = new Set(raBills.flatMap((b) => b.lumpSumIds || []));
-    const openLumpSum = rateCards
-      .filter((r) => r.vendorId === vendor.id && isLumpSum(r) && !billedLumps.has(r.id))
-      .reduce((a, r) => a + (Number(r.rate) || 0), 0);
+    const openLumpCards = rateCards.filter((r) => r.vendorId === vendor.id && isLumpSum(r) && !billedLumps.has(r.id));
+    const openLumpSum = openLumpCards.reduce((a, r) => a + (Number(r.rate) || 0), 0);
+    const openLumpAtCost = openLumpCards.filter((r) => r.noMargin).reduce((a, r) => a + (Number(r.rate) || 0), 0);
     return (
       <RAVendorStatement
         vendor={vendor}
         statement={statement}
         paid={paid}
         openLumpSum={openLumpSum}
+        openLumpAtCost={openLumpAtCost}
         marginPct={marginPctOf(vendor.id, allVendors)}
         onClose={() => setStatementVendorId(null)}
       />
@@ -707,6 +767,7 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
         lumpSumIds: string[];
         marginPct: number;
         marginAmount: number;
+        atCost: number;
         periodFrom: string;
         periodTo: string;
         adjustments: Adjustment[];
@@ -734,7 +795,18 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
         const logs = r.toBill.filter((l) => inRaPeriod(l.date)) as typeof vendorLogs;
         const wages = logs.reduce((sum, l) => sum + kindAmount(l, changeOrder, taskIsChangeOrder), 0);
         const lumps = changeOrder ? [] : openLumps;
-        const bill = contractorBill(wages + r.adjustmentTotal, lumps.reduce((a, rc) => a + (Number(rc.rate) || 0), 0), marginPct);
+        // Equipment hire (noMargin rate cards) is billed at cost: its daily-log
+        // lines, its lump sums, and changes to billed logs that are all
+        // equipment. The margin is on the rest.
+        const adjAtCost = r.adjustments.reduce((s, a) => {
+          const l = vendorLogs.find((x) => x.id === a.logId);
+          const k = kindAmount(l, changeOrder, taskIsChangeOrder);
+          return l && k > 0 && Math.abs(atCostAmount(l, changeOrder, taskIsChangeOrder) - k) < 0.5 ? s + a.diff : s;
+        }, 0);
+        const atCost = logs.reduce((s, l) => s + atCostAmount(l, changeOrder, taskIsChangeOrder), 0)
+          + lumps.filter((rc) => rc.noMargin).reduce((a, rc) => a + (Number(rc.rate) || 0), 0)
+          + adjAtCost;
+        const bill = contractorBill(wages + r.adjustmentTotal, lumps.reduce((a, rc) => a + (Number(rc.rate) || 0), 0), marginPct, atCost);
         const record = billRecord(logs, r.adjustments, changeOrder, taskIsChangeOrder);
         if (Math.abs(bill.wages + bill.lumpSum) >= 0.5 || r.reentries.length > 0) {
           rows.push({
@@ -751,6 +823,7 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
             lumpSumIds: lumps.map((rc) => rc.id),
             marginPct: bill.marginPct,
             marginAmount: bill.margin,
+            atCost: bill.atCost,
             adjustments: r.adjustments,
             adjustmentAmount: r.adjustmentTotal,
             reentries: r.reentries,
@@ -842,11 +915,14 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                     {(bill.periodFrom || bill.periodTo) && (
                       <p className="text-ink text-[11px] font-bold mt-1">Work from {bill.periodFrom || "…"} to {bill.periodTo || "…"}</p>
                     )}
-                    {(bill.lumpSum > 0 || bill.marginAmount > 0) && (
+                    {(bill.lumpSum > 0 || bill.marginAmount > 0 || Math.abs(bill.atCost) >= 0.5) && (
                       <p className="text-ink-muted text-[11px] font-semibold mt-1.5">
                         Wages ₹{bill.wages.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
                         {bill.lumpSum > 0 && <> + lump sums ₹{bill.lumpSum.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</>}
                         {bill.marginAmount > 0 && <> + contractor margin {bill.marginPct}% ₹{bill.marginAmount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</>}
+                        {bill.marginPct > 0 && Math.abs(bill.atCost) >= 0.5 && (
+                          <> (margin on ₹{(bill.wages + bill.lumpSum - bill.atCost).toLocaleString("en-IN", { maximumFractionDigits: 0 })}; equipment hire ₹{bill.atCost.toLocaleString("en-IN", { maximumFractionDigits: 0 })} at cost)</>
+                        )}
                       </p>
                     )}
                     {bill.adjustments.length > 0 && (
@@ -924,7 +1000,7 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                         bill.logIds,
                         bill.isChangeOrder,
                         {
-                          lumpSumIds: bill.lumpSumIds, marginPct: bill.marginPct, marginAmount: bill.marginAmount, periodFrom: bill.periodFrom, periodTo: bill.periodTo,
+                          lumpSumIds: bill.lumpSumIds, marginPct: bill.marginPct, marginAmount: bill.marginAmount, atCostAmount: bill.atCost, periodFrom: bill.periodFrom, periodTo: bill.periodTo,
                           logAmounts: bill.logAmounts, workKeys: bill.workKeys, adjustments: bill.adjustments, adjustmentAmount: bill.adjustmentAmount,
                         },
                       )
@@ -1413,6 +1489,18 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
                     </div>
                   )}
                 </div>
+                <label className="flex items-start gap-3 bg-panel rounded-xl md:rounded-2xl p-3 md:p-4 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 w-4 h-4 accent-primary"
+                    checked={!!newRate.noMargin}
+                    onChange={(e) => setNewRate({ ...newRate, noMargin: e.target.checked })}
+                  />
+                  <span className="text-xs">
+                    <span className="block font-black text-ink">Equipment hire: no contractor margin</span>
+                    <span className="block text-ink-muted font-medium mt-0.5">For equipment hired from this contractor (scaffolding, mixer, shuttering). It goes on their RA bill at cost; the margin applies only to the rest.</span>
+                  </span>
+                </label>
                 <button
                   type="submit"
                   className="w-full bg-surface-dark text-white py-4 rounded-xl md:rounded-2xl text-xs md:text-sm font-black uppercase tracking-widest hover:bg-surface-dark/80 transition-all shadow-xl shadow-surface-dark/5"
@@ -1423,6 +1511,70 @@ export const LaborTrackingView: React.FC<LaborTrackingViewProps> = ({
             </motion.div>
           </div>
         )}
+
+        {transferRate && (() => {
+          const card = transferRate.card;
+          const from = vendors.find((v) => v.id === card.vendorId) || allVendors.find((v) => v.id === card.vendorId);
+          const others = vendors.filter((v) => v.id !== card.vendorId);
+          const billedUses = billedUsesOf(card);
+          return (
+            <div className="fixed inset-0 bg-surface-dark/80 backdrop-blur-md z-[110] flex items-center justify-center p-4">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="bg-surface rounded-[32px] p-6 md:p-8 max-w-md w-full max-h-[90vh] overflow-y-auto"
+              >
+                <DialogBehaviour onClose={() => setTransferRate(null)} />
+                <h3 className="text-xl font-black text-ink mb-1">Transfer to another contractor</h3>
+                <p className="text-sm text-ink-muted mb-5">
+                  <span className="font-bold text-ink">{card.role}</span> is under {from?.name || "this contractor"}. Moved, it goes on the chosen contractor's RA bill instead, with every daily log that uses it.
+                </p>
+                <label className="text-[10px] font-black uppercase tracking-widest text-ink-muted ml-1">Move to</label>
+                <select
+                  className="w-full bg-panel border-2 border-transparent focus:border-primary rounded-xl p-3 mt-1 mb-4 outline-none text-sm font-bold"
+                  value={transferRate.to}
+                  onChange={(e) => setTransferRate({ ...transferRate, to: e.target.value })}
+                >
+                  <option value="">Choose a contractor…</option>
+                  {others.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
+                </select>
+                <label className="flex items-start gap-3 bg-panel rounded-xl p-3 cursor-pointer mb-4">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 w-4 h-4 accent-primary"
+                    checked={transferRate.noMargin}
+                    onChange={(e) => setTransferRate({ ...transferRate, noMargin: e.target.checked })}
+                  />
+                  <span className="text-xs">
+                    <span className="block font-black text-ink">Bill at cost, no contractor margin</span>
+                    <span className="block text-ink-muted font-medium mt-0.5">Usual for equipment like a JCB: the new contractor's margin is not added to it.</span>
+                  </span>
+                </label>
+                {billedUses > 0 && (
+                  <p className="text-xs font-semibold bg-warning/10 border border-warning/25 rounded-xl px-3 py-2 mb-4">
+                    {billedUses} daily log{billedUses === 1 ? " is" : "s are"} already on {from?.name || "this contractor"}'s certified RA bills. Their next RA bill takes that amount off, and it is added to the new contractor's next bill.
+                  </p>
+                )}
+                {others.length === 0 && <p className="text-xs text-ink-muted mb-4">Add another labour contractor first.</p>}
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => setTransferRate(null)}
+                    className="flex-1 bg-panel text-ink py-3 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-divider transition-all"
+                  >
+                    {t("common.cancel")}
+                  </button>
+                  <button
+                    onClick={handleTransferRate}
+                    disabled={isProcessing || !transferRate.to}
+                    className="flex-1 bg-primary text-on-primary py-3 rounded-2xl font-black uppercase tracking-widest text-xs transition-all disabled:opacity-50"
+                  >
+                    {isProcessing ? "Moving..." : "Transfer"}
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          );
+        })()}
 
         {isDeletingRate && (
           <div className="fixed inset-0 bg-surface-dark/80 backdrop-blur-md z-[110] flex items-center justify-center p-4">

@@ -32,7 +32,8 @@ export interface BillLike {
   adjustments?: { logId: string; billNumber: string; diff: number; deleted: boolean }[];
 }
 
-export interface LogItemLike { taskId: string; cost: number }
+/** `noMargin`: billed at cost, without the contractor's margin (equipment hire; lib/labourCost.ts). */
+export interface LogItemLike { taskId: string; cost: number; noMargin?: boolean }
 export interface LogLike { id: string; vendorId: string; date: string; items: LogItemLike[] }
 
 export interface Adjustment {
@@ -63,6 +64,12 @@ export const billCovers = (b: BillLike, changeOrder: boolean) =>
 export function kindAmount(log: LogLike | undefined, changeOrder: boolean, isCO: (taskId: string) => boolean): number {
   if (!log) return 0;
   return (log.items || []).filter((i) => isCO(i.taskId) === changeOrder).reduce((s, i) => s + (Number(i.cost) || 0), 0);
+}
+
+/** The part of kindAmount billed at cost (items from `noMargin` rate cards). */
+export function atCostAmount(log: LogLike | undefined, changeOrder: boolean, isCO: (taskId: string) => boolean): number {
+  if (!log) return 0;
+  return (log.items || []).filter((i) => i.noMargin && isCO(i.taskId) === changeOrder).reduce((s, i) => s + (Number(i.cost) || 0), 0);
 }
 
 /** contractor|task|day for each task of this kind in the log. */
@@ -179,6 +186,8 @@ export interface StatementLine {
   deleted?: boolean;
   /** On a bill, this line settles a log billed earlier: amount is the difference. */
   adjustment?: { billNumber: string; deleted: boolean };
+  /** The part of amount billed at cost, without margin (equipment hire). */
+  atCost?: number;
 }
 
 export interface StatementBill<B extends BillLike = BillLike> {
@@ -191,7 +200,8 @@ function lineOf(log: StatementLogLike, changeOrder: boolean, isCO: (t: string) =
   const tasks = [...new Set(items.map((i) => i.taskName || i.taskId))].join(", ");
   // A lump sum has no head count: name it as one (its amount is the line's).
   const crew = items.map((i) => (Number(i.headcount) > 0 ? `${i.role || "Labour"} × ${Number(i.headcount)}` : `${i.role || "Labour"} (lump sum)`)).join(", ");
-  return { logId: log.id, date: day(log.date), tasks, crew, amount: kindAmount(log, changeOrder, isCO), changeOrder };
+  const atCost = atCostAmount(log, changeOrder, isCO);
+  return { logId: log.id, date: day(log.date), tasks, crew, amount: kindAmount(log, changeOrder, isCO), changeOrder, ...(atCost ? { atCost } : {}) };
 }
 
 /**
@@ -257,6 +267,8 @@ export function vendorStatement<B extends BillLike & { netAmount?: number }>(opt
   return {
     unbilled,
     unbilledTotal: sum(unbilled),
+    /** The part of unbilledTotal billed at cost (no margin). */
+    unbilledAtCost: Math.round(unbilled.reduce((s, x) => s + (Number(x.atCost) || 0), 0) * 100) / 100,
     adjustments,
     adjustmentTotal: Math.round(adjustments.reduce((s, a) => s + a.diff, 0) * 100) / 100,
     reentries,
