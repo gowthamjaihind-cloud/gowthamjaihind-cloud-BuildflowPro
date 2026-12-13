@@ -1,0 +1,32 @@
+[
+  { "id": "mon-1-reel", "kicker": "New reel", "title": "The diary, the calls, the spreadsheet. One screen.", "space": "post",
+    "note": "Share reel 1 on top of this frame." },
+  { "id": "mon-2-poll", "tone": "light", "kicker": "Quick poll", "title": "How do you find out how today went on site?", "space": "sticker",
+    "note": "Poll sticker: I call / WhatsApp group / I go there" },
+
+  { "id": "tue-1-post", "kicker": "New in Sitetru", "title": "Hired equipment, on the right bill.", "space": "post",
+    "note": "Share post 2 (equipment carousel) on top of this frame." },
+  { "id": "tue-2-poll", "tone": "light", "kicker": "Quick poll", "title": "Who pays for the JCB on your sites?", "space": "sticker",
+    "note": "Poll sticker: We do / The contractor / Depends on the job" },
+
+  { "id": "wed-1-reel", "kicker": "New reel", "title": "Planned against actual, task by task.", "space": "post",
+    "note": "Share reel 3 on top of this frame." },
+  { "id": "wed-2-trial", "tone": "light", "kicker": "On a trial?", "title": "Started in early December? Your 14 days end about now.", "sub": "Reply here and I'll set up a 10-minute call.", "space": "sticker",
+    "note": "Question sticker: \"What should I show you?\" Reply to each answer by DM." },
+
+  { "id": "thu-1-post", "kicker": "New post", "title": "6 questions contractors ask us first.", "space": "post",
+    "note": "Share post 4 (FAQ carousel) on top of this frame. Save to the FAQ highlight." },
+  { "id": "thu-2-question", "tone": "light", "kicker": "Ask me", "title": "What would you want to know before you try Sitetru?", "sub": "I'll answer on Sunday.", "space": "sticker",
+    "note": "Question sticker." },
+
+  { "id": "fri-1-poll", "tone": "light", "kicker": "25 December", "title": "Is your site working today?", "space": "sticker",
+    "note": "Poll sticker: Full day / Half day / Closed" },
+  { "id": "fri-2-link", "kicker": "Try it", "title": "14 days free. No card.", "sub": "₹99 per project a month after that.", "space": "sticker",
+    "note": "Link sticker: https://sitetru.com/?utm_source=instagram&utm_medium=social&utm_campaign=2026-w52  Sticker text: Start free trial. Add the Founding 100 spots-left number only if sitetru.com shows it that day." },
+
+  { "id": "sat-1-reel", "kicker": "New reel", "title": "One link for your client. Your rates stay yours.", "space": "post",
+    "note": "Share reel 5 on top of this frame. Save to the Start here highlight." },
+
+  { "id": "sun-answer", "tone": "light", "kicker": "You asked", "title": "Your questions, answered.", "space": "sticker",
+    "note": "Open a question-box reply from Thursday, tap Share, use this frame as the background and add your reply. 2-3 of them." }
+]

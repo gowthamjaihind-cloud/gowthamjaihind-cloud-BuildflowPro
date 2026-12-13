@@ -1,0 +1,10 @@
+[
+  { "kind": "title", "kicker": "Before you try Sitetru", "title": "6 questions contractors ask us first.", "sub": "Straight answers. Swipe." },
+  { "kind": "point", "n": "1", "title": "Where is my data kept?", "body": "On Google Cloud in India, in Mumbai. It is never sold and never used to train AI." },
+  { "kind": "point", "n": "2", "title": "My site engineer won't learn an app.", "body": "They don't have to. They send a message, a photo or a voice note to the Sitetru bot on Telegram, in Tamil or English, and it becomes the daily log." },
+  { "kind": "point", "n": "3", "title": "Will my engineer see my rates?", "body": "No. Site engineers log the work. They don't see costs, prices or margins." },
+  { "kind": "point", "n": "4", "title": "Can I get reports out?", "body": "Progress reports with site photos as PDF. The direct cost statement as CSV or PDF. Purchase orders as PDF." },
+  { "kind": "point", "n": "5", "title": "What does it cost?", "body": "₹99 per project a month, about ₹3 a day. Or ₹990 a year. The first 14 days are free, and we don't ask for a card." },
+  { "kind": "point", "n": "6", "title": "What is Founding 100?", "body": "The first 100 workspaces that log 5 daily reports in their first 14 days get Sitetru free for 3 months from signup, then the normal price." },
+  { "kind": "cta", "title": "Ask us anything else in the comments.", "sub": "Or start the 14-day trial. No card.", "button": "Link in bio" }
+]

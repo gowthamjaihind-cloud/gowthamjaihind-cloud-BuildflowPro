@@ -1,0 +1,118 @@
+[
+  {
+    "id": "w52-1-replaces",
+    "at": "2026-12-21T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-replaces.mp4"
+    ],
+    "coverOffsetMs": 12000,
+    "caption": "The diary nobody fills in. The 9 pm calls to three supervisors. The spreadsheet you fix every Sunday.\n\nSitetru reads your costs, schedule and daily logs and shows what needs attention: budget, spent and variance first, then the same view for labour, procurement, inventory and progress.\n\n₹99 per project a month, about ₹3 a day. Free for 14 days, no card. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "sitemanagement",
+      "siteengineer",
+      "constructionbusiness",
+      "builders",
+      "sitetru"
+    ],
+    "firstComment": "Which one do you still do every week: the diary, the calls or the spreadsheet?",
+    "status": "draft"
+  },
+  {
+    "id": "w52-2-equipment",
+    "at": "2026-12-22T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-equipment-01.png",
+      "carousel-equipment-02.png",
+      "carousel-equipment-03.png",
+      "carousel-equipment-04.png",
+      "carousel-equipment-05.png",
+      "carousel-equipment-06.png",
+      "carousel-equipment-07.png"
+    ],
+    "caption": "The JCB came for half a day. The breaker for two hours. Whose bill does it go on?\n\nNew in Sitetru's daily log:\n1. Equipment as a lump sum: type that day's amount.\n2. Charge it to the labour contractor who used it. It goes on their RA bill, at cost unless you add their margin.\n3. Or charge it to one of your direct cost heads.\n4. A rate card under the wrong contractor can be moved to another one.\n\nSend this to whoever makes your RA bills.",
+    "hashtags": [
+      "rabill",
+      "labourcontractor",
+      "constructionindia",
+      "civilengineering",
+      "contractorlife",
+      "constructionequipment",
+      "sitetru"
+    ],
+    "firstComment": "On your sites, who pays for hired equipment: you or the contractor?",
+    "status": "draft"
+  },
+  {
+    "id": "w52-3-task-costs",
+    "at": "2026-12-23T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-task-costs.mp4"
+    ],
+    "coverOffsetMs": 1000,
+    "caption": "Most contractors find out a site lost money when the last bill comes in.\n\nIn Sitetru's Cost Management, Task Costs breaks the spend down by WBS task: material, labour and direct costs, planned against actual, with a status on each. The overview shows cost by category and the latest transactions.\n\nSo the task that's going over shows up while the job is still running.\n\nFounding 100: log 5 daily reports in your first 14 days and get 3 months free. Link in bio.",
+    "hashtags": [
+      "constructioncost",
+      "civilengineering",
+      "projectmanagement",
+      "contractorlife",
+      "constructionindia",
+      "quantitysurveyor",
+      "sitetru"
+    ],
+    "firstComment": "Which part of the job usually goes over budget on your sites?",
+    "status": "draft"
+  },
+  {
+    "id": "w52-4-faq",
+    "at": "2026-12-24T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-faq-01.png",
+      "carousel-faq-02.png",
+      "carousel-faq-03.png",
+      "carousel-faq-04.png",
+      "carousel-faq-05.png",
+      "carousel-faq-06.png",
+      "carousel-faq-07.png",
+      "carousel-faq-08.png"
+    ],
+    "caption": "The six questions contractors ask us before they try Sitetru, with straight answers.\n\nWhere the data is kept. Whether the site engineer needs an app. Who sees your rates. What you can export. What it costs. And what Founding 100 is.\n\nSave this for when you're ready to try it. Something we missed? Ask below.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "sitemanagement",
+      "constructionbusiness",
+      "civilengineer",
+      "builders",
+      "sitetru"
+    ],
+    "firstComment": "What's the one thing you'd need to know before moving a site off WhatsApp?",
+    "status": "draft"
+  },
+  {
+    "id": "w52-5-client-link",
+    "at": "2026-12-26T10:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-client-link.mp4"
+    ],
+    "coverOffsetMs": 7000,
+    "caption": "Your client wants site photos. Again. On WhatsApp, at 10 pm.\n\nIn Sitetru, press Share with client on the project dashboard and choose what they see: progress and schedule, site photos, daily work updates, a payment summary. They open a link, no sign-in. Your notes, costs, rates, materials and vendor details are never shown.\n\nFree for 14 days, no card. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "builders",
+      "homeconstruction",
+      "civilengineering",
+      "sitemanagement",
+      "sitetru"
+    ],
+    "firstComment": "How often does your client ask for site photos: daily, weekly, or only before a payment?",
+    "status": "draft"
+  }
+]

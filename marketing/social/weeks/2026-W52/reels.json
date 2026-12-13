@@ -1,0 +1,17 @@
+[
+  { "out": "reel-replaces", "guide": "insights", "kicker": "What ₹99 a month replaces",
+    "headline": "The diary. The 9 pm calls. The Sunday spreadsheet.", "coverAt": 12,
+    "segments": [
+      { "from": 2.48, "to": 9.6, "crop": [312, 0, 1296, 1080] },
+      { "from": 9.6, "to": 22.8, "crop": [370, 130, 1080, 900] } ] },
+  { "out": "reel-task-costs", "guide": "cost", "kicker": "Cost management",
+    "headline": "Find the task eating your budget before the last bill.", "coverAt": 1,
+    "segments": [
+      { "from": 13.0, "to": 17.8, "crop": [370, 150, 1080, 900] },
+      { "from": 17.8, "to": 28.27, "crop": [370, 130, 1550, 950] } ] },
+  { "out": "reel-client-link", "guide": "dashboard", "kicker": "Share with client",
+    "headline": "Client wants site photos again? Send one link.", "coverAt": 7,
+    "segments": [
+      { "from": 33.54, "to": 38.2, "crop": [620, 0, 1296, 1080] },
+      { "from": 38.2, "to": 52.07, "crop": [570, 200, 780, 650] } ] }
+]
