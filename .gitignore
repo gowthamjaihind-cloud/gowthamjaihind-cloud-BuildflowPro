@@ -15,3 +15,7 @@ dist-emulators
 # Local test recordings (shared outside git)
 audit/*.mp4
 firebase.emulators.json
+
+# Local (Mac) copy: server secrets you fill in yourself. Never commit.
+functions/.secret.local
+*.secret.local
