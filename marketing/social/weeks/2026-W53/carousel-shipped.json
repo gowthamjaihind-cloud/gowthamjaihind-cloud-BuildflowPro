@@ -1,0 +1,10 @@
+[
+  { "kind": "title", "kicker": "Built in public", "title": "Sitetru's first month: what we shipped.", "sub": "Launched 30 November. Everything here is in the app today." },
+  { "kind": "point", "n": "1", "title": "Actual dates beside the plan.", "body": "The WBS and Gantt now show when a task really started and finished, next to the planned dates. Slippage is visible, not argued about." },
+  { "kind": "point", "n": "2", "title": "Direct costs under your own heads.", "body": "Site expenses that aren't a PO or a labour bill go under heads you name, each with its own statement." },
+  { "kind": "point", "n": "3", "title": "Vendor payments: Cash or Online.", "body": "Every payment says how it was paid, with a reference for online ones, and you pick the invoice it settles." },
+  { "kind": "point", "n": "4", "title": "Equipment on the right bill.", "body": "Hire as a lump sum in the daily log, charged to the labour contractor who used it (on their RA bill) or to a direct cost head." },
+  { "kind": "point", "n": "5", "title": "Founding 100.", "body": "The first 100 workspaces that log 5 daily reports in their first 14 days get 3 months free. A checklist in the app shows how far you are." },
+  { "kind": "screen", "title": "Work breakdown", "body": "Phases, tasks, dates, progress and budget.", "image": "marketing/video/screens-light/m-03-wbs.png" },
+  { "kind": "cta", "title": "What should we build next?", "sub": "Tell us in the comments. 14-day free trial, no card.", "button": "Link in bio" }
+]

@@ -1,0 +1,21 @@
+[
+  { "out": "reel-reports", "guide": "reports", "kicker": "Progress reports",
+    "headline": "Year-end. The client wants a report. It's already written.", "coverAt": 20,
+    "segments": [
+      { "from": 2.5, "to": 8.6, "crop": [312, 0, 1296, 1080] },
+      { "from": 8.6, "to": 16.78, "crop": [330, 0, 1560, 1080] },
+      { "from": 16.78, "to": 28.88, "crop": [330, 0, 1560, 1080] } ] },
+  { "out": "reel-vault", "guide": "vault", "kicker": "Document vault",
+    "headline": "The approved drawing? Somewhere in WhatsApp.", "coverAt": 7,
+    "segments": [
+      { "from": 2.5, "to": 7.0, "crop": [312, 0, 1296, 1080] },
+      { "from": 7.0, "to": 17.4, "crop": [470, 0, 1296, 1080] },
+      { "from": 17.4, "to": 28.07, "crop": [420, 80, 1080, 900] } ] },
+  { "out": "reel-plan", "guide": "wbs", "kicker": "New site in January?",
+    "headline": "Plan the job before the first lorry comes.", "coverAt": 8,
+    "segments": [
+      { "from": 2.5, "to": 8.0, "crop": [312, 0, 1296, 1080] },
+      { "from": 8.0, "to": 17.48, "crop": [480, 0, 1400, 1080] },
+      { "from": 17.48, "to": 19.5, "crop": [600, 0, 1296, 1080] },
+      { "from": 19.5, "to": 30.65, "crop": [420, 40, 1176, 980] } ] }
+]

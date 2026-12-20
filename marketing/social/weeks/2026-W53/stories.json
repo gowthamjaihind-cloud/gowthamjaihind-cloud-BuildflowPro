@@ -1,0 +1,30 @@
+[
+  { "id": "mon-1-reel", "kicker": "New reel", "title": "The client's monthly report, already written.", "space": "post",
+    "note": "Share reel 1 on top of this frame." },
+  { "id": "mon-2-poll", "tone": "light", "kicker": "Quick poll", "title": "How do you send your client progress updates?", "space": "sticker",
+    "note": "Poll sticker: WhatsApp photos / A report / They visit site" },
+
+  { "id": "tue-1-post", "kicker": "Save this", "title": "5 money checks before 31 December.", "space": "post",
+    "note": "Share post 2 (year-end carousel) on top of this frame." },
+  { "id": "tue-2-poll", "tone": "light", "kicker": "Quick poll", "title": "When do you find out a site lost money?", "space": "sticker",
+    "note": "Poll sticker: While it's running / At the last bill / At year-end" },
+
+  { "id": "wed-1-reel", "kicker": "New reel", "title": "Every drawing for the job, in one place.", "space": "post",
+    "note": "Share reel 3 on top of this frame." },
+  { "id": "wed-2-question", "tone": "light", "kicker": "Ask me", "title": "Which document do you lose most often on site?", "space": "sticker",
+    "note": "Question sticker. Reply to a few answers by DM." },
+
+  { "id": "thu-1-post", "kicker": "Built in public", "title": "Our first month: what we shipped.", "space": "post",
+    "note": "Share post 4 (what we shipped) on top of this frame." },
+  { "id": "thu-2-question", "tone": "light", "kicker": "2027", "title": "What should Sitetru do next?", "sub": "Every answer gets read.", "space": "sticker",
+    "note": "Question sticker." },
+
+  { "id": "fri-1-newyear", "kicker": "1 January", "title": "Happy new year from Sitetru.", "sub": "Starting a new site this month? Try it free for 14 days.", "space": "sticker",
+    "note": "Link sticker: https://sitetru.com/?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53  Sticker text: Start free trial. Add the Founding 100 spots-left number only if sitetru.com shows it that day." },
+
+  { "id": "sat-1-reel", "kicker": "New reel", "title": "Plan the job before the first lorry comes.", "space": "post",
+    "note": "Share reel 5 on top of this frame. Save to the Start here highlight." },
+
+  { "id": "sun-answer", "tone": "light", "kicker": "You asked", "title": "What you want us to build next.", "space": "sticker",
+    "note": "One frame per answer from Thursday's question box (first names only with their OK, or none). Say honestly whether it's planned; never promise a date." }
+]

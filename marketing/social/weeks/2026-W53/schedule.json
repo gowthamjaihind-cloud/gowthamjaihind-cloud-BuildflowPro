@@ -1,0 +1,118 @@
+[
+  {
+    "id": "w53-1-reports",
+    "at": "2026-12-28T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-reports.mp4"
+    ],
+    "coverOffsetMs": 20000,
+    "caption": "Year-end. The client wants to know what got done this month. You start scrolling the WhatsApp group.\n\nIn Sitetru the report is already written from your daily logs: the daily report shows each task's progress and the logs behind it; weekly and monthly reports add up material used, labour deployed and progress on every task. Export it as a PDF or CSV and send it.\n\nFree for 14 days, no card. Then ₹99 per project a month. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "sitemanagement",
+      "siteengineer",
+      "progressreport",
+      "civilengineering",
+      "sitetru"
+    ],
+    "firstComment": "How long does your monthly client report take today: an hour, an evening, or a whole Sunday?",
+    "status": "draft"
+  },
+  {
+    "id": "w53-2-year-end",
+    "at": "2026-12-29T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-year-end-01.png",
+      "carousel-year-end-02.png",
+      "carousel-year-end-03.png",
+      "carousel-year-end-04.png",
+      "carousel-year-end-05.png",
+      "carousel-year-end-06.png",
+      "carousel-year-end-07.png",
+      "carousel-year-end-08.png"
+    ],
+    "caption": "The last week of December is the cheapest time to find a money problem on site. In March it costs more.\n\nFive checks before 31 December:\n1. Who you still owe: every contractor and vendor.\n2. Work done but not yet billed.\n3. POs only half delivered.\n4. Stock on paper vs stock on site.\n5. The task that went over budget.\n\nSave this, and send it to whoever keeps your accounts.",
+    "hashtags": [
+      "constructionbusiness",
+      "rabill",
+      "contractorlife",
+      "constructioncost",
+      "civilengineering",
+      "constructionindia",
+      "sitetru"
+    ],
+    "firstComment": "Which of the five do you usually find out about too late?",
+    "status": "draft"
+  },
+  {
+    "id": "w53-3-vault",
+    "at": "2026-12-30T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-vault.mp4"
+    ],
+    "coverOffsetMs": 7000,
+    "caption": "The approved drawing. The soil report. The signed agreement. Somewhere in a WhatsApp chat from eight months ago.\n\nSitetru's Document Vault keeps every file for the job in one place, as a list or a gallery of photos and drawings. Upload a file, give it a name and category, link it to a WBS task, set who can see it, and add tags so you find it later.\n\nFree for 14 days, no card. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "contractor",
+      "builders",
+      "civilengineer",
+      "sitemanagement",
+      "constructionbusiness",
+      "sitetru"
+    ],
+    "firstComment": "Where is the latest drawing for your site right now: WhatsApp, email, or the engineer's laptop?",
+    "status": "draft"
+  },
+  {
+    "id": "w53-4-shipped",
+    "at": "2026-12-31T12:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-shipped-01.png",
+      "carousel-shipped-02.png",
+      "carousel-shipped-03.png",
+      "carousel-shipped-04.png",
+      "carousel-shipped-05.png",
+      "carousel-shipped-06.png",
+      "carousel-shipped-07.png",
+      "carousel-shipped-08.png"
+    ],
+    "caption": "Sitetru went live on 30 November. Here's what we added in the first month, all in the app today:\n\n1. Actual start and finish dates beside the plan in the WBS and Gantt.\n2. Direct costs under heads you name, each with a statement.\n3. Vendor payments marked Cash or Online, against the invoice they settle.\n4. Hired equipment on the right bill: the contractor's RA bill or a direct cost head.\n5. Founding 100: log 5 daily reports in your first 14 days and get 3 months free.\n\nWhat should we build next? Tell us below. Happy new year from the Sitetru team.",
+    "hashtags": [
+      "buildinpublic",
+      "constructiontech",
+      "constructionindia",
+      "startupindia",
+      "contractor",
+      "sitetru"
+    ],
+    "firstComment": "One thing you'd want Sitetru to do in 2027?",
+    "status": "draft"
+  },
+  {
+    "id": "w53-5-plan",
+    "at": "2027-01-02T10:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-plan.mp4"
+    ],
+    "coverOffsetMs": 8000,
+    "caption": "New site in January? Plan it before the first lorry comes, not after.\n\nIn Sitetru the WBS is the plan for the job: phases, and the tasks inside each one, each with its own dates, progress and budget. Press Add Task, name the activity, pick its phase and location, set the planned start and finish. Then the daily logs fill it in.\n\nFree for 14 days, no card. Then ₹99 per project a month. Link in bio.",
+    "hashtags": [
+      "constructionindia",
+      "projectmanagement",
+      "civilengineering",
+      "siteengineer",
+      "construction",
+      "contractor",
+      "sitetru"
+    ],
+    "firstComment": "Do you plan a new site task by task, or start and sort it out as you go?",
+    "status": "draft"
+  }
+]
