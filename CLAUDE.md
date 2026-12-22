@@ -56,6 +56,8 @@ Past deploy failures, so they don't repeat:
   one must skip itself when it is missing (pattern: `functions/src/actions/poPdf.test.ts`).
 - Demo fixture names ("Sample Villa" and others) in production code fail `verify:no-demo`.
 - A test must not depend on this week's schedule or today's date.
+- Workflows use `firebase-tools@latest`, which drops old Node versions. Version 16 needs Node 22, so keep
+  every workflow on the same current Node.
 - A new `defineSecret` with no value set blocks the whole functions deploy. Put it behind a flag, as
   WhatsApp is.
 
