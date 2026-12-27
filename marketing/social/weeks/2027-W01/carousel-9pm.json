@@ -1,0 +1,9 @@
+[
+  { "kind": "title", "kicker": "9 pm. You call the site.", "title": "5 questions you ask every night.", "sub": "And where the answer is, if the day was logged." },
+  { "kind": "point", "n": "1", "title": "“How many came today?”", "body": "The daily log has the headcount by trade, masons and helpers, under each labour contractor." },
+  { "kind": "point", "n": "2", "title": "“How much got done?”", "body": "Each log carries the task's progress for the day, with photos from site." },
+  { "kind": "point", "n": "3", "title": "“Did the steel come?”", "body": "Goods Receipt shows what was received against its purchase order, so a half load shows up as a half load." },
+  { "kind": "point", "n": "4", "title": "“How much cement is left?”", "body": "Open its stock card: every delivery, every use, and the balance after each." },
+  { "kind": "point", "n": "5", "title": "“Send me the photos.”", "body": "Your site engineer sends a message, a photo or a voice note on Telegram. It becomes the daily log. No new app to learn." },
+  { "kind": "cta", "title": "Read the day. Skip the call.", "sub": "14-day free trial, no card. Then ₹99 per project a month.", "button": "Link in bio" }
+]
