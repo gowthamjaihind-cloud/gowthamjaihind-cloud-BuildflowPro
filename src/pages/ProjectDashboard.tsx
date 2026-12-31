@@ -20,7 +20,6 @@ const InventoryView = lazy(() =>
 const ProcurementView = lazy(() =>
   import("../components/ProcurementView").then((m) => ({ default: m.ProcurementView })),
 );
-const EquipmentView = lazy(() => import("../components/EquipmentView"));
 const MaterialConsumptionView = lazy(
   () => import("../components/MaterialConsumptionView"),
 );
@@ -112,7 +111,6 @@ export const ProjectDashboard: React.FC<ProjectDashboardProps> = ({
             {activeTab === "inventory" && (
               <InventoryView projectId={activeProject.id} />
             )}
-            {activeTab === "equipment" && <EquipmentView projectId={activeProject.id} />}
             {activeTab === "procurement" && (
               <ProcurementView projectId={activeProject.id} />
             )}

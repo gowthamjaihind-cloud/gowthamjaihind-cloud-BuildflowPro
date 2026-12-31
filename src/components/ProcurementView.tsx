@@ -1,3 +1,4 @@
+import { EquipmentView } from "./EquipmentView";
 import { isValidGstin, stateCodeOf, GST_STATES } from "../lib/poTax";
 import { paymentModeOf, paymentBadge, type PaymentMode } from "../lib/paymentMode";
 import { payableInvoices } from "../lib/payableInvoices";
@@ -96,7 +97,8 @@ type Tab =
   | "bills"
   | "receipts"
   | "ledger"
-  | "vendors";
+  | "vendors"
+  | "equipment";
 
 export const ProcurementView: React.FC<ProcurementViewProps> = ({
   projectId,
@@ -2134,13 +2136,13 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
         <div className="flex flex-wrap gap-2 bg-panel/50 p-1 md:p-1.5 rounded-xl md:rounded-2xl w-full md:w-auto md:min-w-0 md:flex-1 ring-1 ring-slate-200/50">
           {(
             (seeMoney
-              ? ["purchase_orders", "goods_receipt", "bills", "receipts", "ledger", "vendors"]
-              : ["purchase_orders", "goods_receipt"]) as Tab[]
+              ? ["purchase_orders", "goods_receipt", "bills", "receipts", "ledger", "vendors", "equipment"]
+              : ["purchase_orders", "goods_receipt", "equipment"]) as Tab[]
           ).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 md:flex-none px-4 md:px-8 py-2 md:py-2.5 rounded-lg md:rounded-xl text-[10px] md:text-[10px] font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] apple-transition whitespace-nowrap ${activeTab === tab ? "bg-surface shadow-sm text-primary-strong ring-1 ring-divider" : "text-ink-muted hover:text-ink/80"}`}
+              className={`flex-1 md:flex-none px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl text-[10px] md:text-[10px] font-bold uppercase tracking-[0.15em] apple-transition whitespace-nowrap ${activeTab === tab ? "bg-surface shadow-sm text-primary-strong ring-1 ring-divider" : "text-ink-muted hover:text-ink/80"}`}
             >
               {tab === "purchase_orders"
                 ? "Purchase Orders"
@@ -2152,7 +2154,9 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
                       ? "Receipts"
                       : tab === "ledger"
                         ? "Ledger"
-                        : "Vendors"}
+                        : tab === "vendors"
+                          ? "Vendors"
+                          : "Equipment"}
             </button>
           ))}
         </div>
@@ -2171,6 +2175,7 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
           >
             <Sparkle weight="fill" className="w-3.5 h-3.5" /> Scan Invoice
           </button>
+          {activeTab !== "equipment" && <>
           <button
             onClick={handleExportCSV}
             className="flex-1 md:flex-none flex items-center justify-center gap-1.5 bg-panel text-ink px-3 md:px-4 py-2 md:py-2.5 rounded-lg md:rounded-xl text-[10px] md:text-[10px] font-bold uppercase tracking-[0.15em] hover:bg-divider apple-transition border border-divider"
@@ -2183,6 +2188,7 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
           >
             <Download className="w-3.5 h-3.5" /> {t("common.exportPdf")}
           </button>
+          </>}
         </div>
         </div>}
       </div>
@@ -2205,6 +2211,8 @@ export const ProcurementView: React.FC<ProcurementViewProps> = ({
           {activeTab === "vendors" && renderVendors()}
           {activeTab === "receipts" && renderReceipts()}
           {activeTab === "ledger" && renderLedger()}
+          {/* The project's equipment list (EquipmentView): rates hidden from roles that do not see money. */}
+          {activeTab === "equipment" && <EquipmentView projectId={projectId} />}
         </motion.div>
       </AnimatePresence>
 

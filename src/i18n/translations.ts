@@ -16,7 +16,6 @@ export const translations: { en: Record<string, string> } = {
     "nav.inventory": "Inventory",
     "nav.procurement": "Procurement",
     "nav.consumption": "Consumption History",
-    "nav.equipment": "Equipment",
     "nav.costs": "Cost Management",
     "nav.estimates": "Client Estimates",
     "nav.reports": "Reports",

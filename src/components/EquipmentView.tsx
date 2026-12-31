@@ -106,10 +106,17 @@ export const EquipmentView: React.FC<{ projectId: string }> = ({ projectId }) =>
     }
   };
 
+  const usedText = (id: string) => {
+    const u = usage.get(id);
+    if (!u) return "Not used yet";
+    const parts = [u.hours ? `${num(u.hours)} h` : "", u.days ? `${num(u.days)} d` : "", u.lumpSums ? `${u.lumpSums} lump sum${u.lumpSums === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ");
+    return `${parts} (${u.logs} log${u.logs === 1 ? "" : "s"})`;
+  };
+
   const edit = (e: EquipmentItem) =>
     setDraft({ id: e.id, name: e.name, ownership: e.ownership, hourly: e.hourlyRate != null ? String(e.hourlyRate) : "", daily: e.dailyRate != null ? String(e.dailyRate) : "" });
 
-  const input = "w-full bg-panel border-2 border-transparent focus:border-primary rounded-xl p-3 outline-none text-sm font-bold";
+  const input = "w-full mt-1 bg-panel border border-divider focus:border-primary rounded-xl p-3 outline-none text-sm font-bold tabular-nums";
 
   return (
     <div className="space-y-6">
@@ -167,10 +174,47 @@ export const EquipmentView: React.FC<{ projectId: string }> = ({ projectId }) =>
         ) : rows.length === 0 ? (
           <EmptyState variant="filtered" icon={Search} title="Nothing matches" body="Clear the search or pick All." action={{ label: "Show all", onClick: () => { setSearch(""); setOwnership("all"); } }} />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+          <>
+          {/* Below 1280 px: one card per item, so nothing is squeezed or runs off the edge. */}
+          <ul className="xl:hidden divide-y divide-divider">
+            {rows.map((e) => {
+              const u = usage.get(e.id);
+              return (
+                <li key={e.id} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-bold text-ink break-words">{e.name}</p>
+                      <span className={`inline-block mt-1 px-2 py-0.5 rounded text-xs font-semibold ${e.ownership === "Rented" ? "bg-warning/12 text-ink" : "bg-primary/8 text-primary"}`}>{e.ownership}</span>
+                    </div>
+                    {canManage && (
+                      <div className="flex gap-1 shrink-0">
+                        <button onClick={() => edit(e)} aria-label={`Edit ${e.name}`} className="p-2 text-ink-muted hover:text-primary hover:bg-primary/10 rounded"><Edit3 className="w-4 h-4" /></button>
+                        <button onClick={() => remove(e)} aria-label={`Delete ${e.name}`} className="p-2 text-ink-muted hover:text-danger hover:bg-danger/8 rounded"><Trash2 className="w-4 h-4" /></button>
+                      </div>
+                    )}
+                  </div>
+                  {seeMoney && (
+                    <p className="text-xs text-ink-muted tabular-nums">
+                      {e.hourlyRate != null ? `${inr(e.hourlyRate)} / hour` : "No hourly rate"} · {e.dailyRate != null ? `${inr(e.dailyRate)} / day` : "No daily rate"}
+                    </p>
+                  )}
+                  <p className="text-xs text-ink-muted">
+                    {usedText(e.id)}{u?.lastUsed ? ` · last ${dmy(u.lastUsed)}` : ""}
+                    {seeMoney && u ? <span className="font-bold text-ink"> · {inr(u.cost)}</span> : null}
+                  </p>
+                </li>
+              );
+            })}
+            {seeMoney && (
+              <li className="p-4 flex justify-between bg-panel font-black text-ink text-sm">
+                <span>Total ({rows.length} shown)</span><span>{inr(totalCost)}</span>
+              </li>
+            )}
+          </ul>
+          <div className="hidden xl:block overflow-x-auto">
+            <table className="w-full min-w-[860px] text-left text-sm">
               <thead>
-                <tr className="bg-panel border-b border-divider text-[10px] font-black uppercase tracking-wider text-ink-muted">
+                <tr className="bg-panel border-b border-divider text-[10px] font-black uppercase tracking-wider text-ink-muted whitespace-nowrap">
                   <th className="p-4">Equipment</th>
                   <th className="p-4">Owned / rented</th>
                   {seeMoney && <th className="p-4 text-right">₹ / hour</th>}
@@ -184,20 +228,17 @@ export const EquipmentView: React.FC<{ projectId: string }> = ({ projectId }) =>
               <tbody className="divide-y divide-divider">
                 {rows.map((e) => {
                   const u = usage.get(e.id);
-                  const used = u
-                    ? [u.hours ? `${num(u.hours)} h` : "", u.days ? `${num(u.days)} d` : "", u.lumpSums ? `${u.lumpSums} lump sum${u.lumpSums === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")
-                    : "";
                   return (
                     <tr key={e.id} className="hover:bg-panel/50">
-                      <td className="p-4 font-bold text-ink">{e.name}</td>
+                      <td className="p-4 font-bold text-ink min-w-[14rem]">{e.name}</td>
                       <td className="p-4">
                         <span className={`px-2 py-1 rounded text-xs font-semibold ${e.ownership === "Rented" ? "bg-warning/12 text-ink" : "bg-primary/8 text-primary"}`}>{e.ownership}</span>
                       </td>
-                      {seeMoney && <td className="p-4 text-right font-mono">{e.hourlyRate != null ? inr(e.hourlyRate) : <span className="text-ink-muted">—</span>}</td>}
-                      {seeMoney && <td className="p-4 text-right font-mono">{e.dailyRate != null ? inr(e.dailyRate) : <span className="text-ink-muted">—</span>}</td>}
-                      <td className="p-4 text-ink-muted">{used ? <>{used} <span className="text-[11px]">({u!.logs} log{u!.logs === 1 ? "" : "s"})</span></> : "Not used yet"}</td>
-                      {seeMoney && <td className="p-4 text-right font-bold">{u ? inr(u.cost) : "—"}</td>}
-                      <td className="p-4 whitespace-nowrap text-ink-muted">{dmy(u?.lastUsed || "")}</td>
+                      {seeMoney && <td className="p-4 text-right tabular-nums">{e.hourlyRate != null ? inr(e.hourlyRate) : <span className="text-ink-muted">—</span>}</td>}
+                      {seeMoney && <td className="p-4 text-right tabular-nums">{e.dailyRate != null ? inr(e.dailyRate) : <span className="text-ink-muted">—</span>}</td>}
+                      <td className="p-4 text-ink-muted whitespace-nowrap">{usedText(e.id)}</td>
+                      {seeMoney && <td className="p-4 text-right font-bold whitespace-nowrap tabular-nums">{u ? inr(u.cost) : ""}</td>}
+                      <td className="p-4 whitespace-nowrap text-ink-muted">{u?.lastUsed ? dmy(u.lastUsed) : ""}</td>
                       <td className="p-4">
                         {canManage && (
                           <div className="flex gap-1 justify-end">
@@ -225,6 +266,7 @@ export const EquipmentView: React.FC<{ projectId: string }> = ({ projectId }) =>
               )}
             </table>
           </div>
+          </>
         )}
       </div>
 
@@ -273,7 +315,7 @@ export const EquipmentView: React.FC<{ projectId: string }> = ({ projectId }) =>
                   A new rate also changes the cost of hours and days already logged with it. Lump sums keep the amount entered on the day.
                 </p>
               )}
-              <p className="text-[11px] text-ink-muted">Hire charged as a lump sum (an amount for the day) is entered in each daily log, so it needs no rate here.</p>
+              <p className="text-[11px] text-ink-muted">Both rates are optional. If you pay a different amount each time, leave them blank and enter that day's amount in the daily log as a lump sum.</p>
               <button
                 onClick={save}
                 disabled={saving}
