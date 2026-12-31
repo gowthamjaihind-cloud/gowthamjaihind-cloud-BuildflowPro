@@ -2,7 +2,9 @@ node_modules/
 build/
 dist/
 functions/lib/
-.claude/
+# Shared Claude setup is committed; personal settings are not.
+.claude/settings.local.json
+.claude/worktrees/
 coverage/
 .DS_Store
 *.log

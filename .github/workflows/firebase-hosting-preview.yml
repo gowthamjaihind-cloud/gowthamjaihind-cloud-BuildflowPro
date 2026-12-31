@@ -38,7 +38,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -62,6 +62,25 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+
+      # The live deploy also builds the demo and runs this check. Without it here,
+      # a demo name in production code (#165) passed the PR and stopped the deploy.
+      - name: Build the public demo
+        run: |
+          npm run build:demo:hosted
+          rm -rf dist/demo
+          cp -r dist-demo dist/demo
+        env:
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+
+      - name: Verify the demo boundary
+        run: npm run verify:no-demo
+
+      # Functions deploy on merge and were never compiled on the PR. Last, so the
+      # tests above still run without functions/node_modules, as the live deploy does.
+      - name: Compile the backend
+        run: npm ci && npm run build
+        working-directory: functions
 
       - name: Deploy to a Firebase Hosting preview channel
         uses: FirebaseExtended/action-hosting-deploy@v0

@@ -1,0 +1,31 @@
+[
+  { "id": "mon-1-reel", "kicker": "New reel", "title": "A whole week of daily logs, in one go.", "space": "post",
+    "note": "Share reel 1 on top of this frame." },
+  { "id": "mon-2-poll", "tone": "light", "kicker": "Quick poll", "title": "Is your site diary up to date today?", "space": "sticker",
+    "note": "Poll sticker: Yes / A few days behind / What diary?" },
+
+  { "id": "tue-1-post", "kicker": "New post", "title": "A day on site, 9 am to 8 pm.", "space": "post",
+    "note": "Share post 2 (day on site carousel) on top of this frame." },
+  { "id": "tue-2-question", "tone": "light", "kicker": "Ask me", "title": "What's the first thing you check on site every morning?", "sub": "I'll share a few answers on Sunday.", "space": "sticker",
+    "note": "Question sticker." },
+
+  { "id": "wed-1-reel", "kicker": "New reel", "title": "Rate cards for the gang. Lump sums for the rest.", "space": "post",
+    "note": "Share reel 3 on top of this frame. Save to the Labour highlight." },
+  { "id": "wed-2-poll", "tone": "light", "kicker": "Quick poll", "title": "How do you pay scaffolding?", "space": "sticker",
+    "note": "Poll sticker: Per day / Lump sum / Per sq ft" },
+
+  { "id": "thu-1-post", "kicker": "New in Sitetru", "title": "Planned vs actual dates. Cost heads. Cash or online.", "space": "post",
+    "note": "Share post 4 (new features carousel) on top of this frame." },
+  { "id": "thu-2-screen", "tone": "light", "kicker": "Cost management", "title": "Every rupee against the budget.", "image": "marketing/video/screens-light/m-09-cost-management.png", "focus": "0 0" },
+
+  { "id": "fri-1-founding", "kicker": "Founding 100", "title": "Log 5 daily reports in 14 days. Get 3 months free.", "sub": "For the first 100 workspaces. Spots left today:", "space": "sticker",
+    "note": "Text sticker with the spots-left number the site shows today (never an estimate). Skip this frame if the site no longer shows the offer." },
+  { "id": "fri-2-link", "tone": "light", "kicker": "Try it", "title": "14 days free. No card.", "sub": "₹99 per project a month after that.", "space": "sticker",
+    "note": "Link sticker: https://sitetru.com/?utm_source=instagram&utm_medium=social&utm_campaign=2026-w51  Sticker text: Start free trial." },
+
+  { "id": "sat-1-reel", "kicker": "New reel", "title": "Every site you run, on one screen.", "space": "post",
+    "note": "Share reel 5 on top of this frame. Save to the Start here highlight." },
+
+  { "id": "sun-answer", "tone": "light", "kicker": "You asked", "title": "Your answers, shared.", "space": "sticker",
+    "note": "Open a question-box reply from Tuesday, tap Share, use this frame as the background and add your reply. 2-3 of them." }
+]

@@ -1,0 +1,9 @@
+[
+  { "kind": "title", "kicker": "New in Sitetru", "title": "Four changes for the money side of the site.", "sub": "Shipped this fortnight. Swipe." },
+  { "kind": "point", "n": "1", "title": "Planned dates, and what really happened.", "body": "A task planned for 16–21 Nov that really ran 11–26 Nov used to look on time. The WBS and the Gantt now show the actual dates beside the plan, and how late it started or finished." },
+  { "kind": "point", "n": "2", "title": "Direct costs, by your own heads.", "body": "Diesel, security, site expenses, office: name the heads once and pick one for every expense. See what each head has cost." },
+  { "kind": "point", "n": "3", "title": "A direct cost statement.", "body": "Every direct cost in one ledger with a running total. Filter by date, head, category or amount. Export to CSV or PDF for your accountant." },
+  { "kind": "point", "n": "4", "title": "Cash or online, on every vendor payment.", "body": "Record Payment asks how it was paid and keeps the reference for online payments. Pick the vendor bill you're paying, and Sitetru fills in what's still due on it." },
+  { "kind": "screen", "title": "Cost management", "body": "Material, labour and direct costs against the budget.", "image": "marketing/video/screens-light/m-09-cost-management.png" },
+  { "kind": "cta", "title": "Try it on your next site.", "sub": "14-day free trial, no card. Then ₹99 per project a month.", "button": "Link in bio" }
+]
