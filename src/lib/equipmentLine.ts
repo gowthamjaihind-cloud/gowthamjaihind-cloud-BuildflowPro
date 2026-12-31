@@ -91,3 +91,36 @@ export function equipmentForContractors(log: LogLike): Map<string, { name: strin
   }
   return by;
 }
+
+export interface EquipmentUsage {
+  logs: number;
+  hours: number;
+  days: number;
+  lumpSums: number;
+  cost: number;
+  lastUsed: string;
+}
+
+/**
+ * Each equipment item's use across daily logs, by id: how many logs, hours,
+ * days and lump sums, the cost recorded on the lines, and the last work date.
+ */
+export function equipmentUsage(logs: LogLike[] | undefined): Map<string, EquipmentUsage> {
+  const by = new Map<string, EquipmentUsage>();
+  for (const log of logs || []) {
+    const day = dayOf(log.workDate);
+    const seen = new Set<string>();
+    for (const l of log.equipment || []) {
+      if (!equipmentLineUsed(l)) continue;
+      const u = by.get(l.equipmentId) || { logs: 0, hours: 0, days: 0, lumpSums: 0, cost: 0, lastUsed: "" };
+      if (!seen.has(l.equipmentId)) { u.logs += 1; seen.add(l.equipmentId); }
+      if (isEquipmentLumpSum(l)) u.lumpSums += 1;
+      else if (l.unit === "days") u.days += Number(l.quantity) || 0;
+      else u.hours += Number(l.quantity) || 0;
+      u.cost = Math.round((u.cost + (Number(l.cost) || equipmentCost(l))) * 100) / 100;
+      if (day > u.lastUsed) u.lastUsed = day;
+      by.set(l.equipmentId, u);
+    }
+  }
+  return by;
+}
