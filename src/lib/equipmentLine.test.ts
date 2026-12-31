@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { equipmentCost, equipmentLineUsed, equipmentHeadCosts, equipmentForContractors } from "./equipmentLine";
+import { equipmentCost, equipmentLineUsed, equipmentHeadCosts, equipmentForContractors, equipmentUsage } from "./equipmentLine";
 
 describe("equipment lines", () => {
   const jcb = { hourlyRate: 1200, dailyRate: 9000 };
@@ -27,5 +27,22 @@ describe("equipment lines", () => {
     expect([...equipmentForContractors(logs[0])]).toEqual([["c1", [{ name: "JCB", cost: 7500, noMargin: true }]]]);
     const withM = { ...logs[0], equipment: [{ ...logs[0].equipment[0], chargeTo: { kind: "contractor" as const, vendorId: "c1", withMargin: true } }] };
     expect(equipmentForContractors(withM).get("c1")![0].noMargin).toBe(false);
+  });
+});
+
+describe("equipment usage", () => {
+  it("totals logs, hours, days, lump sums, cost and the last date per item", () => {
+    const u = equipmentUsage([
+      { id: "a", workDate: "2026-12-01", equipment: [
+        { equipmentId: "j", unit: "hours", quantity: 3, cost: 3600 },
+        { equipmentId: "j", unit: "lumpsum", quantity: 1, rate: 5000, cost: 5000 },
+      ] },
+      { id: "b", workDate: "2026-12-05", equipment: [
+        { equipmentId: "j", unit: "days", quantity: 1, cost: 9000 },
+        { equipmentId: "m", unit: "days", quantity: 0 },
+      ] },
+    ]);
+    expect(u.get("j")).toEqual({ logs: 2, hours: 3, days: 1, lumpSums: 1, cost: 17600, lastUsed: "2026-12-05" });
+    expect(u.has("m")).toBe(false);
   });
 });
