@@ -1,0 +1,14 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--navy); }
+    #late-l1 { position: absolute; left: 120px; width: 660px; top: 640px; color: #fff; font-size: 80px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+  </style>
+  <div id="root" data-composition-id="late" data-width="1080" data-height="1920">
+    <h2 id="late-l1" class="clip" data-start="0" data-duration="2.5">The bank balance tells you too late.</h2>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#late-l1", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 0.05);
+    window.__timelines["late"] = tl;
+  </script>
+</template>

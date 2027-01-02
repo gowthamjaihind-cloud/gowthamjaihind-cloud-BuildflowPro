@@ -1,0 +1,13 @@
+[
+  { "id": "mon-1-reel", "kicker": "New reel", "title": "He says 12 days. Your notebook says 10.", "space": "post", "note": "Share reel 1 on top of this frame." },
+  { "id": "mon-2-poll", "tone": "light", "kicker": "Quick poll", "title": "How do you count labour days?", "space": "sticker", "note": "Poll sticker: Notebook / WhatsApp / Contractor's word" },
+  { "id": "tue-1-post", "kicker": "New post", "title": "5 questions you ask site every night.", "space": "post", "note": "Share post 2 (9 pm carousel) on top of this frame." },
+  { "id": "tue-2-question", "tone": "light", "kicker": "Tell us", "title": "What's the first thing you ask when you call site?", "space": "sticker", "note": "Question sticker. Reply to a few answers by DM." },
+  { "id": "wed-1-reel", "kicker": "New reel", "title": "Half the money spent. Is half the work done?", "space": "post", "note": "Share reel 3 on top of this frame." },
+  { "id": "wed-2-poll", "tone": "light", "kicker": "Quick poll", "title": "Which is ahead on your site right now?", "space": "sticker", "note": "Poll sticker: The work / The spending / Not sure" },
+  { "id": "thu-1-post", "kicker": "Save this", "title": "Before Pongal: 5 checks with your labour contractors.", "space": "post", "note": "Share post 4 (Pongal carousel) on top of this frame." },
+  { "id": "thu-2-poll", "tone": "light", "kicker": "Quick poll", "title": "How long does your site stop for Pongal?", "space": "sticker", "note": "Poll sticker: 2-3 days / A week / Two weeks or more" },
+  { "id": "fri-1-trial", "kicker": "Free for 14 days", "title": "Try it on one site this week.", "sub": "No card. ₹99 per project a month after that.", "space": "sticker", "note": "Link sticker: https://sitetru.com/?utm_source=instagram&utm_medium=social&utm_campaign=2027-w01  Sticker text: Start free trial." },
+  { "id": "sat-1-reel", "kicker": "New reel", "title": "The blocks are finished. Which floor used them?", "space": "post", "note": "Share reel 5 on top of this frame." },
+  { "id": "sun-answer", "tone": "light", "kicker": "You said", "title": "The first thing you ask when you call site.", "space": "sticker", "note": "One frame per answer from Tuesday's question box. First names only with their OK, or none." }
+]

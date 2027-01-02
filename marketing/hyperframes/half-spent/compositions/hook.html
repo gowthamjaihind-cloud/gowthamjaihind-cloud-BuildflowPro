@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--navy); }
+    #hook-glow { position: absolute; left: -200px; top: 380px; width: 1400px; height: 900px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(29,78,216,.5), rgba(29,78,216,0)); }
+    #hook-l1 { position: absolute; left: 120px; width: 768px; top: 560px; color: #fff; font-size: 104px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+    #hook-l2 { position: absolute; left: 120px; width: 768px; top: 820px; color: var(--on-dark); font-size: 76px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-glow"></div>
+    <!-- Frame 0 is the thumbnail: line 1 is already on screen. -->
+    <h1 id="hook-l1" class="clip" data-start="0" data-duration="3" data-var-text="hook1">Half the money is spent.</h1>
+    <h2 id="hook-l2" class="clip" data-start="1.1" data-duration="1.9" data-var-text="hook2">Is half the work done?</h2>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-glow", { x: 0 }, { x: 140, duration: 3, ease: "none" }, 0);
+    tl.fromTo("#hook-l1", { scale: 1.04 }, { scale: 1, duration: 0.6, ease: "power3.out", transformOrigin: "0% 50%" }, 0);
+    tl.fromTo("#hook-l2", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 1.1);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

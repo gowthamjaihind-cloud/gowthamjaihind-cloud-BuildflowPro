@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--navy); }
+    #end-mark { position: absolute; left: 445px; top: 470px; width: 190px; height: 190px; }
+    #end-name { position: absolute; left: 192px; width: 696px; top: 700px; text-align: center; color: #fff; font-size: 110px; font-weight: 800; letter-spacing: -0.04em; }
+    #end-cta { position: absolute; left: 192px; width: 696px; top: 860px; text-align: center; color: var(--on-dark); font-size: 48px; font-weight: 700; }
+    #end-url { position: absolute; left: 300px; width: 480px; top: 990px; height: 110px; border-radius: 55px; background: var(--cobalt); color: #fff;
+      font-size: 48px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    #end-bio { position: absolute; left: 192px; width: 696px; top: 1130px; text-align: center; color: rgba(255,255,255,.75); font-size: 36px; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <svg id="end-mark" data-layout-allow-overflow class="clip" data-start="0" data-duration="3" viewBox="0 0 512 512" aria-label="Sitetru">
+      <rect width="512" height="512" rx="116" fill="#1d4ed8" />
+      <rect id="end-b1" x="136" y="272" width="72" height="104" rx="22" fill="#fff" />
+      <rect id="end-b2" x="222" y="212" width="72" height="164" rx="22" fill="#fff" />
+      <rect id="end-b3" x="308" y="140" width="72" height="236" rx="22" fill="#fff" />
+    </svg>
+    <div id="end-name" class="clip" data-start="0" data-duration="3">Sitetru</div>
+    <div id="end-cta" class="clip" data-start="0" data-duration="3" data-var-text="cta">14-day free trial. No card.</div>
+    <div id="end-url" class="clip" data-start="0" data-duration="3">sitetru.com</div>
+    <div id="end-bio" class="clip" data-start="0" data-duration="3">Link in bio</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#end-mark", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", transformOrigin: "50% 50%" }, 0);
+    tl.fromTo(["#end-b1", "#end-b2", "#end-b3"], { scaleY: 0 }, { scaleY: 1, duration: 0.35, stagger: 0.1, ease: "power3.out", transformOrigin: "50% 100%" }, 0.15);
+    tl.fromTo("#end-name", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.35);
+    tl.fromTo("#end-cta", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.65);
+    tl.fromTo("#end-url", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.85);
+    tl.fromTo("#end-bio", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
+    window.__timelines["end"] = tl;
+  </script>
+</template>
