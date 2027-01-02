@@ -38,6 +38,7 @@ import {
   FileText,
   DownloadSimple as Download,
   FloppyDisk as Save,
+  LinkSimple,
   PencilSimpleLine as Edit3,
   Check,
   X,
@@ -63,12 +64,13 @@ import { motion, AnimatePresence } from "motion/react";
 import { ClientPaymentsView } from "./ClientPaymentsView";
 import { useProjectDataQuery } from "../hooks/queries";
 import { useProjectCostTotals } from "../hooks/useProjectCostTotals";
-import { useAuthStore } from "../store";
+import { useAuthStore, useProjectStore } from "../store";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "../lib/feedback";
 import { Tooltip as HintTooltip } from "./Tooltip";
 import { EmptyState } from "./EmptyState";
 import { DirectCostsLedger, HeadPicker } from "./DirectCostsLedger";
+import { CostFeedModal } from "./CostFeedModal";
 import { DialogBehaviour } from "../lib/useDialog";
 
 import { chartChrome, chartSeries } from "../lib/chartTheme";
@@ -83,6 +85,7 @@ export const CostManagement: React.FC<CostManagementProps> = ({
 }) => {
   const { t } = useTranslation();
   const projectLabel = useProjectLabel(projectId);
+  const projectName = useProjectStore((s) => s.activeProject?.id === projectId ? s.activeProject.name : s.projects.find((p) => p.id === projectId)?.name) || projectLabel;
   const { user } = useAuthStore();
   const basePath = user?.currentOrgId ? `organizations/${user.currentOrgId}/projects/${projectId}` : `projects/${projectId}`;
 
@@ -180,6 +183,8 @@ export const CostManagement: React.FC<CostManagementProps> = ({
     }
   }, [entries, tasks, projectId]);
 
+  const [linking, setLinking] = useState(false);
+  const canLink = !!user && ["Owner", "Admin"].includes(String(user.role));
   const [isAdding, setIsAdding] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<
@@ -1220,7 +1225,15 @@ export const CostManagement: React.FC<CostManagementProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-2 w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          {canLink && viewMode === "report" && (
+            <button
+              onClick={() => setLinking(true)}
+              className="flex-1 md:flex-none flex items-center justify-center gap-1.5 bg-surface/30 text-ink-muted px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] hover:bg-surface/50 hover:text-ink shadow-sm apple-transition border border-divider/40 whitespace-nowrap"
+            >
+              <LinkSimple className="w-3.5 h-3.5 text-primary" /> Cost link
+            </button>
+          )}
           <button
             onClick={handleExportCSV}
             className="flex-1 md:flex-none flex items-center justify-center gap-1.5 bg-surface/30 text-ink-muted px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] hover:bg-surface/50 hover:text-ink shadow-sm apple-transition border border-divider/40"
@@ -1251,6 +1264,8 @@ export const CostManagement: React.FC<CostManagementProps> = ({
           </button>
         </div>
       </div>
+
+      {linking && <CostFeedModal projectId={projectId} orgId={user?.currentOrgId} projectName={projectName} onClose={() => setLinking(false)} />}
 
       {viewMode === "dashboard" && (
         <>
