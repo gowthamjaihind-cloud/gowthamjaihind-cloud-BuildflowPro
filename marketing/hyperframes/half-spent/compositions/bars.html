@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--page); }
+    .bars-label { position: absolute; left: 120px; width: 768px; font-size: 38px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .bars-num { position: absolute; right: 192px; font-family: "JetBrains Mono", monospace; font-size: 84px; font-weight: 700; }
+    .bars-track { position: absolute; left: 120px; width: 768px; height: 56px; border-radius: 28px; background: var(--divider); overflow: hidden; }
+    .bars-fill { position: absolute; left: 0; top: 0; height: 100%; width: 768px; border-radius: 28px; transform-origin: 0% 50%; }
+    #bars-title { position: absolute; left: 120px; width: 768px; top: 320px; font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
+    #bars-gap { position: absolute; left: 120px; width: 660px; top: 1040px; font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--danger); }
+  </style>
+  <div id="root" data-composition-id="bars" data-width="1080" data-height="1920">
+    <div id="bars-title" class="clip" data-start="0" data-duration="4.5">Sample Residence, Plot 12</div>
+    <div id="bars-l1" class="bars-label clip" data-start="0" data-duration="4.5" style="top:560px">Budget spent</div>
+    <div id="bars-n1" class="bars-num clip" data-start="0" data-duration="4.5" style="top:525px;color:#9a4a22">50%</div>
+    <div id="bars-t1" class="bars-track clip" data-start="0" data-duration="4.5" style="top:650px"><div id="bars-f1" class="bars-fill" style="background:#9a4a22"></div></div>
+    <div id="bars-l2" class="bars-label clip" data-start="0" data-duration="4.5" style="top:810px">Work done</div>
+    <div id="bars-n2" class="bars-num clip" data-start="0" data-duration="4.5" style="top:775px;color:var(--cobalt)">43%</div>
+    <div id="bars-t2" class="bars-track clip" data-start="0" data-duration="4.5" style="top:900px"><div id="bars-f2" class="bars-fill" style="background:var(--cobalt)"></div></div>
+    <div id="bars-gap" class="clip" data-start="1.7" data-duration="2.8">You've spent 50% of the budget. Only 43% is built.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bars-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0);
+    tl.fromTo("#bars-f1", { scaleX: 0 }, { scaleX: 0.5, duration: 1.0, ease: "power3.out" }, 0.25);
+    tl.fromTo("#bars-f2", { scaleX: 0 }, { scaleX: 0.43, duration: 1.0, ease: "power3.out" }, 0.55);
+    tl.fromTo(["#bars-n1", "#bars-n2"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.3 }, 0.6);
+    tl.fromTo("#bars-gap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 1.7);
+    window.__timelines["bars"] = tl;
+  </script>
+</template>

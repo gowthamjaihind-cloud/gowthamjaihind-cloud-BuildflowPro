@@ -1,0 +1,75 @@
+[
+  {
+    "id": "w01-2-9pm",
+    "at": "2027-01-05T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-9pm-01.png",
+      "carousel-9pm-02.png",
+      "carousel-9pm-03.png",
+      "carousel-9pm-04.png",
+      "carousel-9pm-05.png",
+      "carousel-9pm-06.png",
+      "carousel-9pm-07.png"
+    ],
+    "caption": "9 pm. You call the site. It's the same five questions every night.\n\nHow many came? How much got done? Did the steel come? How much cement is left? Where are the photos?\n\nIf the day was logged, every answer is already in Sitetru. Your site engineer can send it from Telegram: a message, a photo or a voice note.\n\nSend this to the person you call every night.",
+    "hashtags": [
+      "constructionindia",
+      "siteengineer",
+      "sitemanagement",
+      "contractorlife",
+      "builders",
+      "civilengineering",
+      "sitetru"
+    ],
+    "firstComment": "Which question did we miss?",
+    "status": "approved"
+  },
+  {
+    "id": "w01-3-half-spent",
+    "at": "2027-01-06T19:30:00+05:30",
+    "type": "reel",
+    "media": [
+      "reel-half-spent.mp4"
+    ],
+    "coverOffsetMs": 6000,
+    "caption": "Half the money is spent. Is half the work done?\n\nIf you only look at the bank balance, you find out too late. Sitetru's project dashboard puts the two side by side: how much of the work is complete, and how much of the budget is used.\n\nIn this demo project it's 43% done with 50% of the budget gone. That's a question to ask this week, not at handover.\n\nFree for 14 days, no card. Then ₹99 per project a month. Link in bio.",
+    "hashtags": [
+      "constructionbusiness",
+      "contractor",
+      "constructioncost",
+      "constructionindia",
+      "civilengineer",
+      "builders",
+      "sitetru"
+    ],
+    "firstComment": "On your current job, which is ahead: the work or the spending?",
+    "status": "approved"
+  },
+  {
+    "id": "w01-4-pongal",
+    "at": "2027-01-07T19:30:00+05:30",
+    "type": "carousel",
+    "media": [
+      "carousel-pongal-01.png",
+      "carousel-pongal-02.png",
+      "carousel-pongal-03.png",
+      "carousel-pongal-04.png",
+      "carousel-pongal-05.png",
+      "carousel-pongal-06.png",
+      "carousel-pongal-07.png"
+    ],
+    "caption": "Before Pongal, your crews go home. Settle the accounts before they do, not after.\n\n1. Agree the last working day you're paying for.\n2. Fill in the days nobody wrote down.\n3. Go through the list day by day, with the contractor.\n4. Take off what's already paid.\n5. Ask who's coming back, and when.\n\nSave this, and send it to whoever pays your labour contractors.",
+    "hashtags": [
+      "pongal",
+      "labourcontractor",
+      "constructionindia",
+      "contractorlife",
+      "tamilnadu",
+      "sitemanagement",
+      "sitetru"
+    ],
+    "firstComment": "How many days does your site stop for Pongal?",
+    "status": "approved"
+  }
+]

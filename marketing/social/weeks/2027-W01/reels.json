@@ -1,0 +1,21 @@
+[
+  { "out": "reel-statement", "guide": "labour", "kicker": "Sitetru · Labour",
+    "headline": "He says 12 days. Your notebook says 10.", "coverAt": 4,
+    "segments": [
+      { "from": 45.99, "to": 48.6, "crop": [380, 480, 620, 330] },
+      { "from": 48.6, "to": 54.0, "crop": [566, 30, 790, 658] },
+      { "from": 54.0, "to": 58.32, "crop": [566, 392, 790, 658] } ] },
+  { "out": "reel-half-spent", "guide": "dashboard", "kicker": "Sitetru · Dashboard",
+    "headline": "Half the money is spent. Is half the work done?", "coverAt": 6,
+    "segments": [
+      { "from": 2.75, "to": 5.6, "crop": [312, 0, 1296, 1080] },
+      { "from": 5.6, "to": 14.4, "crop": [365, 270, 710, 592] },
+      { "from": 14.4, "to": 20.77, "crop": [370, 0, 1550, 1080] } ] },
+  { "out": "reel-where-used", "guide": "consumption", "kicker": "Sitetru · Material used",
+    "headline": "The blocks are finished. Which floor used them?", "coverAt": 3,
+    "segments": [
+      { "from": 10.6, "to": 11.7, "crop": [370, 0, 1550, 1080] },
+      { "from": 11.7, "to": 16.3, "crop": [600, 610, 680, 400] },
+      { "from": 16.3, "to": 19.6, "crop": [370, 0, 1550, 1080] },
+      { "from": 19.6, "to": 26.95, "crop": [600, 610, 680, 400] } ] }
+]
