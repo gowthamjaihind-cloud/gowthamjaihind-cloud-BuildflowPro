@@ -23,7 +23,7 @@
       "sitetru"
     ],
     "firstComment": "Which question did we miss?",
-    "status": "draft"
+    "status": "approved"
   },
   {
     "id": "w01-3-half-spent",
@@ -44,7 +44,7 @@
       "sitetru"
     ],
     "firstComment": "On your current job, which is ahead: the work or the spending?",
-    "status": "draft"
+    "status": "approved"
   },
   {
     "id": "w01-4-pongal",
@@ -70,6 +70,6 @@
       "sitetru"
     ],
     "firstComment": "How many days does your site stop for Pongal?",
-    "status": "draft"
+    "status": "approved"
   }
 ]
