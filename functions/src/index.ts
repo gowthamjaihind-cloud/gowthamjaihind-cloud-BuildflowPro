@@ -22,6 +22,7 @@ export * from "./goodsReceipt";
 export * from "./telegram";
 export * from "./telegram/teamLinks";
 export * from "./clientShare";
+export * from "./costFeed";
 export * from "./help";
 export * from "./actions";
 export * from "./founding";

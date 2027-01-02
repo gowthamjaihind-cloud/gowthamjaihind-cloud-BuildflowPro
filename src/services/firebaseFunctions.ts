@@ -512,6 +512,16 @@ export const callListClientShares = async (args: { orgId?: string; projectId: st
 export const callUpdateClientShare = async (args: { token: string; sections?: ClientShareSections; showHeadcount?: boolean; label?: string; revoked?: boolean }) =>
   (await httpsCallable<typeof args, ClientShare>(getFunctionsInstance(), "updateClientShare")(args)).data;
 
+// ── Private cost links (functions/src/costFeed) ──────────────────────────────
+export interface CostFeed { id: string; label: string; ending: string; revoked: boolean; createdAt: string | null; lastReadAt: string | null }
+/** `key` is returned only here, once; the server keeps just its hash. */
+export const callCreateCostFeed = async (args: { orgId?: string; projectId: string; label?: string }) =>
+  (await httpsCallable<typeof args, CostFeed & { key: string }>(getFunctionsInstance(), "createCostFeed")(args)).data;
+export const callListCostFeeds = async (args: { orgId?: string; projectId: string }) =>
+  (await httpsCallable<typeof args, CostFeed[]>(getFunctionsInstance(), "listCostFeeds")(args)).data;
+export const callRevokeCostFeed = async (args: { id: string }) =>
+  (await httpsCallable<typeof args, CostFeed>(getFunctionsInstance(), "revokeCostFeed")(args)).data;
+
 // ── In-app help assistant (functions/src/help) ───────────────────────────────
 export interface HelpTurn { role: "user" | "assistant"; text: string }
 export interface HelpCheck { id: string; label: string; status: "ok" | "warn" | "fail" | "info"; detail: string; fix?: string }

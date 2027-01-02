@@ -30,6 +30,13 @@
         }
       },
       {
+        "source": "/api/cost-feed",
+        "function": {
+          "functionId": "costFeed",
+          "region": "asia-south1"
+        }
+      },
+      {
         "source": "/terms",
         "destination": "/terms.html"
       },
