@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"hook1","type":"string","label":"Hook line 1","default":"Half the money is spent."},
+  {"id":"hook2","type":"string","label":"Hook line 2","default":"Is half the work done?"},
+  {"id":"cta","type":"string","label":"End line","default":"14-day free trial. No card."}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP bundled from npm (gsap@3.15.0): no network at render. -->
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope-var.woff2") format("woff2"); font-weight: 200 800; }
+      /* Sitetru tokens, from src/index.css */
+      :root {
+        --navy: #12203f; --cobalt: #1d4ed8; --on-dark: #a8c2ff; --page: #f5f7fa;
+        --ink: #0f172a; --muted: #56637a; --divider: #e1e6ee; --success: #046a4e; --danger: #b3261e;
+        --font-display: "Manrope", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: absolute; inset: 0; font-family: var(--font-display); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="bars" data-composition-id="bars" data-composition-src="compositions/bars.html" data-start="3" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="late" data-composition-id="late" data-composition-src="compositions/late.html" data-start="7.5" data-duration="2.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="app" data-composition-id="app" data-composition-src="compositions/app.html" data-start="10" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="15" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="18" data-track-index="3" data-volume="0.9" data-fade-out="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--page); }
+    #app-cap { position: absolute; z-index: 5; left: 120px; width: 768px; top: 300px; font-size: 50px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
+    /* The real demo dashboard (1170x2532 capture), cropped to the title and the
+       Completion / Budget consumed row only (capture x 38-1132, y 222-1040), shown at x0.702. */
+    #app-card { position: absolute; left: 120px; top: 470px; width: 768px; height: 574px; border-radius: 32px; overflow: hidden; background: #fff;
+      box-shadow: 0 30px 70px rgba(15,23,42,.22); border: 2px solid var(--divider); }
+    #app-img { position: absolute; left: -27px; top: -156px; width: 821px; height: 1777px; }
+    /* Ring over the Completion and Budget consumed cards (capture y 720-1030). */
+    #app-ring { position: absolute; left: 6px; top: 344px; width: 752px; height: 224px; border-radius: 26px; border: 6px solid var(--cobalt);
+      box-shadow: 0 0 36px rgba(29,78,216,.55); }
+    #app-sub { position: absolute; left: 120px; width: 768px; top: 1090px; font-size: 40px; font-weight: 700; line-height: 1.25; color: var(--muted); }
+  </style>
+  <div id="root" data-composition-id="app" data-width="1080" data-height="1920">
+    <div id="app-cap" class="clip" data-start="0" data-duration="5">Sitetru puts both side by side. Every site, live.</div>
+    <div id="app-card" class="clip" data-start="0" data-duration="5">
+      <img id="app-img" src="assets/dashboard.png" alt="Sitetru project dashboard: Completion 43%, Budget consumed 50%" />
+      <div id="app-ring"></div>
+    </div>
+    <div id="app-sub" class="clip" data-start="0" data-duration="5">Updated from your site's daily logs.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#app-cap", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+    tl.fromTo("#app-card", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1);
+    tl.fromTo("#app-img", { y: 50 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo("#app-ring", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", transformOrigin: "50% 50%" }, 1.4);
+    tl.fromTo("#app-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.2);
+    window.__timelines["app"] = tl;
+  </script>
+</template>
