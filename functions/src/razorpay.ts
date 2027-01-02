@@ -1,4 +1,5 @@
 import { refreshSlotSummary } from "./slotRefresh";
+import { webhookRequestProblem } from "./webhookGuard";
 import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
 import { FieldValue } from "firebase-admin/firestore";
 import * as crypto from "crypto";
@@ -909,6 +910,14 @@ export const verifyRazorpayPayment = onCall({ ...CALLABLE_OPTS, timeoutSeconds: 
 
 // ---- Webhook: the authoritative auto-activation ----
 export const razorpayWebhook = onRequest({ region: "asia-south1" }, async (req, res) => {
+  // Browsers and scanners open this public URL with a GET and no body: turn
+  // them away quietly, before hashing, instead of crashing and alerting
+  // Sentry on every visit (webhookGuard.ts). Razorpay only POSTs.
+  const problem = webhookRequestProblem(req.method, (req as any).rawBody);
+  if (problem) {
+    res.status(problem.status).send(problem.text);
+    return;
+  }
   try {
     const cfg = await getRazorpayConfig();
     if (!cfg?.webhookSecret) {

@@ -21,6 +21,13 @@ export function initSentry() {
       "ResizeObserver loop limit exceeded",
       "ResizeObserver loop completed with undelivered notifications.",
       "Non-Error promise rejection captured",
+      // Not ours, and nothing to fix (Sentry, Dec 2026):
+      // Facebook/Instagram's Android in-app browser losing its own bridge.
+      "Java object is gone",
+      // A service-worker update check that lost the network; the next visit retries.
+      /Failed to update a ServiceWorker/,
+      // Meta's link-preview crawler loading the page twice into one reCAPTCHA (App Check).
+      "reCAPTCHA has already been rendered in this element",
     ],
   });
 }
